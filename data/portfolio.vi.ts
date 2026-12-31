@@ -5,13 +5,13 @@ export type { ExperienceItem, Project, ProjectCategory } from "./portfolio";
 
 export const profile: typeof import("./portfolio").profile = {
   name: "duythaidev",
-  role: "Lập trình viên Full-stack",
+  role: "Dev Full-stack",
   email: env.EMAIL,
   location: env.LOCATION,
-  availability: "Sẵn sàng nhận dự án",
-  headline: ["Xây sản phẩm nơi", "thiết kế gặp kỹ thuật"],
-  sub: "Lập trình viên full-stack xây sản phẩm trên toàn bộ stack, từ hệ thống phân phối hàng không đến nền tảng luyện thi SAT.",
-  trustLine: ["Lập trình viên Full-stack", "30+ sản phẩm", "100K+ người dùng"],
+  availability: "Đang nhận dự án",
+  headline: ["Làm từ giao diện", "đến cả hệ thống"],
+  sub: "Dev full-stack, làm đủ ngõ từ màn hình đến backend. Đã ship cho hãng bay và mấy nền tảng luyện thi.",
+  trustLine: ["Dev Full-stack", "30+ sản phẩm", "100K+ người dùng"],
   socials: [
     { label: "GitHub", href: env.GITHUB_URL },
     { label: "LinkedIn", href: env.LINKEDIN_URL },
@@ -28,10 +28,10 @@ export const companies: typeof import("./portfolio").companies = [
 ];
 
 export const about: typeof import("./portfolio").about = {
-  lead: "Một kỹ sư quan tâm đến",
+  lead: "Mình hay bận tâm tới",
   leadAccent: "10% cuối cùng",
-  tail: "mà người dùng thực sự cảm nhận được.",
-  body: "Mình làm ở điểm giao giữa kiến trúc và giao diện: thiết kế luồng dữ liệu, rồi xây màn hình đặt lên trên. Phần lớn việc mình làm không lộ ra: câu query trả về trong 40ms, state machine không bao giờ kẹt, layout vẫn giữ được ở 320px.",
+  tail: "chính là thứ người dùng cảm nhận rõ nhất.",
+  body: "Mình làm cả hai đầu: thiết kế luồng dữ liệu, rồi dựng màn hình lên trên. Đa số thứ mình làm không lộ ra, như câu query trả về trong 40ms, state machine không kẹt, layout vẫn đứng vững ở 320px.",
   stats: [
     {
       value: "20",
@@ -63,17 +63,17 @@ export const about: typeof import("./portfolio").about = {
 export const services: typeof import("./portfolio").services = [
   {
     title: "Xây sản phẩm",
-    body: "Xây sản phẩm trọn vòng với Next.js, React và TypeScript, từ schema đến màn hình lên production.",
+    body: "Làm trọn vòng với Next.js, React và TypeScript, từ schema đến lúc lên production.",
     image: "/aeline/work-1.webp",
   },
   {
     title: "Design system",
-    body: "Thư viện component, token và nguyên tắc chuyển động để đội và sản phẩm lớn lên mà giao diện vẫn nhất quán.",
+    body: "Component, token và chuyển động để đội lớn dần mà giao diện vẫn đồng nhất.",
     image: "/aeline/work-2.webp",
   },
   {
     title: "Kiến trúc & hiệu năng",
-    body: "Microservices, luồng hướng sự kiện và tối ưu Core Web Vitals để giao diện phản hồi gần như tức thì.",
+    body: "Microservices, luồng sự kiện và tối ưu Core Web Vitals để màn hình phản hồi gần như liền.",
     image: "/aeline/work-3.webp",
   },
 ];
@@ -81,22 +81,22 @@ export const services: typeof import("./portfolio").services = [
 export const expertise: typeof import("./portfolio").expertise = [
   {
     title: "Kỹ thuật giao diện",
-    body: "UI chuẩn pixel, dễ truy cập, xây trên primitive chịu được nhiều lần redesign.",
+    body: "UI đúng pixel, dùng được cho mọi người, xây trên primitive chịu được mấy lần redesign.",
     visual: "ui",
   },
   {
     title: "Backend hướng sự kiện",
-    body: "Service trao đổi qua queue và saga thay vì khăng khít với nhau.",
+    body: "Service nói chuyện qua queue và saga, không dính chặt vào nhau.",
     visual: "flow",
   },
   {
     title: "Kỷ luật hiệu năng",
-    body: "Coi LCP, INP và ngân sách bundle là yêu cầu của sản phẩm, không phải việc dọn dẹp về sau.",
+    body: "LCP, INP và ngân sách bundle là điều kiện để ship, không phải chuyện dọn về sau.",
     visual: "perf",
   },
   {
     title: "Thiết kế hệ thống",
-    body: "Chốt ranh giới, contract API và cách xử lý lỗi trước khi viết dòng code đầu tiên.",
+    body: "Chốt ranh giới, contract API và cách xử lý lỗi trước khi gõ dòng code đầu tiên.",
     visual: "orbit",
   },
 ];
@@ -349,42 +349,42 @@ export const testimonials: typeof import("./portfolio").testimonials = [
 export const engagement: typeof import("./portfolio").engagement = [
   {
     name: "Tư vấn",
-    blurb: "Cho đội cần thêm góc nhìn trước khi quyết định.",
+    blurb: "Cho đội cần thêm góc nhìn trước khi xuống tiền quyết định.",
     price: "$95",
     unit: "/giờ",
     features: [
       "Review kiến trúc và code",
-      "Audit hiệu năng kèm bản sửa",
-      "Gợi ý tuyển dụng và stack",
-      "Ghi chú tổng kết gửi sau",
+      "Audit hiệu năng, kèm hướng sửa",
+      "Gợi ý stack và tuyển dụng",
+      "Gửi tổng kết lại sau buổi gọi",
     ],
     highlighted: false,
     cta: "Đặt lịch gọi",
   },
   {
     name: "Hợp đồng",
-    blurb: "Làm cùng đội của bạn, ship theo roadmap.",
+    blurb: "Vào làm cùng đội bạn, ship theo roadmap.",
     price: "$5,500",
     unit: "/tháng",
     features: [
-      "Lập trình viên full-stack làm riêng cho dự án",
-      "Xây sản phẩm trọn vòng",
-      "Chịu trách nhiệm design system",
-      "Demo hằng tuần và cập nhật bằng văn bản",
+      "Một dev full-stack riêng cho dự án",
+      "Xây sản phẩm từ đầu đến lúc lên sóng",
+      "Chủ động design system",
+      "Demo mỗi tuần, cập nhật rõ ràng",
     ],
     highlighted: true,
     cta: "Xem lịch trống",
   },
   {
     name: "Full-time",
-    blurb: "Tìm một đội để gắn bó và đi sâu.",
+    blurb: "Tìm một đội để gắn bó lâu dài và đào sâu.",
     price: "Trao đổi",
     unit: "",
     features: [
-      "Vị trí lập trình viên full-stack",
-      "Ưu tiên làm từ xa, GMT+7",
+      "Vị trí dev full-stack",
+      "Ưu tiên remote, GMT+7",
       "Viết code có tư duy sản phẩm",
-      "Nhận trách nhiệm dài hạn",
+      "Nhận phần việc dài hạn",
     ],
     highlighted: false,
     cta: "Gửi lời giới thiệu",

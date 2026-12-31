@@ -1,0 +1,23 @@
+{
+  "lang": "vi",
+  "status": "published",
+  "posts": [
+    {
+      "slug": "goi-roi-saga-dat-ve-rabbitmq",
+      "title": "Gỡ một saga đặt vé trên RabbitMQ lúc 2h sáng",
+      "excerpt": "Lần theo một đơn đặt vé đi qua mười service, dựng trace từng bước, rồi cắt tải báo cáo khoảng 70%.",
+      "body": "# Đặt vé không bao giờ chỉ đi qua một service\n\nECP là hệ thống phân phối vé cho một hãng bay quốc gia. Mười service nhận traffic đặt vé, nói chuyện với nhau bằng saga trên RabbitMQ. Mỗi bước nằm ở một service riêng, nên khi một đơn kẹt giữa chừng, mở log từng chỗ một gần như không ra gì.\n\n## Khi đơn hàng dừng ở giữa saga\n\nCa trực hay gặp kiểu này: đơn đã trừ chỗ nhưng bước thanh toán không báo về, hoặc ngược lại. Saga không rollback ngay, mà chờ một compensating transaction chạy đúng thứ tự. Nếu một message bị consume trễ hoặc retry quá số lần cho phép, toàn bộ chuỗi phía sau treo lại.\n\nLúc đó thêm log cũng chẳng đỡ. Cần một màn hình thấy hết hành trình của một đơn.\n\n## Dựng trace từng bước thay vì đoán\n\nMình làm hai trang trong cổng quản trị và cổng developer: tìm kiếm giao dịch theo mã đơn, và xem diễn biến từng bước service đã đi qua. Để đọc được payload SOAP XML từ đối tác hãng bay mà không tốn băng thông, mình giải nén gzip ngay trên trình duyệt.\n\n- Mỗi bước saga hiện rõ thời điểm vào, thời điểm ra và trạng thái.\n- Payload XML giải nén ngay ở client, chỉ kéo khi ai đó mở xem chi tiết.\n- Có mã đơn là truy được toàn bộ chuỗi, không phải mở log của từng service.\n\nTừ đó câu hỏi lúc 2h sáng đổi từ \"lỗi ở đâu\" sang \"bước nào chưa báo về\".\n\n## Ba phép nối bảng biến mất\n\nBáo cáo đơn hàng trước đó kéo ba phép join để lấy đủ thông tin, nên tải chậm và khó tối ưu. Mình tách thành một job đồng bộ riêng, đổ sẵn dữ liệu cần thiết cho trang báo cáo. Trang chỉ đọc một nguồn, thời gian tải giảm khoảng 70%.\n\nĐổi độ trễ của báo cáo lấy tốc độ đọc. Với báo cáo vận hành thì đáng, còn luồng đặt vé thì không bao giờ đánh đổi.\n\n## Cái giữ hệ thống sống qua ca trực\n\nMình thêm trang theo dõi môi trường và các job báo động định kỳ qua Prometheus cho đội vận hành. Service nào bắt đầu retry nhiều hơn bình thường là báo động chạy trước, trước khi có người gọi điện.\n\n## Rút ra\n\nSaga trên RabbitMQ không khó ở thuật toán, khó ở chỗ có nhìn thấy chuyện gì đang xảy ra không. Trước khi tối ưu bất cứ bước nào, làm cho một đơn kể lại được hết hành trình của nó. Thấy rõ bước nào đang chờ rồi, phần còn lại thường chỉ là sửa một điều kiện retry hay một trường OpenAPI lệch nhau.\n",
+      "category": "Distributed systems",
+      "tags": ["RabbitMQ", "Spring Boot", "Observability", "Saga"],
+      "publishedAt": "2026-12-31",
+      "updatedAt": "2026-12-31T00:00:00.000Z",
+      "coverImage": "/projects/ecp.webp",
+      "authorName": "Thai",
+      "authorUrl": "https://github.com/duythaidev",
+      "seoTitle": "Gỡ saga đặt vé trên RabbitMQ",
+      "seoDescription": "Lần theo một đơn vé qua mười service, dựng trace từng bước và cắt tải báo cáo khoảng 70%.",
+      "pinned": false,
+      "relatedPostIds": []
+    }
+  ]
+}
