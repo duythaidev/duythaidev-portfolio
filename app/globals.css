@@ -866,6 +866,38 @@ section[id] {
   background: #c9f556;
 }
 
+.aeline-lang-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.2rem;
+  border: 1px solid #e4e4e8;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.7);
+}
+
+.aeline-lang-opt {
+  padding: 0.35rem 0.55rem;
+  border-radius: 999px;
+  font-family: var(--font-mono), monospace;
+  font-size: 0.625rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  color: #8a8a8a;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.aeline-lang-opt:hover {
+  color: #050505;
+}
+
+.aeline-lang-opt.is-active {
+  background: #050505;
+  color: #d6fd70;
+}
+
 .aeline-menu-btn {
   display: none;
   position: relative;

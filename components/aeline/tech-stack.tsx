@@ -24,7 +24,9 @@ import {
 } from "react-icons/si";
 import { AnimatedBeam } from "@/components/animated-beam";
 import { Icons } from "@/components/tech-stack-section";
-import { stackGroups } from "@/data/portfolio";
+import type { Locale } from "@/lib/i18n/config";
+import { getContent } from "@/lib/i18n/content";
+import { getDictionary } from "@/lib/i18n/dictionaries";
 import { SectionHead } from "./ui";
 
 const TECH: Record<string, { Icon: IconType; color: string }> = {
@@ -104,7 +106,9 @@ function GroupCard({
   );
 }
 
-export function TechStack() {
+export function TechStack({ locale }: { locale: Locale }) {
+  const { stackGroups } = getContent(locale);
+  const t = getDictionary(locale).techStack;
   const containerRef = useRef<HTMLDivElement>(null);
   const hubRef = useRef<HTMLDivElement>(null);
   const frontendRef = useRef<HTMLSpanElement>(null);
@@ -119,15 +123,15 @@ export function TechStack() {
       <div className="shell">
         <div data-reveal>
           <SectionHead
-            tag="Toolkit"
+            tag={t.tag}
             align="left"
             title={
               <>
-                What I actually
-                <br className="hidden md:block" /> reach for
+                {t.titleLine1}
+                <br className="hidden md:block" /> {t.titleLine2}
               </>
             }
-            sub="The stack I ship with, grouped the way the work actually splits."
+            sub={t.sub}
           />
         </div>
 

@@ -6,6 +6,7 @@ import { ProjectCard } from "@/components/project-card";
 import { TextEffect } from "@/components/text-effect";
 import { PinContainer } from "@/components/ui/3d-pin";
 import { useInView } from "@/hooks/use-in-view";
+import { env } from "@/lib/env";
 
 const projects = [
   {
@@ -73,7 +74,7 @@ export function ProjectsSection() {
             <PinContainer
               key={project.title}
               title="github.com/duythaidev"
-              href="https://github.com/duythaidev"
+              href={env.GITHUB_URL}
               className="mb-6"
             >
               <BlurFade key={project.title} delay={0.2 + index * 0.1} inView>

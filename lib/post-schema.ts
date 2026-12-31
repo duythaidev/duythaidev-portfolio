@@ -14,6 +14,7 @@ export const postSchema = z.object({
   tags: z.array(z.string().trim().min(1).max(30)).max(8),
   publishedAt: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "định dạng YYYY-MM-DD"),
   status: z.enum(["draft", "published"]),
+  lang: z.enum(["en", "vi"]).optional().default("en"),
   updatedAt: z.string(),
   coverImage: z.string().trim().max(500).optional().default(""),
   authorName: z.string().trim().max(80).optional().default(""),

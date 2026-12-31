@@ -3,11 +3,15 @@
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { motion } from "motion/react";
 import { useState } from "react";
-import { experience } from "@/data/portfolio";
+import type { Locale } from "@/lib/i18n/config";
+import { getContent } from "@/lib/i18n/content";
+import { getDictionary } from "@/lib/i18n/dictionaries";
 import { cn } from "@/lib/utils";
 import { ArrowButton, Chip, SectionHead } from "./ui";
 
-export function Experience() {
+export function Experience({ locale }: { locale: Locale }) {
+  const { experience } = getContent(locale);
+  const t = getDictionary(locale).experience;
   const [active, setActive] = useState(0);
   const item = experience[active];
   const pad = (n: number) => String(n).padStart(2, "0");
@@ -17,18 +21,18 @@ export function Experience() {
       <div className="shell">
         <div data-reveal>
           <SectionHead
-            tag="Career milestones"
+            tag={t.tag}
             align="left"
             title={
               <>
-                Different teams.
-                <br className="hidden md:block" /> One through-line.
+                {t.titleLine1}
+                <br className="hidden md:block" /> {t.titleLine2}
               </>
             }
-            sub="From a training platform to a national carrier's booking system. The through-line is owning the whole slice, not just the ticket."
+            sub={t.sub}
             action={
               <ArrowButton href="#contact" tone="outline" size="sm">
-                Start a conversation
+                {t.action}
               </ArrowButton>
             }
           />
@@ -37,8 +41,8 @@ export function Experience() {
         <div className="mt-12 grid gap-10 lg:grid-cols-[minmax(0,0.92fr)_minmax(0,1.08fr)] lg:gap-14">
           <div data-reveal="scroll">
             <div className="mb-5 flex items-baseline justify-between border-b border-[#efeff2] pb-4">
-              <span className="eyebrow">Career timeline</span>
-              <span className="mono-label text-[#a0a0a0]">since 2024</span>
+              <span className="eyebrow">{t.timeline}</span>
+              <span className="mono-label text-[#a0a0a0]">{t.since}</span>
             </div>
 
             <ol className="relative">
@@ -148,7 +152,7 @@ export function Experience() {
               <div className="flex items-center justify-between gap-3">
                 <div className="flex items-center gap-2.5">
                   <span className="mono-label text-[10px] text-[#8a8a8a]">{item.period}</span>
-                  {item.current && <Chip tone="lime">Current</Chip>}
+                  {item.current && <Chip tone="lime">{t.current}</Chip>}
                 </div>
                 <span className="mono-label text-[10px] text-[#a0a0a0]">
                   {pad(active + 1)} / {pad(experience.length)}
@@ -164,7 +168,7 @@ export function Experience() {
 
               <div className="my-7 border-t border-[#efeff2]" />
 
-              <p className="eyebrow">System achievements & contributions</p>
+              <p className="eyebrow">{t.achievements}</p>
               <ol className="mt-4">
                 {item.points.map((point, i) => (
                   <li
@@ -187,7 +191,7 @@ export function Experience() {
               {item.tags && (
                 <>
                   <div className="my-7 border-t border-[#efeff2]" />
-                  <p className="eyebrow">Featured stack</p>
+                  <p className="eyebrow">{t.featuredStack}</p>
                   <div className="mt-4 flex flex-wrap gap-1.5">
                     {item.tags.map((tag) => (
                       <span
@@ -203,7 +207,7 @@ export function Experience() {
 
               <div className="mt-8 flex items-center justify-between border-t border-[#efeff2] pt-4">
                 <span className="mono-label text-[9.5px] text-[#a0a0a0]">{item.milestone}</span>
-                <span className="mono-label text-[9.5px] text-[#a0a0a0]">duythaidev / career</span>
+                <span className="mono-label text-[9.5px] text-[#a0a0a0]">{t.careerFooter}</span>
               </div>
             </motion.article>
           </div>

@@ -1,5 +1,7 @@
 import type React from "react";
-import { expertise } from "@/data/portfolio";
+import type { Locale } from "@/lib/i18n/config";
+import { getContent } from "@/lib/i18n/content";
+import { getDictionary } from "@/lib/i18n/dictionaries";
 import { cn } from "@/lib/utils";
 import { SectionHead } from "./ui";
 
@@ -30,7 +32,7 @@ const events = [
   { name: "payment.captured", ms: "28ms" },
 ];
 
-function FlowVisual() {
+function FlowVisual({ sagaComplete }: { sagaComplete: string }) {
   return (
     <div className="w-[220px] space-y-1.5">
       <div data-anim="stagger-rows" className="space-y-1.5">
@@ -55,7 +57,7 @@ function FlowVisual() {
       <div className="flex items-center gap-2 px-1 pt-1.5">
         <span className="h-px flex-1 bg-[#efeff2]" />
         <span className="font-mono text-[8.5px] uppercase tracking-[0.14em] text-[#a8a8a8]">
-          saga complete
+          {sagaComplete}
         </span>
         <span className="h-px flex-1 bg-[#efeff2]" />
       </div>
@@ -65,13 +67,13 @@ function FlowVisual() {
 
 const bars = [34, 50, 42, 64, 55, 78, 100];
 
-function PerfVisual() {
+function PerfVisual({ performance, last7days }: { performance: string; last7days: string }) {
   return (
     <div className="w-[206px] rounded-2xl bg-[#050505] p-4 text-white">
       <p className="font-mono text-[8.5px] uppercase tracking-[0.14em] text-white/45">
-        Performance
+        {performance}
       </p>
-      <p className="mt-1 text-[10.5px] text-white/55">Last 7 days</p>
+      <p className="mt-1 text-[10.5px] text-white/55">{last7days}</p>
       <div className="mt-2.5 flex items-end gap-2">
         <span className="display text-[1.9rem] leading-none">49%</span>
         <span className="mb-1 rounded-full bg-[#d6fd70] px-1.5 py-0.5 font-mono text-[8.5px] text-[#050505]">
@@ -158,37 +160,54 @@ function OrbitVisual() {
   );
 }
 
-const visuals: Record<string, () => React.ReactElement> = {
-  ui: UiVisual,
-  flow: FlowVisual,
-  perf: PerfVisual,
-  orbit: OrbitVisual,
-};
+function VisualFor({
+  kind,
+  sagaComplete,
+  performance,
+  last7days,
+}: {
+  kind: string;
+  sagaComplete: string;
+  performance: string;
+  last7days: string;
+}) {
+  if (kind === "flow") return <FlowVisual sagaComplete={sagaComplete} />;
+  if (kind === "perf") return <PerfVisual performance={performance} last7days={last7days} />;
+  if (kind === "orbit") return <OrbitVisual />;
+  return <UiVisual />;
+}
 
-export function Expertise() {
+export function Expertise({ locale }: { locale: Locale }) {
+  const { expertise } = getContent(locale);
+  const t = getDictionary(locale).expertise;
+
   return (
     <section id="expertise" className="section-y">
       <div className="shell">
         <div data-reveal>
           <SectionHead
-            tag="Expertise"
+            tag={t.tag}
             title={
               <>
-                Where interface craft meets
-                <br className="hidden md:block" /> system design
+                {t.titleLine1}
+                <br className="hidden md:block" /> {t.titleLine2}
               </>
             }
-            sub="Four things I keep coming back to, regardless of the stack a team happens to use."
+            sub={t.sub}
           />
         </div>
 
         <div data-reveal="scroll" className="aeline-expertise-wrap mt-12">
           {expertise.map((item, i) => {
-            const Visual = visuals[item.visual] ?? UiVisual;
             return (
               <article key={item.title} data-anim="card-reveal" className="aeline-expertise-card">
                 <div className="aeline-expertise-visual">
-                  <Visual />
+                  <VisualFor
+                    kind={item.visual}
+                    sagaComplete={t.sagaComplete}
+                    performance={t.performance}
+                    last7days={t.last7days}
+                  />
                 </div>
                 <div className="px-5 pb-6 pt-6 text-center">
                   <h3 data-anim="fade-up" className="display-sm text-[1.25rem]">

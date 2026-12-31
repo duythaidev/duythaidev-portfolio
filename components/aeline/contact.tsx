@@ -3,15 +3,20 @@
 import { ArrowUpRight, Clock, Mail, MapPin } from "lucide-react";
 import type React from "react";
 import { useState } from "react";
-import { profile } from "@/data/portfolio";
+import type { Locale } from "@/lib/i18n/config";
+import { getContent } from "@/lib/i18n/content";
+import { getDictionary } from "@/lib/i18n/dictionaries";
 import { AvatarStack, Chip } from "./ui";
 
-const fields = [
-  { id: "name", label: "Name", type: "text", placeholder: "Your name" },
-  { id: "email", label: "Email", type: "email", placeholder: "you@company.com" },
-] as const;
+export function Contact({ locale }: { locale: Locale }) {
+  const { profile } = getContent(locale);
+  const t = getDictionary(locale).contact;
 
-export function Contact() {
+  const fields = [
+    { id: "name", label: t.name, type: "text", placeholder: t.namePlaceholder },
+    { id: "email", label: t.email, type: "email", placeholder: t.emailPlaceholder },
+  ] as const;
+
   const [form, setForm] = useState({ name: "", email: "", message: "" });
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
   const [error, setError] = useState("");
@@ -27,12 +32,12 @@ export function Contact() {
         body: JSON.stringify(form),
       });
       const data = (await res.json()) as { error?: string };
-      if (!res.ok) throw new Error(data.error ?? "Không gửi được tin nhắn.");
+      if (!res.ok) throw new Error(data.error ?? t.errorFallback);
       setStatus("sent");
       setForm({ name: "", email: "", message: "" });
     } catch (err) {
       setStatus("error");
-      setError(err instanceof Error ? err.message : "Không gửi được tin nhắn.");
+      setError(err instanceof Error ? err.message : t.errorFallback);
     }
   };
 
@@ -51,23 +56,21 @@ export function Contact() {
           <div data-reveal className="text-white">
             <div className="flex items-center gap-3">
               <AvatarStack size={26} />
-              <span className="mono-label text-white/70">Trusted by teams of 5 to 500</span>
+              <span className="mono-label text-white/70">{t.trusted}</span>
             </div>
 
             <h2 className="display mt-7 max-w-[30rem] text-[clamp(1.9rem,3.4vw,2.85rem)]">
-              Let&apos;s build something worth shipping
+              {t.title}
             </h2>
 
             <p className="mt-5 max-w-[27rem] text-[0.9375rem] leading-relaxed text-white/72">
-              I take on a small number of engagements at a time so the work gets real attention.
-              Tell me what you&apos;re building and I&apos;ll tell you honestly whether I&apos;m the
-              right fit.
+              {t.body}
             </p>
 
             <div className="mt-7 flex flex-wrap items-center gap-2.5">
-              <Chip tone="lime">{profile.availability}</Chip>
-              <Chip tone="glass">{profile.location}</Chip>
-              <Chip tone="glass">GMT+7</Chip>
+              <Chip tone="lime">{t.availability}</Chip>
+              <Chip tone="glass">{t.location}</Chip>
+              <Chip tone="glass">{t.gmt}</Chip>
             </div>
 
             <div className="mt-8 flex flex-col gap-2.5 text-[13px] text-white/72">
@@ -78,10 +81,10 @@ export function Contact() {
                 <Mail className="size-3.5" /> {profile.email}
               </a>
               <span className="flex items-center gap-2.5">
-                <Clock className="size-3.5" /> Usually replies within a day
+                <Clock className="size-3.5" /> {t.replyTime}
               </span>
               <span className="flex items-center gap-2.5">
-                <MapPin className="size-3.5" /> Remote-first, open to relocation
+                <MapPin className="size-3.5" /> {t.remote}
               </span>
             </div>
           </div>
@@ -91,7 +94,7 @@ export function Contact() {
               onSubmit={submit}
               className="rounded-[28px] bg-white p-5 shadow-[0_24px_60px_rgba(0,0,0,0.18)] md:p-6"
             >
-              <p className="mono-label text-[#8a8a8a]">Start a conversation</p>
+              <p className="mono-label text-[#8a8a8a]">{t.formTitle}</p>
 
               <div className="mt-4 space-y-3.5">
                 {fields.map((f) => (
@@ -113,13 +116,13 @@ export function Contact() {
 
                 <div>
                   <label htmlFor="message" className="mono-label mb-1.5 block text-[#a0a0a0]">
-                    Message
+                    {t.message}
                   </label>
                   <textarea
                     id="message"
                     required
                     rows={3}
-                    placeholder="What are you building, and what's in the way?"
+                    placeholder={t.messagePlaceholder}
                     value={form.message}
                     onChange={(e) => setForm({ ...form, message: e.target.value })}
                     className="w-full resize-none rounded-xl border border-transparent bg-[#f4f4f4] px-3.5 py-3 text-[13.5px] leading-relaxed text-[#050505] outline-none transition-colors placeholder:text-[#a8a8a8] focus:border-[#050505] focus:bg-white"
@@ -132,11 +135,7 @@ export function Contact() {
                 className="group mt-4 flex h-12 w-full items-center justify-center gap-2 rounded-full bg-[#d6fd70] transition-colors hover:bg-[#c9f556]"
               >
                 <span className="mono-label text-[#050505]">
-                  {status === "sending"
-                    ? "Sending…"
-                    : status === "sent"
-                      ? "Message saved"
-                      : "Send message"}
+                  {status === "sending" ? t.sending : status === "sent" ? t.sent : t.send}
                 </span>
                 <span className="grid size-7 place-items-center rounded-full bg-[#050505] transition-transform duration-300 group-hover:rotate-45">
                   <ArrowUpRight className="size-3.5 text-[#d6fd70]" />
@@ -144,18 +143,16 @@ export function Contact() {
               </button>
 
               {status === "sent" && (
-                <p className="mt-3 text-center text-[11px] text-[#050505]">
-                  Tin nhắn đã được lưu. Cảm ơn bạn. Tôi sẽ trả lời sớm.
-                </p>
+                <p className="mt-3 text-center text-[11px] text-[#050505]">{t.sentNote}</p>
               )}
               {status === "error" && (
                 <p role="alert" className="mt-3 text-center text-[11px] text-[#ff3336]">
-                  {error} Gửi trực tiếp qua email bên dưới cũng được.
+                  {error} {t.errorSuffix}
                 </p>
               )}
 
               <p className="mt-3 text-center text-[11px] leading-relaxed text-[#a0a0a0]">
-                Or email directly at{" "}
+                {t.orEmail}{" "}
                 <a
                   href={`mailto:${profile.email}`}
                   className="text-[#050505] underline underline-offset-2"

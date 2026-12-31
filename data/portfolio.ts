@@ -1,16 +1,18 @@
+import { env } from "@/lib/env";
+
 export const profile = {
   name: "duythaidev",
   role: "Full-stack Developer",
-  email: "contact@duythaidev.com",
-  location: "Hanoi, Vietnam",
+  email: env.EMAIL,
+  location: env.LOCATION,
   availability: "Available for work",
   headline: ["Building products where", "design meets engineering"],
   sub: "Full-stack developer building products across the stack, from airline distribution to SAT prep platforms.",
   trustLine: ["Full-stack Developer", "30+ products", "100K+ users"],
   socials: [
-    { label: "GitHub", href: "https://github.com/duythaidev" },
-    { label: "LinkedIn", href: "https://linkedin.com/in/duythaidev" },
-    { label: "Facebook", href: "https://facebook.com/duythaidev" },
+    { label: "GitHub", href: env.GITHUB_URL },
+    { label: "LinkedIn", href: env.LINKEDIN_URL },
+    { label: "Facebook", href: env.FACEBOOK_URL },
   ],
 };
 

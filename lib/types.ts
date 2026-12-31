@@ -14,9 +14,11 @@ export type GuestbookEntry = {
 };
 
 export type PostStatus = "draft" | "published";
+export type PostLang = "en" | "vi";
 
 export type Post = {
   slug: string;
+  lang: PostLang;
   title: string;
   excerpt: string;
   body: string;

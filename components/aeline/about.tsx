@@ -1,6 +1,8 @@
 import { Sparkles, Zap } from "lucide-react";
 import type React from "react";
-import { about, testimonials } from "@/data/portfolio";
+import type { Locale } from "@/lib/i18n/config";
+import { getContent } from "@/lib/i18n/content";
+import { getDictionary } from "@/lib/i18n/dictionaries";
 import { AvatarStack } from "./ui";
 
 function TitleIcon({ children }: { children: React.ReactNode }) {
@@ -16,7 +18,9 @@ function statParts(value: string) {
   return match ? { n: Number(match[1]), suffix: match[2] } : { n: 0, suffix: value };
 }
 
-export function About() {
+export function About({ locale }: { locale: Locale }) {
+  const { about, testimonials } = getContent(locale);
+  const t = getDictionary(locale).about;
   const [years, commitment, products, users] = about.stats;
   const y = statParts(years.value);
   const c = statParts(commitment.value);
@@ -27,7 +31,7 @@ export function About() {
     <section id="about" className="section-y">
       <div className="shell">
         <div data-reveal className="flex flex-col items-center">
-          <span className="eyebrow">About</span>
+          <span className="eyebrow">{t.eyebrow}</span>
         </div>
 
         <div data-reveal className="mt-6 flex justify-center">

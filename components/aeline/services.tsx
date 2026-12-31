@@ -2,7 +2,9 @@
 
 import { Code2, Gauge, Layers } from "lucide-react";
 import { useEffect, useState } from "react";
-import { services } from "@/data/portfolio";
+import type { Locale } from "@/lib/i18n/config";
+import { getContent } from "@/lib/i18n/content";
+import { getDictionary } from "@/lib/i18n/dictionaries";
 import { cn } from "@/lib/utils";
 import { ArrowButton, SectionHead } from "./ui";
 
@@ -13,7 +15,9 @@ const images = [
   "/aeline/service-img-3.webp",
 ];
 
-export function Services() {
+export function Services({ locale }: { locale: Locale }) {
+  const { services } = getContent(locale);
+  const t = getDictionary(locale).services;
   const [active, setActive] = useState(0);
   const [hovering, setHovering] = useState(false);
 
@@ -31,18 +35,18 @@ export function Services() {
       <div className="shell">
         <div data-reveal>
           <SectionHead
-            tag="Services"
+            tag={t.tag}
             align="left"
             title={
               <>
-                What I actually
-                <br className="hidden md:block" /> do all day
+                {t.titleLine1}
+                <br className="hidden md:block" /> {t.titleLine2}
               </>
             }
-            sub="Three ways teams bring me in. Most engagements start with one and drift into the others."
+            sub={t.sub}
             action={
               <ArrowButton href="#contact" tone="outline" size="sm">
-                Get started
+                {t.action}
               </ArrowButton>
             }
           />

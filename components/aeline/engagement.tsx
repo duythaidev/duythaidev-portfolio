@@ -1,24 +1,28 @@
 import { Briefcase, Check, Compass, Layers } from "lucide-react";
-import { engagement } from "@/data/portfolio";
+import type { Locale } from "@/lib/i18n/config";
+import { getContent } from "@/lib/i18n/content";
+import { getDictionary } from "@/lib/i18n/dictionaries";
 import { cn } from "@/lib/utils";
 import { SectionHead } from "./ui";
 
 const icons = [Compass, Layers, Briefcase];
 
-export function Engagement() {
+export function Engagement({ locale }: { locale: Locale }) {
+  const { engagement } = getContent(locale);
+  const t = getDictionary(locale).engagement;
   return (
     <section id="engagement" className="section-y">
       <div className="shell">
         <div data-reveal>
           <SectionHead
-            tag="Engagement"
+            tag={t.tag}
             title={
               <>
-                Three ways to
-                <br className="hidden md:block" /> work together
+                {t.titleLine1}
+                <br className="hidden md:block" /> {t.titleLine2}
               </>
             }
-            sub="Pick the shape that fits where you are. Every option starts with a short call to check the fit."
+            sub={t.sub}
           />
         </div>
 

@@ -1,4 +1,6 @@
-import { profile } from "@/data/portfolio";
+import type { Locale } from "@/lib/i18n/config";
+import { getContent } from "@/lib/i18n/content";
+import { getDictionary } from "@/lib/i18n/dictionaries";
 import { ArrowButton } from "./ui";
 
 const groups = [
@@ -49,7 +51,10 @@ function Stars() {
   );
 }
 
-export function Hero() {
+export function Hero({ locale }: { locale: Locale }) {
+  const { profile } = getContent(locale);
+  const t = getDictionary(locale).hero;
+
   return (
     <section id="top" className="aeline-hero">
       <div className="aeline-hero-panel">
@@ -75,12 +80,12 @@ export function Hero() {
           <div data-hero-fade className="aeline-hero-actions">
             <span data-hero-btn className="inline-flex">
               <ArrowButton href="#work" tone="ghost" showArrow={false}>
-                View work
+                {t.viewWork}
               </ArrowButton>
             </span>
             <span data-hero-btn className="inline-flex">
               <ArrowButton href="#contact" tone="lime">
-                Get in touch
+                {t.getInTouch}
               </ArrowButton>
             </span>
           </div>

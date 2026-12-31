@@ -2,11 +2,13 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { env } from "@/lib/env";
 import { generateSlug } from "@/lib/slug";
-import type { Post, PostStatus } from "@/lib/types";
+import type { Post, PostLang, PostStatus } from "@/lib/types";
 
 type Draft = {
   slug: string;
+  lang: PostLang;
   title: string;
   excerpt: string;
   body: string;
@@ -25,6 +27,7 @@ type Draft = {
 
 const empty: Draft = {
   slug: "",
+  lang: "en",
   title: "",
   excerpt: "",
   body: "",
@@ -34,7 +37,7 @@ const empty: Draft = {
   status: "draft",
   coverImage: "",
   authorName: "duythaidev",
-  authorUrl: "https://github.com/duythaidev",
+  authorUrl: env.GITHUB_URL,
   seoTitle: "",
   seoDescription: "",
   pinned: false,
@@ -236,6 +239,20 @@ export default function AdminPage() {
                   <option value="published">published</option>
                 </select>
               </div>
+              <div>
+                <label htmlFor="lang" className="mono-label mb-1.5 block text-[#a0a0a0]">
+                  Language
+                </label>
+                <select
+                  id="lang"
+                  value={draft.lang}
+                  onChange={(e) => setDraft({ ...draft, lang: e.target.value as PostLang })}
+                  className="h-11 w-full rounded-xl bg-[#f2f2f2] px-3.5 text-[13.5px] outline-none focus:bg-white focus:ring-1 focus:ring-[#050505]"
+                >
+                  <option value="en">English (/blog)</option>
+                  <option value="vi">Tiếng Việt (/vi/blog)</option>
+                </select>
+              </div>
             </div>
             <button
               type="button"
@@ -278,7 +295,7 @@ export default function AdminPage() {
                   [
                     ["coverImage", "Cover image URL", "https://…/cover.webp"],
                     ["authorName", "Author name", "duythaidev"],
-                    ["authorUrl", "Author URL", "https://github.com/duythaidev"],
+                    ["authorUrl", "Author URL", env.GITHUB_URL],
                     ["seoTitle", "SEO title", "Để trống = dùng title"],
                     ["seoDescription", "SEO description", "Để trống = dùng excerpt"],
                     ["relatedPostIds", "Related slugs (comma)", "slug-khac, slug-nua"],
@@ -358,7 +375,7 @@ export default function AdminPage() {
                   <div className="min-w-0 flex-1">
                     <p className="text-[13.5px] text-[#050505]">{post.title}</p>
                     <p className="mono-label mt-1 text-[9.5px] text-[#8a8a8a]">
-                      {post.slug} / {post.status}
+                      {post.slug} / {post.lang ?? "en"} / {post.status}
                       {post.pinned ? " / pinned" : ""}
                     </p>
                   </div>
@@ -367,6 +384,7 @@ export default function AdminPage() {
                     onClick={() => {
                       setDraft({
                         slug: post.slug,
+                        lang: post.lang ?? "en",
                         title: post.title,
                         excerpt: post.excerpt,
                         body: post.body,

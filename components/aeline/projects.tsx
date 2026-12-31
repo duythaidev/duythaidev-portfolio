@@ -3,39 +3,44 @@
 import { useState } from "react";
 import { ProjectCard } from "@/components/project-card";
 import { PinContainer } from "@/components/ui/3d-pin";
-import { type ProjectCategory, projects } from "@/data/portfolio";
+import { env } from "@/lib/env";
+import type { Locale } from "@/lib/i18n/config";
+import { getContent } from "@/lib/i18n/content";
+import { getDictionary } from "@/lib/i18n/dictionaries";
 import { cn } from "@/lib/utils";
 import { ArrowButton, SectionHead } from "./ui";
 
-type Filter = "All" | ProjectCategory;
+type Filter = "All" | "Platform" | "Internal";
 
-const FILTERS: { label: Filter; note: string }[] = [
-  { label: "All", note: "Everything" },
-  { label: "Platform", note: "Public products" },
-  { label: "Internal", note: "Enterprise" },
-];
-
-export function Projects() {
+export function Projects({ locale }: { locale: Locale }) {
+  const { projects } = getContent(locale);
+  const t = getDictionary(locale).projects;
   const [filter, setFilter] = useState<Filter>("All");
   const visible = filter === "All" ? projects : projects.filter((p) => p.category === filter);
+
+  const FILTERS: { label: Filter; note: string }[] = [
+    { label: "All", note: t.notes.all },
+    { label: "Platform", note: t.notes.platform },
+    { label: "Internal", note: t.notes.internal },
+  ];
 
   return (
     <section id="work" className="section-y">
       <div className="shell">
         <div data-reveal>
           <SectionHead
-            tag="Selected work"
+            tag={t.tag}
             align="left"
             title={
               <>
-                Things I&apos;ve shipped
-                <br className="hidden md:block" /> and still stand behind
+                {t.titleLine1}
+                <br className="hidden md:block" /> {t.titleLine2}
               </>
             }
-            sub={`${projects.length} projects: platforms and internal systems. Every thumbnail is the real first screen from production.`}
+            sub={t.sub.replace("{count}", String(projects.length))}
             action={
-              <ArrowButton href="https://github.com/duythaidev" tone="outline" size="sm">
-                GitHub
+              <ArrowButton href={env.GITHUB_URL} tone="outline" size="sm">
+                {t.action}
               </ArrowButton>
             }
           />
@@ -48,6 +53,12 @@ export function Projects() {
                 ? projects.length
                 : projects.filter((p) => p.category === label).length;
             const active = filter === label;
+            const display =
+              label === "All"
+                ? t.filters.all
+                : label === "Platform"
+                  ? t.filters.platform
+                  : t.filters.internal;
             return (
               <button
                 key={label}
@@ -56,7 +67,7 @@ export function Projects() {
                 aria-pressed={active}
                 className={cn("aeline-filter", active && "is-active")}
               >
-                {label}
+                {display}
                 <span className="aeline-filter-count">{String(count).padStart(2, "0")}</span>
                 <span className="sr-only">{note}</span>
               </button>

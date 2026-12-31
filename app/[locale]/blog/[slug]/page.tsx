@@ -7,6 +7,9 @@ import { Navbar } from "@/components/aeline/navbar";
 import { extractToc, PostBody, readingMinutes } from "@/components/blog/post-body";
 import { ShareButtons } from "@/components/blog/share-buttons";
 import { getPost, listPosts } from "@/lib/data-store";
+import { env } from "@/lib/env";
+import { isLocale, type Locale, localeHref } from "@/lib/i18n/config";
+import { getDictionary } from "@/lib/i18n/dictionaries";
 import {
   absoluteUrl,
   OG_IMAGE,
@@ -19,28 +22,37 @@ import {
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
-type Props = { params: Promise<{ slug: string }> };
+type Props = { params: Promise<{ locale: string; slug: string }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const { slug } = await params;
+  const { locale, slug } = await params;
+  if (!isLocale(locale)) return {};
   const post = await getPost(slug);
-  if (!post) return { title: "Writing", robots: { index: false, follow: true } };
-
+  const t = getDictionary(locale).blog;
+  if (!post) return { title: t.notFoundTitle, robots: { index: false, follow: true } };
+  const dict = getDictionary(locale);
   const title = post.seoTitle || post.title;
   const description = post.seoDescription || post.excerpt || SITE_DESCRIPTION;
-  const url = `/blog/${post.slug}`;
+  const url = localeHref(`/blog/${post.slug}`, locale);
   const image = post.coverImage ? absoluteUrl(post.coverImage) : absoluteUrl(OG_IMAGE.url);
   const isPublished = post.status === "published";
 
   return {
     title,
     description,
-    alternates: { canonical: url },
+    alternates: {
+      canonical: url,
+      languages: {
+        en: `/blog/${post.slug}`,
+        vi: `/vi/blog/${post.slug}`,
+        "x-default": `/blog/${post.slug}`,
+      },
+    },
     keywords: post.tags,
     authors: [
       {
         name: post.authorName || "duythaidev",
-        url: post.authorUrl || "https://github.com/duythaidev",
+        url: post.authorUrl || env.GITHUB_URL,
       },
     ],
     robots: isPublished
@@ -61,7 +73,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       description,
       url,
       siteName: SITE_NAME,
-      locale: "en_US",
+      locale: locale === "vi" ? "vi_VN" : "en_US",
       publishedTime: post.publishedAt,
       modifiedTime: post.updatedAt,
       authors: [post.authorName || "duythaidev"],
@@ -81,23 +93,34 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 export default async function PostPage({ params }: Props) {
-  const { slug } = await params;
+  const { locale, slug } = await params;
+  if (!isLocale(locale)) notFound();
+  const l: Locale = locale;
+  const dict = getDictionary(l);
+  const t = dict.blog;
+  const p = dict.post;
   const post = await getPost(slug);
-  if (!post || (post.status !== "published" && process.env.NODE_ENV === "production")) {
+  if (
+    !post ||
+    (post.lang ?? "en") !== l ||
+    (post.status !== "published" && process.env.NODE_ENV === "production")
+  ) {
     notFound();
   }
 
-  const all = await listPosts(true);
+  const all = (await listPosts(true)).filter((item) => (item.lang ?? "en") === l);
   const picked = (post.relatedPostIds ?? [])
-    .map((id) => all.find((p) => p.slug === id))
-    .filter((p): p is (typeof all)[number] => Boolean(p));
+    .map((id) => all.find((item) => item.slug === id))
+    .filter((item): item is (typeof all)[number] => Boolean(item));
   const related = (
-    picked.length ? picked : all.filter((p) => p.category === post.category && p.slug !== post.slug)
+    picked.length
+      ? picked
+      : all.filter((item) => item.category === post.category && item.slug !== post.slug)
   ).slice(0, 3);
   const toc = extractToc(post.body);
   const minutes = readingMinutes(post.body);
 
-  const postUrl = absoluteUrl(`/blog/${post.slug}`);
+  const postUrl = absoluteUrl(localeHref(`/blog/${post.slug}`, l));
   const coverImage = post.coverImage ? absoluteUrl(post.coverImage) : absoluteUrl(OG_IMAGE.url);
 
   const jsonLd = {
@@ -111,14 +134,14 @@ export default async function PostPage({ params }: Props) {
         url: postUrl,
         datePublished: post.publishedAt,
         dateModified: post.updatedAt || post.publishedAt,
-        inLanguage: "en",
+        inLanguage: l,
         articleSection: post.category,
         keywords: post.tags.join(", "),
         image: [coverImage],
         author: {
           "@type": "Person",
           name: post.authorName || "duythaidev",
-          url: post.authorUrl || "https://github.com/duythaidev",
+          url: post.authorUrl || env.GITHUB_URL,
         },
         publisher: {
           "@type": "Organization",
@@ -136,8 +159,13 @@ export default async function PostPage({ params }: Props) {
         "@type": "BreadcrumbList",
         "@id": `${postUrl}#breadcrumb`,
         itemListElement: [
-          { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
-          { "@type": "ListItem", position: 2, name: "Writing", item: `${SITE_URL}/blog` },
+          { "@type": "ListItem", position: 1, name: p.breadcrumbHome, item: SITE_URL },
+          {
+            "@type": "ListItem",
+            position: 2,
+            name: p.breadcrumbWriting,
+            item: `${SITE_URL}${localeHref("/blog", l)}`,
+          },
           { "@type": "ListItem", position: 3, name: post.title, item: postUrl },
         ],
       },
@@ -147,7 +175,7 @@ export default async function PostPage({ params }: Props) {
   return (
     <>
       <AelineMotion />
-      <Navbar solid />
+      <Navbar solid locale={l} />
       <main className="min-h-screen bg-white pt-[76px]">
         <script
           type="application/ld+json"
@@ -159,12 +187,12 @@ export default async function PostPage({ params }: Props) {
             aria-label="Breadcrumb"
             className="flex items-center gap-2 mono-label text-[10px] text-[#8a8a8a]"
           >
-            <Link href="/" className="hover:text-[#050505]">
-              Home
+            <Link href={localeHref("/", l)} className="hover:text-[#050505]">
+              {p.breadcrumbHome}
             </Link>
             <span>/</span>
-            <Link href="/blog" className="hover:text-[#050505]">
-              Writing
+            <Link href={localeHref("/blog", l)} className="hover:text-[#050505]">
+              {p.breadcrumbWriting}
             </Link>
             <span>/</span>
             <span className="truncate text-[#050505]">{post.category}</span>
@@ -182,7 +210,7 @@ export default async function PostPage({ params }: Props) {
               <div className="mono-label mt-5 flex flex-wrap items-center gap-2 text-[9.5px] text-[#8a8a8a]">
                 <span>{post.publishedAt}</span>
                 <span>/</span>
-                <span>{minutes} phút đọc</span>
+                <span>{t.minRead.replace("{minutes}", String(minutes))}</span>
                 {post.authorName && (
                   <>
                     <span>/</span>
@@ -202,9 +230,7 @@ export default async function PostPage({ params }: Props) {
                 )}
               </div>
               {post.status === "draft" && (
-                <p className="mono-label mt-3 text-[10px] text-[#ff3336]">
-                  Draft, chỉ xem được ở local
-                </p>
+                <p className="mono-label mt-3 text-[10px] text-[#ff3336]">{p.draftNotice}</p>
               )}
 
               {post.coverImage && (
@@ -219,27 +245,30 @@ export default async function PostPage({ params }: Props) {
               <PostBody body={post.body} />
 
               <div className="mt-12 flex flex-wrap items-center justify-between gap-4 border-t border-[#efeff2] pt-6">
-                <ShareButtons title={post.title} slug={post.slug} />
+                <ShareButtons title={post.title} slug={post.slug} locale={l} />
                 <Link
                   href="/admin"
                   className="mono-label text-[9.5px] text-[#8a8a8a] hover:text-[#050505]"
                 >
-                  Edit →
+                  {p.edit} →
                 </Link>
               </div>
 
               {related.length > 0 && (
                 <section className="mt-16">
-                  <p className="eyebrow">Related writing</p>
+                  <p className="eyebrow">{p.related}</p>
                   <ul className="mt-5 divide-y divide-[#efeff2] border-y border-[#efeff2]">
-                    {related.map((p) => (
-                      <li key={p.slug}>
-                        <Link href={`/blog/${p.slug}`} className="group flex gap-4 py-4">
+                    {related.map((item) => (
+                      <li key={item.slug}>
+                        <Link
+                          href={localeHref(`/blog/${item.slug}`, l)}
+                          className="group flex gap-4 py-4"
+                        >
                           <span className="mono-label text-[10px] text-[#a0a0a0]">
-                            {p.publishedAt}
+                            {item.publishedAt}
                           </span>
                           <span className="display-sm text-[1rem] group-hover:underline group-hover:underline-offset-4">
-                            {p.title}
+                            {item.title}
                           </span>
                         </Link>
                       </li>
@@ -251,7 +280,7 @@ export default async function PostPage({ params }: Props) {
 
             {toc.length > 0 && (
               <aside className="hidden self-start xl:sticky xl:top-28 xl:block">
-                <p className="eyebrow">On this page</p>
+                <p className="eyebrow">{p.onThisPage}</p>
                 <ul className="mt-4 space-y-2 border-l border-[#efeff2]">
                   {toc.map((item) => (
                     <li key={item.id}>
@@ -269,7 +298,7 @@ export default async function PostPage({ params }: Props) {
           </div>
         </article>
       </main>
-      <Footer />
+      <Footer locale={l} />
     </>
   );
 }

@@ -1,10 +1,23 @@
 "use client";
 
 import { useState } from "react";
+import type { Locale } from "@/lib/i18n/config";
+import { localeHref } from "@/lib/i18n/config";
+import { getDictionary } from "@/lib/i18n/dictionaries";
+import { SITE_URL } from "@/lib/seo";
 
-export function ShareButtons({ title, slug }: { title: string; slug: string }) {
+export function ShareButtons({
+  title,
+  slug,
+  locale,
+}: {
+  title: string;
+  slug: string;
+  locale: Locale;
+}) {
+  const t = getDictionary(locale).post;
   const [copied, setCopied] = useState(false);
-  const url = `https://duythaidev.com/blog/${slug}`;
+  const url = `${SITE_URL}${localeHref(`/blog/${slug}`, locale)}`;
 
   const copy = async () => {
     try {
@@ -23,7 +36,7 @@ export function ShareButtons({ title, slug }: { title: string; slug: string }) {
         onClick={copy}
         className="mono-label rounded-full border border-[#efeff2] px-3.5 py-2 text-[9.5px] text-[#585858] hover:border-[#050505]"
       >
-        {copied ? "Copied" : "Copy link"}
+        {copied ? t.copied : t.copyLink}
       </button>
       <a
         href={`https://twitter.com/intent/tweet?text=${encodeURIComponent(title)}&url=${encodeURIComponent(url)}`}

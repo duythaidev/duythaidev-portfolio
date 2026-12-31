@@ -2,40 +2,12 @@
 
 import gsap from "gsap";
 import { useEffect, useRef, useState } from "react";
+import { env } from "@/lib/env";
+import type { Locale } from "@/lib/i18n/config";
+import { localeHref } from "@/lib/i18n/config";
+import { getDictionary } from "@/lib/i18n/dictionaries";
 import { cn } from "@/lib/utils";
-
-const primary = [
-  { label: "Work", href: "/#work" },
-  { label: "About", href: "/#about" },
-  { label: "Writing", href: "/blog" },
-];
-
-const more = [
-  {
-    title: "Sections",
-    items: [
-      { label: "Career", href: "/#experience" },
-      { label: "Stack", href: "/#stack" },
-      { label: "Testimonials", href: "/#testimonials" },
-    ],
-  },
-  {
-    title: "Read",
-    items: [
-      { label: "Blog", href: "/blog" },
-      { label: "Studio notes", href: "/admin" },
-      { label: "Start a project", href: "/#contact" },
-    ],
-  },
-  {
-    title: "Elsewhere",
-    items: [
-      { label: "GitHub", href: "https://github.com/duythaidev" },
-      { label: "LinkedIn", href: "https://linkedin.com/in/duythaidev" },
-      { label: "Email", href: "mailto:contact@duythaidev.com" },
-    ],
-  },
-];
+import { LanguageSwitcher } from "./language-switcher";
 
 function Mark({ className }: { className?: string }) {
   return (
@@ -52,7 +24,43 @@ function Mark({ className }: { className?: string }) {
   );
 }
 
-export function Navbar({ solid = false }: { solid?: boolean }) {
+export function Navbar({ solid = false, locale }: { solid?: boolean; locale: Locale }) {
+  const t = getDictionary(locale).nav;
+  const l = (path: string) => localeHref(path, locale);
+
+  const primary = [
+    { label: t.work, href: l("/#work") },
+    { label: t.about, href: l("/#about") },
+    { label: t.writing, href: l("/blog") },
+  ];
+
+  const more = [
+    {
+      title: t.sections,
+      items: [
+        { label: t.career, href: l("/#experience") },
+        { label: t.stack, href: l("/#stack") },
+        { label: t.testimonials, href: l("/#testimonials") },
+      ],
+    },
+    {
+      title: t.read,
+      items: [
+        { label: t.blog, href: l("/blog") },
+        { label: t.studioNotes, href: "/admin" },
+        { label: t.startProject, href: l("/#contact") },
+      ],
+    },
+    {
+      title: t.elsewhere,
+      items: [
+        { label: t.github, href: env.GITHUB_URL },
+        { label: t.linkedin, href: env.LINKEDIN_URL },
+        { label: t.email, href: `mailto:${env.EMAIL}` },
+      ],
+    },
+  ];
+
   const [ddOpen, setDdOpen] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
 
@@ -147,15 +155,15 @@ export function Navbar({ solid = false }: { solid?: boolean }) {
   return (
     <header className={cn("aeline-nav", solid && "is-solid")}>
       <div className="aeline-nav-inner">
-        <a href="/#top" data-nav-item className="aeline-nav-logo" aria-label="duythaidev home">
+        <a href={l("/#top")} data-nav-item className="aeline-nav-logo" aria-label={t.homeAria}>
           <Mark className="size-6" />
           <span className="text-[17px] font-medium tracking-[-0.03em]">duythaidev</span>
         </a>
 
-        <nav className="aeline-nav-links" aria-label="Primary">
-          {primary.map((l) => (
-            <a key={l.href} href={l.href} data-nav-item className="aeline-nav-link">
-              {l.label}
+        <nav className="aeline-nav-links" aria-label={t.primaryAria}>
+          {primary.map((link) => (
+            <a key={link.href} href={link.href} data-nav-item className="aeline-nav-link">
+              {link.label}
             </a>
           ))}
 
@@ -168,7 +176,7 @@ export function Navbar({ solid = false }: { solid?: boolean }) {
               aria-haspopup="true"
               onClick={() => setDdOpen((v) => !v)}
             >
-              More
+              {t.more}
               <span className="aeline-nav-chevron" ref={chevron} aria-hidden="true">
                 <svg viewBox="0 0 10 6" width="9" height="6" fill="none">
                   <path
@@ -205,8 +213,9 @@ export function Navbar({ solid = false }: { solid?: boolean }) {
         </nav>
 
         <div className="aeline-nav-actions">
-          <a href="/#contact" data-nav-item className="aeline-nav-cta">
-            Let&apos;s talk
+          <LanguageSwitcher locale={locale} ariaLabel={t.languageAria} />
+          <a href={l("/#contact")} data-nav-item className="aeline-nav-cta">
+            {t.letsTalk}
           </a>
 
           <button
@@ -214,7 +223,7 @@ export function Navbar({ solid = false }: { solid?: boolean }) {
             className={cn("aeline-menu-btn", menuOpen && "is-open")}
             onClick={() => setMenuOpen((v) => !v)}
             aria-expanded={menuOpen}
-            aria-label={menuOpen ? "Close menu" : "Open menu"}
+            aria-label={menuOpen ? t.closeMenu : t.openMenu}
           >
             <span className="aeline-menu-lines">
               <span className="aeline-menu-line is-first" ref={line1} />
@@ -227,25 +236,29 @@ export function Navbar({ solid = false }: { solid?: boolean }) {
 
       {menuOpen && (
         <div className="aeline-nav-mobile" ref={menuPanel}>
-          {primary.map((l) => (
+          {primary.map((link) => (
             <a
-              key={l.href}
-              href={l.href}
+              key={link.href}
+              href={link.href}
               className="aeline-nav-mobile-link"
               onClick={() => setMenuOpen(false)}
             >
-              {l.label}
+              {link.label}
             </a>
           ))}
           <a
-            href="/#experience"
+            href={l("/#experience")}
             className="aeline-nav-mobile-link"
             onClick={() => setMenuOpen(false)}
           >
-            Career
+            {t.career}
           </a>
-          <a href="/#contact" className="aeline-nav-mobile-link" onClick={() => setMenuOpen(false)}>
-            Contact
+          <a
+            href={l("/#contact")}
+            className="aeline-nav-mobile-link"
+            onClick={() => setMenuOpen(false)}
+          >
+            {t.contact}
           </a>
         </div>
       )}

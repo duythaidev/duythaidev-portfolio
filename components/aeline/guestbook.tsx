@@ -2,17 +2,20 @@
 
 import { ArrowRight } from "lucide-react";
 import { useEffect, useState } from "react";
+import type { Locale } from "@/lib/i18n/config";
+import { getDictionary } from "@/lib/i18n/dictionaries";
 import type { GuestbookEntry } from "@/lib/types";
 import { SectionHead } from "./ui";
 
-const formatDate = (iso: string) =>
-  new Intl.DateTimeFormat("vi-VN", {
+const formatDate = (iso: string, locale: Locale) =>
+  new Intl.DateTimeFormat(locale === "vi" ? "vi-VN" : "en-US", {
     day: "2-digit",
     month: "short",
     year: "numeric",
   }).format(new Date(iso));
 
-export function Guestbook() {
+export function Guestbook({ locale }: { locale: Locale }) {
+  const t = getDictionary(locale).guestbook;
   const [entries, setEntries] = useState<GuestbookEntry[]>([]);
   const [name, setName] = useState("");
   const [message, setMessage] = useState("");
@@ -25,17 +28,17 @@ export function Guestbook() {
     setState("loading");
     fetch("/api/guestbook", { signal: controller.signal })
       .then(async (res) => {
-        if (!res.ok) throw new Error("Không đọc được sổ lưu bút.");
+        if (!res.ok) throw new Error(t.errorFallback);
         setEntries((await res.json()) as GuestbookEntry[]);
         setState("idle");
       })
       .catch((err: unknown) => {
         if (controller.signal.aborted) return;
-        setError(err instanceof Error ? err.message : "Không đọc được sổ lưu bút.");
+        setError(err instanceof Error ? err.message : t.errorFallback);
         setState("error");
       });
     return () => controller.abort();
-  }, []);
+  }, [t.errorFallback]);
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -48,13 +51,13 @@ export function Guestbook() {
         body: JSON.stringify({ name, message, website }),
       });
       const data = (await res.json()) as GuestbookEntry & { error?: string };
-      if (!res.ok) throw new Error(data.error ?? "Không lưu được lời nhắn.");
+      if (!res.ok) throw new Error(data.error ?? t.saveFallback);
       setEntries((prev) => [data, ...prev]);
       setName("");
       setMessage("");
       setState("sent");
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Không lưu được lời nhắn.");
+      setError(err instanceof Error ? err.message : t.saveFallback);
       setState("error");
     }
   };
@@ -64,15 +67,15 @@ export function Guestbook() {
       <div className="shell">
         <div data-reveal>
           <SectionHead
-            tag="Guestbook"
+            tag={t.tag}
             align="left"
             title={
               <>
-                Leave a note,
-                <br className="hidden md:block" /> read a few
+                {t.titleLine1}
+                <br className="hidden md:block" /> {t.titleLine2}
               </>
             }
-            sub="No login, no analytics. Just a small open shelf for anyone who stopped by."
+            sub={t.sub}
           />
         </div>
 
@@ -82,11 +85,11 @@ export function Guestbook() {
             onSubmit={submit}
             className="self-start rounded-[28px] border border-[#efeff2] bg-white p-6 md:p-8"
           >
-            <p className="eyebrow">Sign the book</p>
+            <p className="eyebrow">{t.sign}</p>
             <div className="mt-5 space-y-3.5">
               <div>
                 <label htmlFor="gb-name" className="mono-label mb-1.5 block text-[#a0a0a0]">
-                  Name
+                  {t.name}
                 </label>
                 <input
                   id="gb-name"
@@ -95,13 +98,13 @@ export function Guestbook() {
                   maxLength={60}
                   value={name}
                   onChange={(e) => setName(e.target.value)}
-                  placeholder="Your name"
+                  placeholder={t.namePlaceholder}
                   className="h-11 w-full rounded-xl bg-[#f2f2f2] px-3.5 text-[13.5px] outline-none focus:bg-white focus:ring-1 focus:ring-[#050505]"
                 />
               </div>
               <div>
                 <label htmlFor="gb-message" className="mono-label mb-1.5 block text-[#a0a0a0]">
-                  Note
+                  {t.note}
                 </label>
                 <textarea
                   id="gb-message"
@@ -111,12 +114,12 @@ export function Guestbook() {
                   rows={4}
                   value={message}
                   onChange={(e) => setMessage(e.target.value)}
-                  placeholder="Say hello, or tell me what you're building."
+                  placeholder={t.notePlaceholder}
                   className="w-full resize-none rounded-xl bg-[#f2f2f2] px-3.5 py-3 text-[13.5px] leading-relaxed outline-none focus:bg-white focus:ring-1 focus:ring-[#050505]"
                 />
               </div>
               <div className="absolute -left-[9999px]" aria-hidden="true">
-                <label htmlFor="gb-website">Website</label>
+                <label htmlFor="gb-website">{t.website}</label>
                 <input
                   id="gb-website"
                   name="website"
@@ -134,7 +137,7 @@ export function Guestbook() {
               className="group mt-5 flex h-12 w-full items-center justify-center gap-2 rounded-full bg-[#d6fd70] transition-colors hover:bg-[#c9f556] disabled:opacity-60"
             >
               <span className="mono-label text-[#050505]">
-                {state === "sending" ? "Saving…" : "Add my note"}
+                {state === "sending" ? t.saving : t.add}
               </span>
               <ArrowRight
                 className="size-3.5 text-[#050505] transition-transform group-hover:translate-x-0.5"
@@ -143,7 +146,7 @@ export function Guestbook() {
             </button>
 
             {state === "sent" && (
-              <p className="mt-3 text-center text-[11px] text-[#050505]">Đã lưu. Cảm ơn bạn.</p>
+              <p className="mt-3 text-center text-[11px] text-[#050505]">{t.sent}</p>
             )}
             {state === "error" && (
               <p role="alert" className="mt-3 text-center text-[11px] text-[#ff3336]">
@@ -158,19 +161,17 @@ export function Guestbook() {
             className="rounded-[28px] border border-[#efeff2] bg-white p-6 md:p-8"
           >
             <div className="flex items-center justify-between border-b border-[#efeff2] pb-4">
-              <p className="eyebrow">Recent notes</p>
+              <p className="eyebrow">{t.recent}</p>
               <span className="mono-label text-[10px] text-[#a0a0a0]">
-                {String(entries.length).padStart(2, "0")} entries
+                {String(entries.length).padStart(2, "0")} {t.entries}
               </span>
             </div>
 
             {state === "loading" && (
-              <p className="py-10 text-center text-[13px] text-[#8a8a8a]">Đang đọc…</p>
+              <p className="py-10 text-center text-[13px] text-[#8a8a8a]">{t.loading}</p>
             )}
             {state !== "loading" && entries.length === 0 && (
-              <p className="py-10 text-center text-[13px] text-[#8a8a8a]">
-                Chưa có lời nhắn nào. Bạn có thể là người đầu tiên.
-              </p>
+              <p className="py-10 text-center text-[13px] text-[#8a8a8a]">{t.empty}</p>
             )}
 
             <ol className="divide-y divide-[#efeff2]">
@@ -182,7 +183,7 @@ export function Guestbook() {
                   <div className="min-w-0 flex-1">
                     <p className="text-[13.5px] leading-relaxed text-[#050505]">{entry.message}</p>
                     <p className="mono-label mt-2 text-[9.5px] text-[#8a8a8a]">
-                      {entry.name} / {formatDate(entry.createdAt)}
+                      {entry.name} / {formatDate(entry.createdAt, locale)}
                     </p>
                   </div>
                 </li>

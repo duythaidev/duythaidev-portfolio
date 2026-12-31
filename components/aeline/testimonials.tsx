@@ -5,7 +5,9 @@ import { useRef } from "react";
 import type { Swiper as SwiperClass } from "swiper";
 import { A11y, Keyboard, Mousewheel, Navigation } from "swiper/modules";
 import { Swiper, SwiperSlide } from "swiper/react";
-import { testimonials } from "@/data/portfolio";
+import type { Locale } from "@/lib/i18n/config";
+import { getContent } from "@/lib/i18n/content";
+import { getDictionary } from "@/lib/i18n/dictionaries";
 import { SectionHead } from "./ui";
 
 const portraits = [
@@ -15,7 +17,9 @@ const portraits = [
   "/aeline/testimonials-img-4.avif",
 ];
 
-export function Testimonials() {
+export function Testimonials({ locale }: { locale: Locale }) {
+  const { testimonials } = getContent(locale);
+  const t = getDictionary(locale).testimonials;
   const swiperRef = useRef<SwiperClass | null>(null);
 
   return (
@@ -23,16 +27,16 @@ export function Testimonials() {
       <div className="shell">
         <div data-reveal>
           <SectionHead
-            tag="Testimonials"
+            tag={t.tag}
             align="left"
-            title="What they say after the launch"
-            sub="Pulled from people I've worked with directly: leads, PMs, and the occasional CTO."
+            title={t.title}
+            sub={t.sub}
             action={
               <div className="flex items-center gap-2">
                 <button
                   type="button"
                   onClick={() => swiperRef.current?.slidePrev()}
-                  aria-label="Previous testimonials"
+                  aria-label={t.prevAria}
                   className="grid size-11 place-items-center rounded-full border border-[#e4e4e8] text-[#050505] transition-colors hover:border-[#050505]"
                 >
                   <ArrowLeft className="size-4" />
@@ -40,7 +44,7 @@ export function Testimonials() {
                 <button
                   type="button"
                   onClick={() => swiperRef.current?.slideNext()}
-                  aria-label="Next testimonials"
+                  aria-label={t.nextAria}
                   className="grid size-11 place-items-center rounded-full border border-[#e4e4e8] text-[#050505] transition-colors hover:border-[#050505]"
                 >
                   <ArrowRight className="size-4" />

@@ -2,18 +2,16 @@
 
 import { ArrowUp, RotateCcw, Sparkles, X } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
+import type { Locale } from "@/lib/i18n/config";
+import { getDictionary } from "@/lib/i18n/dictionaries";
 import { cn } from "@/lib/utils";
 import { Avatar3D } from "./avatar-3d";
 
 type Msg = { role: "user" | "assistant"; content: string };
 
-const SUGGESTIONS = [
-  "Anh đã làm gì với saga trên RabbitMQ?",
-  "Project nào dùng Redis?",
-  "Kinh nghiệm microservice của anh là gì?",
-];
-
-export function AgentChat() {
+export function AgentChat({ locale }: { locale: Locale }) {
+  const t = getDictionary(locale).agentChat;
+  const SUGGESTIONS = [...t.suggestions];
   const [open, setOpen] = useState(false);
   const [messages, setMessages] = useState<Msg[]>([]);
   const [input, setInput] = useState("");
@@ -139,7 +137,7 @@ export function AgentChat() {
 
       if (!res.ok || !res.body) {
         const data = (await res.json().catch(() => ({}))) as { error?: string };
-        throw new Error(data.error ?? "Không gọi được trợ lý.");
+        throw new Error(data.error ?? t.errorFallback);
       }
 
       const reader = res.body.getReader();
@@ -180,7 +178,7 @@ export function AgentChat() {
       if (finalText.trim() && !controller.signal.aborted) speak(finalText);
     } catch (err) {
       if (!controller.signal.aborted) {
-        const message = err instanceof Error ? err.message : "Stream bị ngắt.";
+        const message = err instanceof Error ? err.message : t.streamError;
         setError(message);
         setMessages((prev) => prev.filter((m, i) => !(i === assistantIndex && !m.content)));
       }
@@ -228,7 +226,7 @@ export function AgentChat() {
         type="button"
         onClick={toggle}
         aria-expanded={open}
-        aria-label={open ? "Đóng trợ lý" : "Mở trợ lý"}
+        aria-label={open ? t.toggleClose : t.toggleOpen}
         className={cn(
           "fixed bottom-5 right-5 z-[100] grid size-13 place-items-center rounded-full border transition-colors",
           open
@@ -267,19 +265,19 @@ export function AgentChat() {
           <div className="pointer-events-none absolute inset-x-0 top-0 z-[60] flex items-start justify-between px-5 pt-4">
             <div>
               <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-white/50">
-                Ask the portfolio
+                {t.ask}
               </p>
               {(streaming || speaking) && (
                 <p className="mt-1 font-mono text-[9px] text-white/35">
-                  {streaming ? "Đang trả lời…" : "Đang nói…"}
+                  {streaming ? t.replying : t.speaking}
                 </p>
               )}
             </div>
             <button
               type="button"
               onClick={close}
-              aria-label="Đóng hộp chat"
-              title="Đóng hộp chat"
+              aria-label={t.close}
+              title={t.close}
               className="pointer-events-auto grid size-9 place-items-center rounded-full border border-white/45 bg-white/15 text-white shadow-[0_2px_10px_rgba(0,0,0,0.4)] backdrop-blur transition-colors hover:border-[#d6fd70] hover:bg-[#d6fd70] hover:text-[#050505]"
             >
               <X className="size-[18px]" strokeWidth={2.2} />
@@ -291,8 +289,7 @@ export function AgentChat() {
               {messages.length === 0 && (
                 <div className="space-y-1.5">
                   <p className="chat-line max-w-[80%] rounded-2xl border border-white/10 bg-black/35 px-3 py-2 text-[11.5px] leading-snug text-white/75 backdrop-blur-md">
-                    Xin chào, mình là trợ lý ảo của Thái. Hỏi mình về kinh nghiệm, dự án hoặc stack
-                    nhé.
+                    {t.greeting}
                   </p>
                   <div className="flex flex-wrap gap-1.5">
                     {SUGGESTIONS.map((s) => (
@@ -319,7 +316,7 @@ export function AgentChat() {
                       : "border border-white/10 bg-black/35 text-white/85",
                   )}
                 >
-                  {m.content || <span className="opacity-50">Đang suy nghĩ…</span>}
+                  {m.content || <span className="opacity-50">{t.thinking}</span>}
                 </div>
               ))}
 
@@ -331,7 +328,7 @@ export function AgentChat() {
                     onClick={retry}
                     className="flex shrink-0 items-center gap-1 font-mono text-[9px] uppercase tracking-[0.1em] text-white/70"
                   >
-                    <RotateCcw className="size-3" strokeWidth={1.6} /> Retry
+                    <RotateCcw className="size-3" strokeWidth={1.6} /> {t.retry}
                   </button>
                 </div>
               )}
@@ -349,14 +346,14 @@ export function AgentChat() {
             <input
               value={input}
               onChange={(e) => setInput(e.target.value)}
-              placeholder="Hỏi về portfolio…"
-              aria-label="Tin nhắn cho trợ lý"
+              placeholder={t.placeholder}
+              aria-label={t.inputAria}
               className="h-10 min-w-0 flex-1 rounded-full border border-white/12 bg-white/8 px-4 text-[12.5px] text-white outline-none backdrop-blur placeholder:text-white/35 focus:border-[#d6fd70]/60"
             />
             <button
               type="submit"
               disabled={streaming || !input.trim()}
-              aria-label="Gửi"
+              aria-label={t.sendAria}
               className="grid size-10 shrink-0 place-items-center rounded-full bg-[#d6fd70] text-[#050505] disabled:opacity-35"
             >
               <ArrowUp className="size-4" strokeWidth={1.8} />

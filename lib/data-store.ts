@@ -80,6 +80,7 @@ function ensureSchema(c: Client): Promise<void> {
         "ALTER TABLE posts ADD COLUMN seo_description TEXT NOT NULL DEFAULT ''",
         "ALTER TABLE posts ADD COLUMN pinned INTEGER NOT NULL DEFAULT 0",
         "ALTER TABLE posts ADD COLUMN related_post_ids TEXT NOT NULL DEFAULT '[]'",
+        "ALTER TABLE posts ADD COLUMN lang TEXT NOT NULL DEFAULT 'en'",
       ];
       for (const sql of migrations) {
         try {
@@ -134,6 +135,7 @@ function rowToPost(row: Row): Post {
   }
   return {
     slug: str(row, "slug"),
+    lang: (str(row, "lang") || "en") as Post["lang"],
     title: str(row, "title"),
     excerpt: str(row, "excerpt"),
     body: str(row, "body"),
@@ -153,7 +155,7 @@ function rowToPost(row: Row): Post {
 }
 
 const POST_COLUMNS =
-  "slug, title, excerpt, body, category, tags, published_at, status, updated_at, cover_image, author_name, author_url, seo_title, seo_description, pinned, related_post_ids";
+  "slug, lang, title, excerpt, body, category, tags, published_at, status, updated_at, cover_image, author_name, author_url, seo_title, seo_description, pinned, related_post_ids";
 
 async function tursoFailure(action: () => Promise<void>): Promise<void> {
   try {
@@ -328,11 +330,12 @@ export async function savePost(post: Post): Promise<Post> {
     await tursoFailure(async function upsertPost() {
       await c.execute({
         sql: `INSERT INTO posts (
-                slug, title, excerpt, body, category, tags, published_at, status, updated_at,
+                slug, lang, title, excerpt, body, category, tags, published_at, status, updated_at,
                 cover_image, author_name, author_url, seo_title, seo_description, pinned, related_post_ids
               )
-              VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+              VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
               ON CONFLICT(slug) DO UPDATE SET
+                lang = excluded.lang,
                 title = excluded.title,
                 excerpt = excluded.excerpt,
                 body = excluded.body,
@@ -350,6 +353,7 @@ export async function savePost(post: Post): Promise<Post> {
                 related_post_ids = excluded.related_post_ids`,
         args: [
           post.slug,
+          post.lang ?? "en",
           post.title,
           post.excerpt,
           post.body,

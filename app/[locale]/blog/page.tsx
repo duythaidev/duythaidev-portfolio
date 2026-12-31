@@ -1,33 +1,38 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { notFound } from "next/navigation";
 import { Footer } from "@/components/aeline/footer";
 import { AelineMotion } from "@/components/aeline/motion";
 import { Navbar } from "@/components/aeline/navbar";
 import { readingMinutes } from "@/components/blog/post-body";
 import { listPosts } from "@/lib/data-store";
+import { isLocale, type Locale, localeHref } from "@/lib/i18n/config";
+import { getDictionary } from "@/lib/i18n/dictionaries";
 import { OG_IMAGE, SITE_NAME, SITE_URL, serializeJsonLd } from "@/lib/seo";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
 type Props = {
+  params: Promise<{ locale: string }>;
   searchParams: Promise<{ q?: string; category?: string; page?: string }>;
 };
 
-const BLOG_DESCRIPTION =
-  "Deep dives, field notes and case studies on distributed systems and product engineering.";
-
-export async function generateMetadata({ searchParams }: Props): Promise<Metadata> {
-  const params = await searchParams;
-  const page = Math.max(1, Number(params.page) || 1);
-  const filtered = Boolean(params.q?.trim() || params.category?.trim());
-  const canonical = page > 1 ? `/blog?page=${page}` : "/blog";
+export async function generateMetadata({ params, searchParams }: Props): Promise<Metadata> {
+  const { locale } = await params;
+  if (!isLocale(locale)) return {};
+  const query = await searchParams;
+  const filtered = Boolean(query.q?.trim() || query.category?.trim());
+  const dict = getDictionary(locale).blog;
+  const canonical = localeHref("/blog", locale);
 
   return {
-    title: "Writing",
-    description: BLOG_DESCRIPTION,
-    alternates: { canonical },
-
+    title: dict.eyebrow,
+    description: dict.description,
+    alternates: {
+      canonical,
+      languages: { en: "/blog", vi: "/vi/blog", "x-default": "/blog" },
+    },
     robots: filtered
       ? { index: false, follow: true }
       : {
@@ -42,17 +47,17 @@ export async function generateMetadata({ searchParams }: Props): Promise<Metadat
         },
     openGraph: {
       type: "website",
-      locale: "en_US",
+      locale: locale === "vi" ? "vi_VN" : "en_US",
       url: canonical,
       siteName: SITE_NAME,
-      title: "Writing | duythaidev",
-      description: BLOG_DESCRIPTION,
+      title: `${dict.eyebrow} | duythaidev`,
+      description: dict.description,
       images: [OG_IMAGE],
     },
     twitter: {
       card: "summary_large_image",
-      title: "Writing | duythaidev",
-      description: BLOG_DESCRIPTION,
+      title: `${dict.eyebrow} | duythaidev`,
+      description: dict.description,
       images: [OG_IMAGE.url],
     },
   };
@@ -60,11 +65,15 @@ export async function generateMetadata({ searchParams }: Props): Promise<Metadat
 
 const PAGE_SIZE = 8;
 
-export default async function BlogPage({ searchParams }: Props) {
-  const params = await searchParams;
-  const query = (params.q ?? "").trim().toLowerCase();
-  const category = (params.category ?? "").trim();
-  const all = await listPosts(true);
+export default async function BlogPage({ params, searchParams: searchParamsPromise }: Props) {
+  const { locale } = await params;
+  if (!isLocale(locale)) notFound();
+  const l: Locale = locale;
+  const t = getDictionary(l).blog;
+  const searchParams = await searchParamsPromise;
+  const query = (searchParams.q ?? "").trim().toLowerCase();
+  const category = (searchParams.category ?? "").trim();
+  const all = (await listPosts(true)).filter((p) => (p.lang ?? "en") === l);
   const categories = [...new Set(all.map((p) => p.category))].sort();
 
   let posts = all.filter((post) => {
@@ -76,7 +85,7 @@ export default async function BlogPage({ searchParams }: Props) {
   });
 
   const totalPages = Math.max(1, Math.ceil(posts.length / PAGE_SIZE));
-  const page = Math.min(Math.max(1, Number(params.page) || 1), totalPages);
+  const page = Math.min(Math.max(1, Number(searchParams.page) || 1), totalPages);
   posts = posts.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
 
   const pageHref = (n: number) => {
@@ -85,22 +94,23 @@ export default async function BlogPage({ searchParams }: Props) {
     if (category) sp.set("category", category);
     if (n > 1) sp.set("page", String(n));
     const s = sp.toString();
-    return s ? `/blog?${s}` : "/blog";
+    const base = localeHref("/blog", l);
+    return s ? `${base}?${s}` : base;
   };
 
   const blogJsonLd = {
     "@context": "https://schema.org",
     "@type": "Blog",
     "@id": `${SITE_URL}/blog#blog`,
-    url: `${SITE_URL}/blog`,
-    name: "Writing | duythaidev",
-    description: BLOG_DESCRIPTION,
-    inLanguage: "en",
+    url: `${SITE_URL}${localeHref("/blog", l)}`,
+    name: `${t.eyebrow} | duythaidev`,
+    description: t.description,
+    inLanguage: l,
     author: { "@type": "Person", name: "Nguyen Duy Thai", url: SITE_URL },
     blogPost: all.map((p) => ({
       "@type": "BlogPosting",
       headline: p.title,
-      url: `${SITE_URL}/blog/${p.slug}`,
+      url: `${SITE_URL}${localeHref(`/blog/${p.slug}`, l)}`,
       datePublished: p.publishedAt,
       dateModified: p.updatedAt,
     })),
@@ -113,30 +123,29 @@ export default async function BlogPage({ searchParams }: Props) {
         dangerouslySetInnerHTML={{ __html: serializeJsonLd(blogJsonLd) }}
       />
       <AelineMotion />
-      <Navbar solid />
+      <Navbar solid locale={l} />
       <main className="min-h-screen bg-white pt-[76px]">
         <div className="shell section-y">
           <div data-reveal>
-            <p className="eyebrow">Writing</p>
+            <p className="eyebrow">{t.eyebrow}</p>
             <h1 className="display mt-5 max-w-[38rem] text-[clamp(2rem,4.4vw,3.25rem)]">
-              Notes from inside the system
+              {t.title}
             </h1>
             <p className="mt-5 max-w-[36rem] text-[0.9375rem] leading-relaxed text-[#585858]">
-              Deep dives, field notes and case studies. Written for people who have debugged a queue
-              at 2am.
+              {t.intro}
             </p>
           </div>
 
           <form
             data-reveal
-            action="/blog"
+            action={localeHref("/blog", l)}
             method="get"
             className="mt-10 flex flex-wrap gap-3 border-b border-[#efeff2] pb-6"
           >
             <input
               name="q"
               defaultValue={query}
-              placeholder="Search writing…"
+              placeholder={t.searchPlaceholder}
               className="h-11 min-w-[220px] flex-1 rounded-full bg-[#f2f2f2] px-5 text-[13px] outline-none focus:bg-white focus:ring-1 focus:ring-[#050505]"
             />
             <select
@@ -144,7 +153,7 @@ export default async function BlogPage({ searchParams }: Props) {
               defaultValue={category}
               className="h-11 rounded-full border border-[#efeff2] bg-white px-5 text-[12px] text-[#585858] outline-none focus:border-[#050505]"
             >
-              <option value="">All categories</option>
+              <option value="">{t.allCategories}</option>
               {categories.map((c) => (
                 <option key={c} value={c}>
                   {c}
@@ -155,16 +164,14 @@ export default async function BlogPage({ searchParams }: Props) {
               type="submit"
               className="mono-label rounded-full bg-[#050505] px-6 text-[10px] text-white"
             >
-              Search
+              {t.search}
             </button>
           </form>
 
           {posts.length === 0 ? (
             <div className="mt-12 rounded-[28px] border border-[#efeff2] p-8">
               <p className="text-[13.5px] text-[#585858]">
-                {all.length === 0
-                  ? "Chưa có bài nào được xuất bản. Tạo bài trong /admin rồi đổi trạng thái sang published."
-                  : "Không có bài nào khớp tìm kiếm này."}
+                {all.length === 0 ? t.emptyNoPosts : t.emptyNoMatch}
               </p>
             </div>
           ) : (
@@ -172,7 +179,7 @@ export default async function BlogPage({ searchParams }: Props) {
               {posts.map((post) => (
                 <li key={post.slug} data-reveal="scale">
                   <Link
-                    href={`/blog/${post.slug}`}
+                    href={localeHref(`/blog/${post.slug}`, l)}
                     className="group grid gap-4 py-7 md:grid-cols-[190px_1fr_auto] md:items-start md:gap-8"
                   >
                     {post.coverImage ? (
@@ -190,7 +197,7 @@ export default async function BlogPage({ searchParams }: Props) {
                       <span className="flex flex-wrap items-center gap-2">
                         {post.pinned && (
                           <span className="rounded-full bg-[#d6fd70] px-2.5 py-1 font-mono text-[9px] uppercase tracking-[0.1em] text-[#050505]">
-                            Pinned
+                            {t.pinned}
                           </span>
                         )}
                         <span className="mono-label text-[10px] text-[#8a8a8a]">
@@ -204,12 +211,13 @@ export default async function BlogPage({ searchParams }: Props) {
                         {post.excerpt}
                       </span>
                       <span className="mono-label mt-3 block text-[9.5px] text-[#8a8a8a]">
-                        {post.publishedAt} / {readingMinutes(post.body)} phút đọc
+                        {post.publishedAt} /{" "}
+                        {t.minRead.replace("{minutes}", String(readingMinutes(post.body)))}
                         {post.tags.length > 0 && ` / ${post.tags.join(" / ")}`}
                       </span>
                     </span>
                     <span className="mono-label text-[10px] text-[#8a8a8a] transition-transform group-hover:translate-x-1">
-                      Read →
+                      {t.read} →
                     </span>
                   </Link>
                 </li>
@@ -236,7 +244,7 @@ export default async function BlogPage({ searchParams }: Props) {
           )}
         </div>
       </main>
-      <Footer />
+      <Footer locale={l} />
     </>
   );
 }
