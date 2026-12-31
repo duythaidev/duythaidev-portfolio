@@ -204,6 +204,7 @@ export const en = {
       "Tell me about your microservices experience.",
     ],
     thinking: "Thinking…",
+    loadingModel: "Loading avatar…",
     retry: "Retry",
     placeholder: "Ask about the portfolio…",
     inputAria: "Message for the assistant",

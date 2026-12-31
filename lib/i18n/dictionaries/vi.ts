@@ -207,6 +207,7 @@ export const vi: Dictionary = {
       "Kể mình nghe kinh nghiệm microservices của anh.",
     ],
     thinking: "Đang suy nghĩ…",
+    loadingModel: "Đang tải mô hình…",
     retry: "Thử lại",
     placeholder: "Hỏi về portfolio…",
     inputAria: "Tin nhắn gửi trợ lý",

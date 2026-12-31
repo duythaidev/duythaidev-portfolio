@@ -19,6 +19,9 @@ export function AgentChat({ locale }: { locale: Locale }) {
   const [error, setError] = useState("");
   const [speaking, setSpeaking] = useState(false);
   const [gesture, setGesture] = useState<"idle" | "wave">("idle");
+  const [modelReady, setModelReady] = useState(false);
+
+  const handleModelReady = useCallback(() => setModelReady(true), []);
 
   const abortRef = useRef<AbortController | null>(null);
   const endRef = useRef<HTMLDivElement>(null);
@@ -323,8 +326,17 @@ export function AgentChat({ locale }: { locale: Locale }) {
           />
 
           <div className="absolute inset-0 z-50">
-            <Avatar3D speaking={speaking} gesture={gesture} />
+            <Avatar3D speaking={speaking} gesture={gesture} onReady={handleModelReady} />
           </div>
+
+          {!modelReady && (
+            <div className="pointer-events-none absolute inset-0 z-[55] flex flex-col items-center justify-center gap-3 pb-[160px]">
+              <div className="size-9 animate-spin rounded-full border-2 border-[#d6fd70]/20 border-t-[#d6fd70]" />
+              <p className="font-mono text-[9px] uppercase tracking-[0.16em] text-white/45">
+                {t.loadingModel}
+              </p>
+            </div>
+          )}
 
           <div className="pointer-events-none absolute inset-x-0 top-0 z-[60] flex items-start justify-between px-5 pt-4">
             <div>

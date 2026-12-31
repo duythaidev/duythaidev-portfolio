@@ -55,7 +55,15 @@ type GLTFResult = GLTF & {
   materials: Record<string, THREE.MeshStandardMaterial>;
 };
 
-function AvatarModel({ speaking, gesture }: { speaking: boolean; gesture: "idle" | "wave" }) {
+function AvatarModel({
+  speaking,
+  gesture,
+  onReady,
+}: {
+  speaking: boolean;
+  gesture: "idle" | "wave";
+  onReady?: () => void;
+}) {
   const { scene } = useGLTF("/models/duythaidev.glb");
   const clone = useMemo(() => SkeletonUtils.clone(scene), [scene]);
   const { nodes, materials } = useGraph(clone) as unknown as GLTFResult;
@@ -83,6 +91,10 @@ function AvatarModel({ speaking, gesture }: { speaking: boolean; gesture: "idle"
   const clips = useMemo(() => [...idle, ...wave], [idle, wave]);
   const { actions, mixer } = useAnimations(clips, modelRef);
   const wavePlayedFor = useRef<typeof actions | null>(null);
+
+  useEffect(() => {
+    onReady?.();
+  }, [onReady]);
 
   useEffect(() => {
     const idleAction = actions.Idle;
@@ -206,9 +218,11 @@ function CameraRig() {
 export function Avatar3D({
   speaking,
   gesture = "idle",
+  onReady,
 }: {
   speaking: boolean;
   gesture?: "idle" | "wave";
+  onReady?: () => void;
 }) {
   return (
     <Canvas
@@ -238,7 +252,7 @@ export function Avatar3D({
         maxAzimuthAngle={0.6}
       />
       <Suspense fallback={null}>
-        <AvatarModel speaking={speaking} gesture={gesture} />
+        <AvatarModel speaking={speaking} gesture={gesture} onReady={onReady} />
       </Suspense>
     </Canvas>
   );
