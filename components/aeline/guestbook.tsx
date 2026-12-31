@@ -4,15 +4,9 @@ import { ArrowRight } from "lucide-react";
 import { useEffect, useState } from "react";
 import type { Locale } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/dictionaries";
+import { formatDate } from "@/lib/i18n/format";
 import type { GuestbookEntry } from "@/lib/types";
 import { SectionHead } from "./ui";
-
-const formatDate = (iso: string, locale: Locale) =>
-  new Intl.DateTimeFormat(locale === "vi" ? "vi-VN" : "en-US", {
-    day: "2-digit",
-    month: "short",
-    year: "numeric",
-  }).format(new Date(iso));
 
 export function Guestbook({ locale }: { locale: Locale }) {
   const t = getDictionary(locale).guestbook;

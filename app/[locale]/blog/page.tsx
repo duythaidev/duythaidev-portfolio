@@ -1,14 +1,15 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { notFound } from "next/navigation";
 import { Footer } from "@/components/aeline/footer";
 import { AelineMotion } from "@/components/aeline/motion";
 import { Navbar } from "@/components/aeline/navbar";
 import { readingMinutes } from "@/components/blog/post-body";
-import { listPosts } from "@/lib/data-store";
-import { isLocale, type Locale, localeHref } from "@/lib/i18n/config";
+import { JsonLd } from "@/components/seo/json-ld";
+import { localeHref } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/dictionaries";
-import { OG_IMAGE, SITE_NAME, SITE_URL, serializeJsonLd } from "@/lib/seo";
+import { parseLocale, requireLocale } from "@/lib/i18n/guards";
+import { listPublishedPosts } from "@/lib/posts/queries";
+import { buildBlogJsonLd, buildBlogMetadata } from "@/lib/seo";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -19,61 +20,21 @@ type Props = {
 };
 
 export async function generateMetadata({ params, searchParams }: Props): Promise<Metadata> {
-  const { locale } = await params;
-  if (!isLocale(locale)) return {};
-  const query = await searchParams;
-  const filtered = Boolean(query.q?.trim() || query.category?.trim());
-  const dict = getDictionary(locale).blog;
-  const canonical = localeHref("/blog", locale);
-
-  return {
-    title: dict.eyebrow,
-    description: dict.description,
-    alternates: {
-      canonical,
-      languages: { en: "/blog", vi: "/vi/blog", "x-default": "/blog" },
-    },
-    robots: filtered
-      ? { index: false, follow: true }
-      : {
-          index: true,
-          follow: true,
-          googleBot: {
-            index: true,
-            follow: true,
-            "max-image-preview": "large",
-            "max-snippet": -1,
-          },
-        },
-    openGraph: {
-      type: "website",
-      locale: locale === "vi" ? "vi_VN" : "en_US",
-      url: canonical,
-      siteName: SITE_NAME,
-      title: `${dict.eyebrow} | duythaidev`,
-      description: dict.description,
-      images: [OG_IMAGE],
-    },
-    twitter: {
-      card: "summary_large_image",
-      title: `${dict.eyebrow} | duythaidev`,
-      description: dict.description,
-      images: [OG_IMAGE.url],
-    },
-  };
+  const locale = parseLocale((await params).locale);
+  if (!locale) return {};
+  const { q, category } = await searchParams;
+  return buildBlogMetadata(locale, Boolean(q?.trim() || category?.trim()));
 }
 
 const PAGE_SIZE = 8;
 
 export default async function BlogPage({ params, searchParams: searchParamsPromise }: Props) {
-  const { locale } = await params;
-  if (!isLocale(locale)) notFound();
-  const l: Locale = locale;
-  const t = getDictionary(l).blog;
+  const locale = requireLocale((await params).locale);
+  const t = getDictionary(locale).blog;
   const searchParams = await searchParamsPromise;
   const query = (searchParams.q ?? "").trim().toLowerCase();
   const category = (searchParams.category ?? "").trim();
-  const all = (await listPosts(true)).filter((p) => (p.lang ?? "en") === l);
+  const all = await listPublishedPosts(locale);
   const categories = [...new Set(all.map((p) => p.category))].sort();
 
   let posts = all.filter((post) => {
@@ -94,36 +55,15 @@ export default async function BlogPage({ params, searchParams: searchParamsPromi
     if (category) sp.set("category", category);
     if (n > 1) sp.set("page", String(n));
     const s = sp.toString();
-    const base = localeHref("/blog", l);
+    const base = localeHref("/blog", locale);
     return s ? `${base}?${s}` : base;
-  };
-
-  const blogJsonLd = {
-    "@context": "https://schema.org",
-    "@type": "Blog",
-    "@id": `${SITE_URL}/blog#blog`,
-    url: `${SITE_URL}${localeHref("/blog", l)}`,
-    name: `${t.eyebrow} | duythaidev`,
-    description: t.description,
-    inLanguage: l,
-    author: { "@type": "Person", name: "Nguyen Duy Thai", url: SITE_URL },
-    blogPost: all.map((p) => ({
-      "@type": "BlogPosting",
-      headline: p.title,
-      url: `${SITE_URL}${localeHref(`/blog/${p.slug}`, l)}`,
-      datePublished: p.publishedAt,
-      dateModified: p.updatedAt,
-    })),
   };
 
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: serializeJsonLd(blogJsonLd) }}
-      />
+      <JsonLd data={buildBlogJsonLd(locale, getDictionary(locale), all)} />
       <AelineMotion />
-      <Navbar solid locale={l} />
+      <Navbar solid locale={locale} />
       <main className="min-h-screen bg-white pt-[76px]">
         <div className="shell section-y">
           <div data-reveal>
@@ -138,7 +78,7 @@ export default async function BlogPage({ params, searchParams: searchParamsPromi
 
           <form
             data-reveal
-            action={localeHref("/blog", l)}
+            action={localeHref("/blog", locale)}
             method="get"
             className="mt-10 flex flex-wrap gap-3 border-b border-[#efeff2] pb-6"
           >
@@ -179,7 +119,7 @@ export default async function BlogPage({ params, searchParams: searchParamsPromi
               {posts.map((post) => (
                 <li key={post.slug} data-reveal="scale">
                   <Link
-                    href={localeHref(`/blog/${post.slug}`, l)}
+                    href={localeHref(`/blog/${post.slug}`, locale)}
                     className="group grid gap-4 py-7 md:grid-cols-[190px_1fr_auto] md:items-start md:gap-8"
                   >
                     {post.coverImage ? (
@@ -244,7 +184,7 @@ export default async function BlogPage({ params, searchParams: searchParamsPromi
           )}
         </div>
       </main>
-      <Footer locale={l} />
+      <Footer locale={locale} />
     </>
   );
 }

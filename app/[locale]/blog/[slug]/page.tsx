@@ -1,23 +1,17 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { notFound } from "next/navigation";
 import { Footer } from "@/components/aeline/footer";
 import { AelineMotion } from "@/components/aeline/motion";
 import { Navbar } from "@/components/aeline/navbar";
 import { extractToc, PostBody, readingMinutes } from "@/components/blog/post-body";
 import { ShareButtons } from "@/components/blog/share-buttons";
-import { getPost, listPosts } from "@/lib/data-store";
-import { env } from "@/lib/env";
-import { isLocale, type Locale, localeHref } from "@/lib/i18n/config";
+import { JsonLd } from "@/components/seo/json-ld";
+import { getPost } from "@/lib/data-store";
+import { localeHref } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/dictionaries";
-import {
-  absoluteUrl,
-  OG_IMAGE,
-  SITE_DESCRIPTION,
-  SITE_NAME,
-  SITE_URL,
-  serializeJsonLd,
-} from "@/lib/seo";
+import { parseLocale, requireLocale } from "@/lib/i18n/guards";
+import { listPublishedPosts, requirePost } from "@/lib/posts/queries";
+import { absoluteUrl, buildPostJsonLd, buildPostMetadata, OG_IMAGE } from "@/lib/seo";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -26,89 +20,20 @@ type Props = { params: Promise<{ locale: string; slug: string }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale, slug } = await params;
-  if (!isLocale(locale)) return {};
-  const post = await getPost(slug);
-  const t = getDictionary(locale).blog;
-  if (!post) return { title: t.notFoundTitle, robots: { index: false, follow: true } };
-  const dict = getDictionary(locale);
-  const title = post.seoTitle || post.title;
-  const description = post.seoDescription || post.excerpt || SITE_DESCRIPTION;
-  const url = localeHref(`/blog/${post.slug}`, locale);
-  const image = post.coverImage ? absoluteUrl(post.coverImage) : absoluteUrl(OG_IMAGE.url);
-  const isPublished = post.status === "published";
-
-  return {
-    title,
-    description,
-    alternates: {
-      canonical: url,
-      languages: {
-        en: `/blog/${post.slug}`,
-        vi: `/vi/blog/${post.slug}`,
-        "x-default": `/blog/${post.slug}`,
-      },
-    },
-    keywords: post.tags,
-    authors: [
-      {
-        name: post.authorName || "duythaidev",
-        url: post.authorUrl || env.GITHUB_URL,
-      },
-    ],
-    robots: isPublished
-      ? {
-          index: true,
-          follow: true,
-          googleBot: {
-            index: true,
-            follow: true,
-            "max-image-preview": "large",
-            "max-snippet": -1,
-          },
-        }
-      : { index: false, follow: false },
-    openGraph: {
-      type: "article",
-      title,
-      description,
-      url,
-      siteName: SITE_NAME,
-      locale: locale === "vi" ? "vi_VN" : "en_US",
-      publishedTime: post.publishedAt,
-      modifiedTime: post.updatedAt,
-      authors: [post.authorName || "duythaidev"],
-      section: post.category,
-      tags: post.tags,
-      images: post.coverImage
-        ? [{ url: image, alt: post.title }]
-        : [{ url: image, width: 1200, height: 630, alt: post.title }],
-    },
-    twitter: {
-      card: "summary_large_image",
-      title,
-      description,
-      images: [image],
-    },
-  };
+  const parsed = parseLocale(locale);
+  if (!parsed) return {};
+  return buildPostMetadata(parsed, await getPost(slug));
 }
 
 export default async function PostPage({ params }: Props) {
   const { locale, slug } = await params;
-  if (!isLocale(locale)) notFound();
-  const l: Locale = locale;
+  const l = requireLocale(locale);
   const dict = getDictionary(l);
   const t = dict.blog;
   const p = dict.post;
-  const post = await getPost(slug);
-  if (
-    !post ||
-    (post.lang ?? "en") !== l ||
-    (post.status !== "published" && process.env.NODE_ENV === "production")
-  ) {
-    notFound();
-  }
+  const post = await requirePost(slug, l);
 
-  const all = (await listPosts(true)).filter((item) => (item.lang ?? "en") === l);
+  const all = await listPublishedPosts(l);
   const picked = (post.relatedPostIds ?? [])
     .map((id) => all.find((item) => item.slug === id))
     .filter((item): item is (typeof all)[number] => Boolean(item));
@@ -119,67 +44,19 @@ export default async function PostPage({ params }: Props) {
   ).slice(0, 3);
   const toc = extractToc(post.body);
   const minutes = readingMinutes(post.body);
-
   const postUrl = absoluteUrl(localeHref(`/blog/${post.slug}`, l));
   const coverImage = post.coverImage ? absoluteUrl(post.coverImage) : absoluteUrl(OG_IMAGE.url);
-
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "BlogPosting",
-        "@id": `${postUrl}#article`,
-        headline: post.title,
-        description: post.seoDescription || post.excerpt,
-        url: postUrl,
-        datePublished: post.publishedAt,
-        dateModified: post.updatedAt || post.publishedAt,
-        inLanguage: l,
-        articleSection: post.category,
-        keywords: post.tags.join(", "),
-        image: [coverImage],
-        author: {
-          "@type": "Person",
-          name: post.authorName || "duythaidev",
-          url: post.authorUrl || env.GITHUB_URL,
-        },
-        publisher: {
-          "@type": "Organization",
-          name: SITE_NAME,
-          url: SITE_URL,
-          logo: {
-            "@type": "ImageObject",
-            url: absoluteUrl("/apple-icon.png"),
-          },
-        },
-        isPartOf: { "@type": "Blog", "@id": `${SITE_URL}/blog#blog` },
-        mainEntityOfPage: { "@type": "WebPage", "@id": postUrl },
-      },
-      {
-        "@type": "BreadcrumbList",
-        "@id": `${postUrl}#breadcrumb`,
-        itemListElement: [
-          { "@type": "ListItem", position: 1, name: p.breadcrumbHome, item: SITE_URL },
-          {
-            "@type": "ListItem",
-            position: 2,
-            name: p.breadcrumbWriting,
-            item: `${SITE_URL}${localeHref("/blog", l)}`,
-          },
-          { "@type": "ListItem", position: 3, name: post.title, item: postUrl },
-        ],
-      },
-    ],
-  };
 
   return (
     <>
       <AelineMotion />
       <Navbar solid locale={l} />
       <main className="min-h-screen bg-white pt-[76px]">
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }}
+        <JsonLd
+          data={buildPostJsonLd(l, post, postUrl, coverImage, {
+            home: p.breadcrumbHome,
+            writing: p.breadcrumbWriting,
+          })}
         />
 
         <article data-reveal className="shell section-y">

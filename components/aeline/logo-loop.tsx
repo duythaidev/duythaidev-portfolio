@@ -2,12 +2,12 @@ import type React from "react";
 import type { Locale } from "@/lib/i18n/config";
 import { getContent } from "@/lib/i18n/content";
 import { getDictionary } from "@/lib/i18n/dictionaries";
+import { buildMarqueeRow } from "@/lib/marquee";
 
 export function LogoLoop({ locale }: { locale: Locale }) {
   const { companies } = getContent(locale);
   const t = getDictionary(locale).logoLoop;
-  const half = [...companies, ...companies, ...companies];
-  const row = [...half, ...half];
+  const row = buildMarqueeRow(companies, 6);
 
   return (
     <section className="border-y border-[#efeff2] py-9">
