@@ -14,15 +14,11 @@ const TIMEOUT_MS = 12_000;
 
 const audioCache = new Map<string, Buffer>();
 let queue: Promise<unknown> = Promise.resolve();
-
-/** Serialize synthesis to stay within Microsoft's free-tier rate limits. */
 function enqueue<T>(job: () => Promise<T>): Promise<T> {
   const next = queue.then(job, job);
   queue = next.catch(() => undefined);
   return next;
 }
-
-/** Split a stream of text deltas into speakable sentences. */
 export class SentenceBuffer {
   private buffer = "";
 
@@ -64,8 +60,6 @@ async function synthesizeOnce(text: string, lang: "vi" | "en"): Promise<Buffer> 
   }
   return Buffer.concat(chunks);
 }
-
-/** Text to MP3 with an in-memory LRU cache and serialized queue. */
 export function textToSpeech(text: string, lang = detectLanguage(text)): Promise<Buffer> {
   const clean = text.trim();
   if (!clean) return Promise.resolve(Buffer.alloc(0));

@@ -22,8 +22,6 @@ export function llmConfig() {
   const model = process.env.LLM_MODEL ?? "";
   return { base, key, model, ready: Boolean(base && key && model) };
 }
-
-/** Open the LLM SSE stream and return it alongside this request's datamarking token. */
 export async function openLlmStream(
   messages: ChatMessage[],
   signal?: AbortSignal,
@@ -53,8 +51,6 @@ export async function openLlmStream(
 
   return { upstream, marker };
 }
-
-/** Parse an OpenAI-style SSE buffer into text deltas. */
 export function parseSseDeltas(buffer: string): { deltas: string[]; rest: string; done: boolean } {
   const lines = buffer.split("\n");
   const rest = lines.pop() ?? "";
@@ -75,15 +71,11 @@ export function parseSseDeltas(buffer: string): { deltas: string[]; rest: string
       };
       const delta = json.choices?.[0]?.delta?.content;
       if (delta) deltas.push(delta);
-    } catch {
-      // Ignore malformed keep-alive frames.
-    }
+    } catch {}
   }
 
   return { deltas, rest, done };
 }
-
-/** Strip TTS-unfriendly markup and guard against prompt/marker leakage. */
 export function cleanSpokenText(text: string, marker: string): string {
   return sanitizeOutput(text, marker)
     .replace(/```[\s\S]*?```/g, " ")

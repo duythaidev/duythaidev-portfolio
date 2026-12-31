@@ -68,8 +68,6 @@ function inline(text: string, keyPrefix: string): ReactNode[] {
     return part;
   });
 }
-
-/** Markdown tối giản: heading (#), danh sách (-), đoạn, in đậm, code inline, link. */
 export function PostBody({ body }: { body: string }) {
   const blocks = body.split(/\n\s*\n/).filter(Boolean);
   return (

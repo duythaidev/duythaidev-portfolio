@@ -114,7 +114,7 @@ export default function AdminPage() {
       setPosts((prev) => [data, ...prev.filter((p) => p.slug !== data.slug)]);
       setDraft(empty);
       setEditing(false);
-      setNotice(`Đã lưu “${data.title}”.`);
+      setNotice(`Đã lưu "${data.title}".`);
     } catch (err) {
       setError(err instanceof Error ? err.message : "Không lưu được bài.");
     }

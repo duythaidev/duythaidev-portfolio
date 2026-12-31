@@ -75,7 +75,6 @@ export async function POST(request: Request) {
       let buffer = "";
       let answer = "";
       let ttsFailed = false;
-      // Chain audio in spoken order while synthesis runs alongside the LLM stream.
       let audioChain: Promise<void> = Promise.resolve();
 
       const speak = (raw: string) => {

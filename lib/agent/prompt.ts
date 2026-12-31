@@ -21,21 +21,15 @@ export type AgentPrompt = {
 const STRUCTURE_TAGS =
   /<\/?(?:system|user|assistant|input|portfolio_context|data_[a-z0-9]+|rules|tools)\b[^>]*>/gi;
 const ZERO_WIDTH = /[\u200B-\u200F\u202A-\u202E\u2060-\u206F\uFEFF]/g;
-
-/** Strip structural tags and invisible characters that could spoof prompt boundaries. */
 export function sanitizeUserInput(text: string): string {
   return text.replace(STRUCTURE_TAGS, " ").replace(ZERO_WIDTH, "").trim();
 }
-
-/** Never leak the per-request marker into what the user sees or hears. */
 export function sanitizeOutput(text: string, marker: string): string {
   return text
     .replace(new RegExp(`<?/?DATA_${marker}>?`, "gi"), "")
     .replace(ZERO_WIDTH, "")
     .trim();
 }
-
-/** Detect Vietnamese by its diacritic range, otherwise English. */
 export function detectLanguage(text: string): "vi" | "en" {
   return /[àáảãạăâđêôơưèéẻẽẹìíỉĩịòóỏõọùúủũụỳýỷỹỵ]/i.test(text) ? "vi" : "en";
 }

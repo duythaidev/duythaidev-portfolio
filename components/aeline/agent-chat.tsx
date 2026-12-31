@@ -101,9 +101,7 @@ export function AgentChat({ locale }: { locale: Locale }) {
         audioQueueRef.current.push(url);
         if (!audioElRef.current) audioElRef.current = new Audio();
         if (!playingRef.current) playNextAudio();
-      } catch {
-        // Ignore malformed audio frames; text answer still displays.
-      }
+      } catch {}
     },
     [playNextAudio],
   );
@@ -260,9 +258,7 @@ export function AgentChat({ locale }: { locale: Locale }) {
     const content = text.trim();
     if (!content || streaming) return;
     stopSpeech();
-    const history = [...messages, { role: "user" as const, content }].filter(
-      (m) => !m.content.startsWith("⚠"),
-    );
+    const history = [...messages, { role: "user" as const, content }];
     setMessages(history);
     setInput("");
     void run(history);

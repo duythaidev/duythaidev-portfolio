@@ -7,7 +7,7 @@ interface TextScrambleProps {
   speed?: number;
 }
 
-const chars = "!<>-_\\/[]{}—=+*^?#________";
+const chars = "!<>-_\\/[]{}~=+*^?#________";
 
 export function TextScramble({ texts, speed = 50 }: TextScrambleProps) {
   const [displayText, setDisplayText] = useState("");

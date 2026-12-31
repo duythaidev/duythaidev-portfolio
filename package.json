@@ -5,8 +5,10 @@
   "scripts": {
     "build": "next build",
     "dev": "next dev",
-    "lint": "biome check .",
+    "lint": "biome check . && node scripts/check-comments.mjs",
     "lint:fix": "biome check --write .",
+    "typecheck": "tsc --noEmit",
+    "knip": "knip",
     "format": "biome format --write .",
     "format:check": "biome format .",
     "prepare": "husky",
@@ -87,6 +89,7 @@
     "@types/react-dom": "^19",
     "@types/three": "^0.186.0",
     "husky": "^9.1.7",
+    "knip": "^6.59.0",
     "lint-staged": "^17.7.1",
     "postcss": "^8.5",
     "tailwindcss": "^4.1.9",
@@ -96,6 +99,9 @@
   "lint-staged": {
     "*": [
       "biome check --write --no-errors-on-unmatched --files-ignore-unknown=true"
+    ],
+    "*.{ts,tsx}": [
+      "node scripts/check-comments.mjs"
     ]
   }
 }

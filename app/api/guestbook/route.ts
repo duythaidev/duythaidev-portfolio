@@ -33,7 +33,7 @@ export async function POST(request: Request) {
 
   const parsed = schema.safeParse(payload);
   if (!parsed.success) {
-    return NextResponse.json({ error: "Tên 2–60 ký tự, lời nhắn 4–600 ký tự." }, { status: 400 });
+    return NextResponse.json({ error: "Tên 2-60 ký tự, lời nhắn 4-600 ký tự." }, { status: 400 });
   }
 
   try {
