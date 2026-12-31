@@ -52,6 +52,15 @@ export default function AdminPage() {
   const [editing, setEditing] = useState(false);
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
+  const [importText, setImportText] = useState("");
+  const [importBusy, setImportBusy] = useState(false);
+  const [importResult, setImportResult] = useState<{
+    total: number;
+    saved: number;
+    failed: number;
+    items: { index: number; slug?: string; title?: string; ok: boolean; error?: string }[];
+  } | null>(null);
+  const [importError, setImportError] = useState("");
 
   useEffect(() => {
     setToken(sessionStorage.getItem("admin-token") ?? "");
@@ -123,6 +132,67 @@ export default function AdminPage() {
     } catch (err) {
       setError(err instanceof Error ? err.message : "Không xoá được bài.");
     }
+  };
+
+  const importJson = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setImportError("");
+    setImportResult(null);
+    let payload: unknown;
+    try {
+      payload = JSON.parse(importText);
+    } catch {
+      setImportError("JSON không hợp lệ. Kiểm tra lại dấu ngoặc và dấu phẩy.");
+      return;
+    }
+    setImportBusy(true);
+    try {
+      const res = await fetch("/api/admin/posts/import", {
+        method: "POST",
+        headers: { "content-type": "application/json", "x-admin-token": token },
+        body: JSON.stringify(payload),
+      });
+      const data = (await res.json()) as {
+        error?: string;
+        total?: number;
+        saved?: number;
+        failed?: number;
+        posts?: Post[];
+        items?: { index: number; slug?: string; title?: string; ok: boolean; error?: string }[];
+      };
+      if (!res.ok) throw new Error(data.error ?? "Không import được bài.");
+      setImportResult({
+        total: data.total ?? 0,
+        saved: data.saved ?? 0,
+        failed: data.failed ?? 0,
+        items: data.items ?? [],
+      });
+      const savedPosts = data.posts ?? [];
+      if (savedPosts.length) {
+        setPosts((prev) => {
+          const bySlug = new Map(prev.map((p) => [p.slug, p]));
+          for (const p of savedPosts) bySlug.set(p.slug, p);
+          return [...bySlug.values()].sort((a, b) => b.publishedAt.localeCompare(a.publishedAt));
+        });
+        setImportText("");
+      }
+    } catch (err) {
+      setImportError(err instanceof Error ? err.message : "Không import được bài.");
+    } finally {
+      setImportBusy(false);
+    }
+  };
+
+  const loadImportFile = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    try {
+      setImportText(await file.text());
+      setImportError("");
+    } catch {
+      setImportError("Không đọc được file.");
+    }
+    e.target.value = "";
   };
 
   if (!token) {
@@ -359,63 +429,147 @@ export default function AdminPage() {
             </div>
           </form>
 
-          <div className="self-start rounded-[28px] border border-[#efeff2] p-6 md:p-8">
-            <div className="flex items-center justify-between border-b border-[#efeff2] pb-4">
-              <p className="eyebrow">All posts</p>
-              <span className="mono-label text-[10px] text-[#a0a0a0]">
-                {String(posts.length).padStart(2, "0")}
-              </span>
-            </div>
-            {posts.length === 0 && (
-              <p className="py-8 text-[13px] text-[#8a8a8a]">Chưa có bài nào.</p>
-            )}
-            <ul className="divide-y divide-[#efeff2]">
-              {posts.map((post) => (
-                <li key={post.slug} className="flex items-start gap-3 py-4">
-                  <div className="min-w-0 flex-1">
-                    <p className="text-[13.5px] text-[#050505]">{post.title}</p>
-                    <p className="mono-label mt-1 text-[9.5px] text-[#8a8a8a]">
-                      {post.slug} / {post.lang ?? "en"} / {post.status}
-                      {post.pinned ? " / pinned" : ""}
-                    </p>
-                  </div>
+          <div className="space-y-8">
+            <form
+              onSubmit={importJson}
+              className="self-start rounded-[28px] border border-[#efeff2] p-6 md:p-8"
+            >
+              <div className="flex items-center justify-between gap-3">
+                <p className="eyebrow">Import JSON</p>
+                <label className="mono-label cursor-pointer rounded-full border border-[#efeff2] px-3 py-1.5 text-[10px] text-[#585858] hover:border-[#050505]">
+                  Chọn file .json
+                  <input
+                    type="file"
+                    accept=".json,application/json"
+                    onChange={loadImportFile}
+                    className="hidden"
+                  />
+                </label>
+              </div>
+              <p className="mt-3 text-[12px] leading-relaxed text-[#8a8a8a]">
+                Dán một bài hoặc mảng bài. Thiếu trường sẽ lấy mặc định: status published, lang en,
+                ngày hôm nay. Tối đa 100 bài mỗi lần.
+              </p>
+              <textarea
+                rows={8}
+                value={importText}
+                onChange={(e) => setImportText(e.target.value)}
+                placeholder={
+                  '[{"slug": "bai-moi", "title": "Tiêu đề", "excerpt": "...", "body": "...", "category": "Field notes", "tags": ["Next.js"], "lang": "vi"}]'
+                }
+                className="mt-4 w-full resize-y rounded-xl bg-[#f2f2f2] px-3.5 py-3 font-mono text-[12px] leading-relaxed outline-none focus:bg-white focus:ring-1 focus:ring-[#050505]"
+              />
+              <div className="mt-4 flex items-center gap-2">
+                <button
+                  type="submit"
+                  disabled={importBusy || !importText.trim()}
+                  className="mono-label rounded-full bg-[#d6fd70] px-5 py-3 text-[#050505] disabled:opacity-50"
+                >
+                  {importBusy ? "Đang import…" : "Import bài"}
+                </button>
+                {importText && (
                   <button
                     type="button"
                     onClick={() => {
-                      setDraft({
-                        slug: post.slug,
-                        lang: post.lang ?? "en",
-                        title: post.title,
-                        excerpt: post.excerpt,
-                        body: post.body,
-                        category: post.category,
-                        tags: post.tags.join(", "),
-                        publishedAt: post.publishedAt,
-                        status: post.status,
-                        coverImage: post.coverImage ?? "",
-                        authorName: post.authorName ?? "",
-                        authorUrl: post.authorUrl ?? "",
-                        seoTitle: post.seoTitle ?? "",
-                        seoDescription: post.seoDescription ?? "",
-                        pinned: Boolean(post.pinned),
-                        relatedPostIds: (post.relatedPostIds ?? []).join(", "),
-                      });
-                      setEditing(true);
+                      setImportText("");
+                      setImportResult(null);
+                      setImportError("");
                     }}
-                    className="mono-label text-[10px] text-[#585858] hover:text-[#050505]"
+                    className="mono-label rounded-full border border-[#efeff2] px-5 py-3 text-[#585858]"
                   >
-                    Edit
+                    Xoá
                   </button>
-                  <button
-                    type="button"
-                    onClick={() => remove(post.slug)}
-                    className="mono-label text-[10px] text-[#ff3336]"
-                  >
-                    Del
-                  </button>
-                </li>
-              ))}
-            </ul>
+                )}
+              </div>
+
+              {importError && (
+                <p role="alert" className="mt-4 text-[12px] text-[#ff3336]">
+                  {importError}
+                </p>
+              )}
+              {importResult && (
+                <div className="mt-5 border-t border-[#efeff2] pt-4">
+                  <p className="mono-label text-[10px] text-[#050505]">
+                    Đã lưu {importResult.saved} / {importResult.total} bài
+                    {importResult.failed > 0 ? ` / ${importResult.failed} lỗi` : ""}
+                  </p>
+                  {importResult.items.some((it) => !it.ok) && (
+                    <ul className="mt-3 space-y-1.5">
+                      {importResult.items
+                        .filter((it) => !it.ok)
+                        .map((it) => (
+                          <li
+                            key={it.index}
+                            className="text-[11.5px] leading-relaxed text-[#ff3336]"
+                          >
+                            Bài #{it.index + 1}
+                            {it.slug ? ` (${it.slug})` : ""}: {it.error}
+                          </li>
+                        ))}
+                    </ul>
+                  )}
+                </div>
+              )}
+            </form>
+
+            <div className="self-start rounded-[28px] border border-[#efeff2] p-6 md:p-8">
+              <div className="flex items-center justify-between border-b border-[#efeff2] pb-4">
+                <p className="eyebrow">All posts</p>
+                <span className="mono-label text-[10px] text-[#a0a0a0]">
+                  {String(posts.length).padStart(2, "0")}
+                </span>
+              </div>
+              {posts.length === 0 && (
+                <p className="py-8 text-[13px] text-[#8a8a8a]">Chưa có bài nào.</p>
+              )}
+              <ul className="divide-y divide-[#efeff2]">
+                {posts.map((post) => (
+                  <li key={post.slug} className="flex items-start gap-3 py-4">
+                    <div className="min-w-0 flex-1">
+                      <p className="text-[13.5px] text-[#050505]">{post.title}</p>
+                      <p className="mono-label mt-1 text-[9.5px] text-[#8a8a8a]">
+                        {post.slug} / {post.lang ?? "en"} / {post.status}
+                        {post.pinned ? " / pinned" : ""}
+                      </p>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setDraft({
+                          slug: post.slug,
+                          lang: post.lang ?? "en",
+                          title: post.title,
+                          excerpt: post.excerpt,
+                          body: post.body,
+                          category: post.category,
+                          tags: post.tags.join(", "),
+                          publishedAt: post.publishedAt,
+                          status: post.status,
+                          coverImage: post.coverImage ?? "",
+                          authorName: post.authorName ?? "",
+                          authorUrl: post.authorUrl ?? "",
+                          seoTitle: post.seoTitle ?? "",
+                          seoDescription: post.seoDescription ?? "",
+                          pinned: Boolean(post.pinned),
+                          relatedPostIds: (post.relatedPostIds ?? []).join(", "),
+                        });
+                        setEditing(true);
+                      }}
+                      className="mono-label text-[10px] text-[#585858] hover:text-[#050505]"
+                    >
+                      Edit
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => remove(post.slug)}
+                      className="mono-label text-[10px] text-[#ff3336]"
+                    >
+                      Del
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
         </div>
       </div>
