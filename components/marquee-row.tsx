@@ -1,15 +1,15 @@
-"use client"
+"use client";
 
 interface MarqueeRowProps {
-  items: string[]
-  direction: "left" | "right"
-  isInView: boolean
-  delay: number
+  items: string[];
+  direction: "left" | "right";
+  isInView: boolean;
+  delay: number;
 }
 
 export function MarqueeRow({ items, direction, isInView, delay }: MarqueeRowProps) {
   // Double the items for seamless loop
-  const doubledItems = [...items, ...items, ...items, ...items]
+  const doubledItems = [...items, ...items, ...items, ...items];
 
   return (
     <div
@@ -54,5 +54,5 @@ export function MarqueeRow({ items, direction, isInView, delay }: MarqueeRowProp
         }
       `}</style>
     </div>
-  )
+  );
 }

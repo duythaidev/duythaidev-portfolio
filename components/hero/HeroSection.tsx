@@ -1,18 +1,17 @@
 "use client";
 
-import { motion } from "motion/react";
 import { ChevronDown, Sparkles } from "lucide-react";
+import { motion } from "motion/react";
+import Link from "next/link";
+import { InteractiveHoverButton } from "@/components/ui/interactive-hover-button";
+import { cn } from "@/lib/utils";
 import { BlurFade } from "../blur-fade";
 import { TextEffect } from "../text-effect";
 import { AnimatedGridPattern } from "../ui/animated-grid-pattern";
-import { cn } from "@/lib/utils";
 import { GlowingEffect } from "../ui/glowing-effect";
-import { InteractiveHoverButton } from "@/components/ui/interactive-hover-button";
-import Link from "next/link";
 import ModelSide from "./ModelSide";
 
 const HeroSection = () => {
-
   return (
     <section
       id="hero"
@@ -59,12 +58,7 @@ const HeroSection = () => {
 
           <BlurFade delay={0.2} inView>
             <h1 className="text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-bold tracking-tight mb-2">
-              <TextEffect
-                per="char"
-                preset="blur-sm"
-                delay={0.3}
-                speedReveal={1.5}
-              >
+              <TextEffect per="char" preset="blur-sm" delay={0.3} speedReveal={1.5}>
                 duythaidev
               </TextEffect>
               <div className="absolute inset-x-20  bg-linear-to-r from-transparent via-indigo-500 to-transparent h-[2px] w-3/4 blur-sm" />
@@ -79,12 +73,13 @@ const HeroSection = () => {
             initial={{ opacity: 0, scale: 0.8 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ delay: 0.2, duration: 1, type: "spring" }}
-          ></motion.h1>
+          >
+            <span className="sr-only">duythaidev, full-stack developer</span>
+          </motion.h1>
 
           <BlurFade delay={0.5} inView className="mb-12">
             <p className="text-md sm:text-md text-primary max-w-2xl mx-auto leading-relaxed">
-              I craft and build interfaces that users love, turning ideas into
-              reality.
+              I craft and build interfaces that users love, turning ideas into reality.
             </p>
           </BlurFade>
 
@@ -101,9 +96,7 @@ const HeroSection = () => {
               transition={{ repeat: Infinity, duration: 2 }}
               aria-label="Scroll to About section"
             >
-              <span className="text-xs font-mono tracking-widest uppercase">
-                Scroll
-              </span>
+              <span className="text-xs font-mono tracking-widest uppercase">Scroll</span>
               <ChevronDown className="w-5 h-5" />
             </motion.a>
           </motion.div>

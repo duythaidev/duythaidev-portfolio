@@ -53,10 +53,7 @@ export async function POST(request: Request) {
         stream: true,
         temperature: 0.3,
         max_tokens: 700,
-        messages: [
-          { role: "system", content: buildAgentSystemPrompt() },
-          ...parsed.data.messages,
-        ],
+        messages: [{ role: "system", content: buildAgentSystemPrompt() }, ...parsed.data.messages],
       }),
       signal: request.signal,
     });
@@ -78,7 +75,8 @@ export async function POST(request: Request) {
       const reader = upstream.body!.getReader();
       const decoder = new TextDecoder();
       let buffer = "";
-      const send = (value: unknown) => controller.enqueue(encoder.encode(`data: ${JSON.stringify(value)}\n\n`));
+      const send = (value: unknown) =>
+        controller.enqueue(encoder.encode(`data: ${JSON.stringify(value)}\n\n`));
 
       try {
         while (true) {
@@ -105,9 +103,7 @@ export async function POST(request: Request) {
               }
               const delta = json.choices?.[0]?.delta?.content;
               if (delta) send({ delta });
-            } catch {
-
-            }
+            } catch {}
           }
         }
         send({ done: true });

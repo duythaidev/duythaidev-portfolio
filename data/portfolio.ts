@@ -1,4 +1,3 @@
-
 export const profile = {
   name: "duythaidev",
   role: "Full-stack Developer",
@@ -15,13 +14,7 @@ export const profile = {
   ],
 };
 
-export const companies = [
-  "Vietnam Airlines",
-  "FPT Software",
-  "10SAT",
-  "TinZ",
-  "10 Group",
-];
+export const companies = ["Vietnam Airlines", "FPT Software", "10SAT", "TinZ", "10 Group"];
 
 export const about = {
   lead: "An engineer who cares about",
@@ -211,7 +204,8 @@ export const projects: Project[] = [
   {
     title: "9Study",
     meta: "9study.vn",
-    summary: "University admissions and exam-prep platform with SEO-driven school pages and practice exams.",
+    summary:
+      "University admissions and exam-prep platform with SEO-driven school pages and practice exams.",
     tags: ["Next.js", "SEO", "React"],
     image: "/projects/9study.jpg",
     href: "https://9study.vn",

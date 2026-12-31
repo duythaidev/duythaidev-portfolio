@@ -1,11 +1,10 @@
 "use client";
 
-import type React from "react";
-
-import { useState, useRef } from "react";
-import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
 import { motion, useMotionValue, useSpring, useTransform } from "motion/react";
+import Image from "next/image";
+import type React from "react";
+import { useRef, useState } from "react";
 import { BorderBeam } from "@/components/border-beam";
 
 interface Project {
@@ -33,16 +32,8 @@ export function ProjectCard({ project, index, isInView }: ProjectCardProps) {
   const mouseXSpring = useSpring(x);
   const mouseYSpring = useSpring(y);
 
-  const rotateX = useTransform(
-    mouseYSpring,
-    [-0.5, 0.5],
-    ["7.5deg", "-7.5deg"],
-  );
-  const rotateY = useTransform(
-    mouseXSpring,
-    [-0.5, 0.5],
-    ["-7.5deg", "7.5deg"],
-  );
+  const rotateX = useTransform(mouseYSpring, [-0.5, 0.5], ["7.5deg", "-7.5deg"]);
+  const rotateY = useTransform(mouseXSpring, [-0.5, 0.5], ["-7.5deg", "7.5deg"]);
 
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
     if (!ref.current) return;
@@ -66,28 +57,20 @@ export function ProjectCard({ project, index, isInView }: ProjectCardProps) {
   return (
     <motion.div
       ref={ref}
-
       style={{
         rotateX,
         rotateY,
         transformStyle: "preserve-3d",
       }}
       className={`group relative overflow-hidden rounded-2xl border border-[#e2e2e6] bg-white transition-all duration-700 flex flex-col tracking-tight text-[#050505] w-[22rem] h-[24rem] shadow-[0_2px_10px_rgba(5,5,5,0.06),0_12px_28px_rgba(5,5,5,0.05)] ${
-        isHovered
-          ? "border-[#050505] shadow-[0_22px_48px_rgba(5,5,5,0.18)]"
-          : ""
+        isHovered ? "border-[#050505] shadow-[0_22px_48px_rgba(5,5,5,0.18)]" : ""
       } ${isInView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"}`}
       onMouseMove={handleMouseMove}
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={handleMouseLeave}
     >
       {isHovered && (
-        <BorderBeam
-          size={300}
-          duration={8}
-          colorFrom="var(--primary)"
-          colorTo="#050505"
-        />
+        <BorderBeam size={300} duration={8} colorFrom="var(--primary)" colorTo="#050505" />
       )}
 
       <div
@@ -110,12 +93,8 @@ export function ProjectCard({ project, index, isInView }: ProjectCardProps) {
       >
         <div className="flex items-start justify-between gap-4">
           <div className="min-w-0">
-            <h3 className="text-xl font-semibold mb-2 transition-colors">
-              {project.title}
-            </h3>
-            <p className="text-sm text-[#585858] mb-0">
-              {project.description}
-            </p>
+            <h3 className="text-xl font-semibold mb-2 transition-colors">{project.title}</h3>
+            <p className="text-sm text-[#585858] mb-0">{project.description}</p>
           </div>
           <motion.div
             animate={{

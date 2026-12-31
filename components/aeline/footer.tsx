@@ -1,8 +1,8 @@
 "use client";
 
+import { ArrowUpRight } from "lucide-react";
 import type React from "react";
 import { useState } from "react";
-import { ArrowUpRight } from "lucide-react";
 import { profile } from "@/data/portfolio";
 
 const columns = [
@@ -49,7 +49,6 @@ export function Footer() {
     <footer className="px-2 pb-2">
       <div className="panel bg-[#050505] px-6 py-12 text-white md:px-[3.25rem] md:py-14">
         <div className="grid gap-10 md:grid-cols-[1.1fr_1.4fr]">
-
           <div>
             <div className="flex items-center gap-2.5">
               <svg
@@ -69,21 +68,16 @@ export function Footer() {
                   opacity="0.45"
                 />
               </svg>
-              <span className="text-[17px] font-medium tracking-[-0.03em]">
-                duythaidev
-              </span>
+              <span className="text-[17px] font-medium tracking-[-0.03em]">duythaidev</span>
             </div>
 
             <p className="mt-5 max-w-[22rem] text-[13.5px] leading-relaxed text-white/55">
-              Full-stack developer. Building products where design meets
-              engineering, and keeping them fast after launch.
+              Full-stack developer. Building products where design meets engineering, and keeping
+              them fast after launch.
             </p>
 
             <form onSubmit={requestCv} className="mt-7 max-w-[22rem]">
-              <label
-                htmlFor="cv-email"
-                className="mono-label mb-2 block text-white/40"
-              >
+              <label htmlFor="cv-email" className="mono-label mb-2 block text-white/40">
                 Get the CV
               </label>
               <div className="flex items-center gap-2 rounded-full bg-white/8 p-1 pl-4">
@@ -100,9 +94,7 @@ export function Footer() {
                   type="submit"
                   className="flex h-9 shrink-0 items-center gap-2 rounded-full bg-[#d6fd70] pl-3.5 pr-1"
                 >
-                  <span className="mono-label text-[10px] text-[#050505]">
-                    Send
-                  </span>
+                  <span className="mono-label text-[10px] text-[#050505]">Send</span>
                   <span className="grid size-7 place-items-center rounded-full bg-[#050505]">
                     <ArrowUpRight className="size-3 text-[#d6fd70]" />
                   </span>
@@ -133,12 +125,8 @@ export function Footer() {
         </div>
 
         <div className="mt-12 flex flex-col gap-3 border-t border-white/10 pt-6 sm:flex-row sm:items-center sm:justify-between">
-          <p className="mono-label text-white/30">
-            Next.js / TypeScript / Tailwind
-          </p>
-          <p className="mono-label text-white/30">
-            © {new Date().getFullYear()} duythaidev
-          </p>
+          <p className="mono-label text-white/30">Next.js / TypeScript / Tailwind</p>
+          <p className="mono-label text-white/30">© {new Date().getFullYear()} duythaidev</p>
         </div>
       </div>
     </footer>

@@ -1,10 +1,10 @@
-import Link from "next/link";
 import type { Metadata } from "next";
-import { listPosts } from "@/lib/data-store";
-import { readingMinutes } from "@/components/blog/post-body";
-import { Navbar } from "@/components/aeline/navbar";
+import Link from "next/link";
 import { Footer } from "@/components/aeline/footer";
 import { AelineMotion } from "@/components/aeline/motion";
+import { Navbar } from "@/components/aeline/navbar";
+import { readingMinutes } from "@/components/blog/post-body";
+import { listPosts } from "@/lib/data-store";
 import { OG_IMAGE, SITE_NAME, SITE_URL, serializeJsonLd } from "@/lib/seo";
 
 export const runtime = "nodejs";
@@ -69,7 +69,9 @@ export default async function BlogPage({ searchParams }: Props) {
 
   let posts = all.filter((post) => {
     const matchesCategory = !category || post.category === category;
-    const haystack = [post.title, post.excerpt, post.category, ...post.tags].join(" ").toLowerCase();
+    const haystack = [post.title, post.excerpt, post.category, ...post.tags]
+      .join(" ")
+      .toLowerCase();
     return matchesCategory && (!query || haystack.includes(query));
   });
 
@@ -113,109 +115,126 @@ export default async function BlogPage({ searchParams }: Props) {
       <AelineMotion />
       <Navbar solid />
       <main className="min-h-screen bg-white pt-[76px]">
-      <div className="shell section-y">
-        <div data-reveal>
-          <p className="eyebrow">Writing</p>
-          <h1 className="display mt-5 max-w-[38rem] text-[clamp(2rem,4.4vw,3.25rem)]">
-            Notes from inside the system
-          </h1>
-          <p className="mt-5 max-w-[36rem] text-[0.9375rem] leading-relaxed text-[#585858]">
-            Deep dives, field notes and case studies. Written for people who have
-            debugged a queue at 2am.
-          </p>
-        </div>
-
-        <form data-reveal action="/blog" method="get" className="mt-10 flex flex-wrap gap-3 border-b border-[#efeff2] pb-6">
-          <input
-            name="q"
-            defaultValue={query}
-            placeholder="Search writing…"
-            className="h-11 min-w-[220px] flex-1 rounded-full bg-[#f2f2f2] px-5 text-[13px] outline-none focus:bg-white focus:ring-1 focus:ring-[#050505]"
-          />
-          <select
-            name="category"
-            defaultValue={category}
-            className="h-11 rounded-full border border-[#efeff2] bg-white px-5 text-[12px] text-[#585858] outline-none focus:border-[#050505]"
-          >
-            <option value="">All categories</option>
-            {categories.map((c) => <option key={c} value={c}>{c}</option>)}
-          </select>
-          <button type="submit" className="mono-label rounded-full bg-[#050505] px-6 text-[10px] text-white">
-            Search
-          </button>
-        </form>
-
-        {posts.length === 0 ? (
-          <div className="mt-12 rounded-[28px] border border-[#efeff2] p-8">
-            <p className="text-[13.5px] text-[#585858]">
-              {all.length === 0
-                ? "Chưa có bài nào được xuất bản. Tạo bài trong /admin rồi đổi trạng thái sang published."
-                : "Không có bài nào khớp tìm kiếm này."}
+        <div className="shell section-y">
+          <div data-reveal>
+            <p className="eyebrow">Writing</p>
+            <h1 className="display mt-5 max-w-[38rem] text-[clamp(2rem,4.4vw,3.25rem)]">
+              Notes from inside the system
+            </h1>
+            <p className="mt-5 max-w-[36rem] text-[0.9375rem] leading-relaxed text-[#585858]">
+              Deep dives, field notes and case studies. Written for people who have debugged a queue
+              at 2am.
             </p>
           </div>
-        ) : (
-          <ol className="mt-4 divide-y divide-[#efeff2]">
-            {posts.map((post) => (
-              <li key={post.slug} data-reveal="scale">
-                <Link
-                  href={`/blog/${post.slug}`}
-                  className="group grid gap-4 py-7 md:grid-cols-[190px_1fr_auto] md:items-start md:gap-8"
-                >
-                  {post.coverImage ? (
 
-                    <img
-                      src={post.coverImage}
-                      alt={post.title}
-                      className="aspect-[16/10] w-full rounded-2xl border border-[#efeff2] object-cover"
-                    />
-                  ) : (
-                    <span className="mono-label text-[10px] text-[#a0a0a0]">{post.publishedAt}</span>
-                  )}
-                  <span>
-                    <span className="flex flex-wrap items-center gap-2">
-                      {post.pinned && (
-                        <span className="rounded-full bg-[#d6fd70] px-2.5 py-1 font-mono text-[9px] uppercase tracking-[0.1em] text-[#050505]">
-                          Pinned
+          <form
+            data-reveal
+            action="/blog"
+            method="get"
+            className="mt-10 flex flex-wrap gap-3 border-b border-[#efeff2] pb-6"
+          >
+            <input
+              name="q"
+              defaultValue={query}
+              placeholder="Search writing…"
+              className="h-11 min-w-[220px] flex-1 rounded-full bg-[#f2f2f2] px-5 text-[13px] outline-none focus:bg-white focus:ring-1 focus:ring-[#050505]"
+            />
+            <select
+              name="category"
+              defaultValue={category}
+              className="h-11 rounded-full border border-[#efeff2] bg-white px-5 text-[12px] text-[#585858] outline-none focus:border-[#050505]"
+            >
+              <option value="">All categories</option>
+              {categories.map((c) => (
+                <option key={c} value={c}>
+                  {c}
+                </option>
+              ))}
+            </select>
+            <button
+              type="submit"
+              className="mono-label rounded-full bg-[#050505] px-6 text-[10px] text-white"
+            >
+              Search
+            </button>
+          </form>
+
+          {posts.length === 0 ? (
+            <div className="mt-12 rounded-[28px] border border-[#efeff2] p-8">
+              <p className="text-[13.5px] text-[#585858]">
+                {all.length === 0
+                  ? "Chưa có bài nào được xuất bản. Tạo bài trong /admin rồi đổi trạng thái sang published."
+                  : "Không có bài nào khớp tìm kiếm này."}
+              </p>
+            </div>
+          ) : (
+            <ol className="mt-4 divide-y divide-[#efeff2]">
+              {posts.map((post) => (
+                <li key={post.slug} data-reveal="scale">
+                  <Link
+                    href={`/blog/${post.slug}`}
+                    className="group grid gap-4 py-7 md:grid-cols-[190px_1fr_auto] md:items-start md:gap-8"
+                  >
+                    {post.coverImage ? (
+                      <img
+                        src={post.coverImage}
+                        alt={post.title}
+                        className="aspect-[16/10] w-full rounded-2xl border border-[#efeff2] object-cover"
+                      />
+                    ) : (
+                      <span className="mono-label text-[10px] text-[#a0a0a0]">
+                        {post.publishedAt}
+                      </span>
+                    )}
+                    <span>
+                      <span className="flex flex-wrap items-center gap-2">
+                        {post.pinned && (
+                          <span className="rounded-full bg-[#d6fd70] px-2.5 py-1 font-mono text-[9px] uppercase tracking-[0.1em] text-[#050505]">
+                            Pinned
+                          </span>
+                        )}
+                        <span className="mono-label text-[10px] text-[#8a8a8a]">
+                          {post.category}
                         </span>
-                      )}
-                      <span className="mono-label text-[10px] text-[#8a8a8a]">{post.category}</span>
+                      </span>
+                      <span className="display-sm mt-2 block text-[1.25rem] group-hover:underline group-hover:underline-offset-4">
+                        {post.title}
+                      </span>
+                      <span className="mt-2 block text-[13.5px] leading-relaxed text-[#585858]">
+                        {post.excerpt}
+                      </span>
+                      <span className="mono-label mt-3 block text-[9.5px] text-[#8a8a8a]">
+                        {post.publishedAt} / {readingMinutes(post.body)} phút đọc
+                        {post.tags.length > 0 && ` / ${post.tags.join(" / ")}`}
+                      </span>
                     </span>
-                    <span className="display-sm mt-2 block text-[1.25rem] group-hover:underline group-hover:underline-offset-4">
-                      {post.title}
+                    <span className="mono-label text-[10px] text-[#8a8a8a] transition-transform group-hover:translate-x-1">
+                      Read →
                     </span>
-                    <span className="mt-2 block text-[13.5px] leading-relaxed text-[#585858]">
-                      {post.excerpt}
-                    </span>
-                    <span className="mono-label mt-3 block text-[9.5px] text-[#8a8a8a]">
-                      {post.publishedAt} / {readingMinutes(post.body)} phút đọc
-                      {post.tags.length > 0 && ` / ${post.tags.join(" / ")}`}
-                    </span>
-                  </span>
-                  <span className="mono-label text-[10px] text-[#8a8a8a] transition-transform group-hover:translate-x-1">
-                    Read →
-                  </span>
-                </Link>
-              </li>
-            ))}
-          </ol>
-        )}
+                  </Link>
+                </li>
+              ))}
+            </ol>
+          )}
 
-        {totalPages > 1 && (
-          <nav className="mt-10 flex items-center justify-center gap-2">
-            {Array.from({ length: totalPages }, (_, i) => i + 1).map((n) => (
-              <Link
-                key={n}
-                href={pageHref(n)}
-                className={`grid size-9 place-items-center rounded-full font-mono text-[11px] ${
-                  n === page ? "bg-[#d6fd70] text-[#050505]" : "border border-[#efeff2] text-[#585858]"
-                }`}
-              >
-                {n}
-              </Link>
-            ))}
-          </nav>
-        )}
-      </div>
+          {totalPages > 1 && (
+            <nav className="mt-10 flex items-center justify-center gap-2">
+              {Array.from({ length: totalPages }, (_, i) => i + 1).map((n) => (
+                <Link
+                  key={n}
+                  href={pageHref(n)}
+                  className={`grid size-9 place-items-center rounded-full font-mono text-[11px] ${
+                    n === page
+                      ? "bg-[#d6fd70] text-[#050505]"
+                      : "border border-[#efeff2] text-[#585858]"
+                  }`}
+                >
+                  {n}
+                </Link>
+              ))}
+            </nav>
+          )}
+        </div>
       </main>
       <Footer />
     </>

@@ -17,7 +17,10 @@ export const postSchema = z.object({
   updatedAt: z.string(),
   coverImage: z.string().trim().max(500).optional().default(""),
   authorName: z.string().trim().max(80).optional().default(""),
-  authorUrl: z.union([z.string().trim().url().max(300), z.literal("")]).optional().default(""),
+  authorUrl: z
+    .union([z.string().trim().url().max(300), z.literal("")])
+    .optional()
+    .default(""),
   seoTitle: z.string().trim().max(160).optional().default(""),
   seoDescription: z.string().trim().max(300).optional().default(""),
   pinned: z.boolean().optional().default(false),

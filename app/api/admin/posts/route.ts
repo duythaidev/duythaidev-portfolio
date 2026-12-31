@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { deletePost, listPosts, savePost, StoreError } from "@/lib/data-store";
+import { deletePost, listPosts, StoreError, savePost } from "@/lib/data-store";
 import { postSchema } from "@/lib/post-schema";
 
 export const runtime = "nodejs";
@@ -12,10 +12,7 @@ function authorized(request: Request): boolean {
 }
 
 function deny(): NextResponse {
-  return NextResponse.json(
-    { error: "Mã truy cập không đúng." },
-    { status: 401 },
-  );
+  return NextResponse.json({ error: "Mã truy cập không đúng." }, { status: 401 });
 }
 
 export async function GET(request: Request) {

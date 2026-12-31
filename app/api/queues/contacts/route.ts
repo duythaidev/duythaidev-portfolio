@@ -1,6 +1,6 @@
-import { env } from "@/lib/env";
 import { handleCallback } from "@vercel/queue";
 import { Resend } from "resend";
+import { env } from "@/lib/env";
 
 export const POST = handleCallback(async (data, metadata) => {
   if (!env.RESEND_API_KEY) {

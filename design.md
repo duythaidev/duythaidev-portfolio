@@ -1,4 +1,5 @@
 # TÀI LIỆU THIẾT KẾ & PHÂN TÍCH CHI TIẾT DỰ ÁN — PORTFOLIO LANDING PAGE
+
 ## DUYTHAIDEV MODERN 3D PORTFOLIO
 
 > **Dự Án**: `duythaidev-portfolio` (Portfolio Landing Page)  
@@ -45,10 +46,13 @@
 ## 1. TỔNG QUAN DỰ ÁN
 
 ### 1.1 Tên Dự Án
+
 **duythaidev-portfolio** — Nền tảng Landing Page Portfolio Kỹ Thuật Số Đa Chiều (3D Interactive Web Experience).
 
 ### 1.2 Mô Tả Tổng Quan
+
 `duythaidev-portfolio` là trang web cá nhân cao cấp được thiết kế riêng nhằm phô diễn năng lực toàn diện của một **Senior Fullstack Engineer / Software Architect**. Dự án vượt xa một trang portfolio CV thông thường, đóng vai trò như một phòng lab trình diễn năng lực kỹ thuật số hiện đại (**Visual Engineering & Modern Web Architecture**), kết hợp:
+
 1. **Kiến trúc web tối tân**: Next.js 16.0.10 App Router, React 19.2.0, TypeScript 5.8 trong chế độ nghiêm ngặt (strict mode).
 2. **Đồ họa WebGL 3D thực thụ**: Khung cảnh 3D không gian vũ trụ và các khối cầu neon biến dạng sóng được dựng trực tiếp bằng Three.js, React Three Fiber (R3F) và Drei; cùng quả địa cầu 3D tương tác cảm ứng Cobe WebGL.
 3. **Engine chuyển động dựa trên toán học và vật lý lò xo**: 100% micro-interactions, độ cong Bezier của luồng dữ liệu (`AnimatedBeam`), hiệu ứng nở icon thanh Dock macOS (`FloatingDock`), và tính toán góc chiếu sáng thời gian thực (`GlowingEffect`) được lập trình chính xác bằng các công thức toán học (`Math.hypot`, `Math.atan2`, quadratic Bezier curves) phối hợp với `motion/react` v13.
@@ -63,71 +67,71 @@ Toàn bộ các thư viện được tuyển chọn khắt khe để vừa đả
 
 ### 2.1 Core Framework & Language
 
-| Công Nghệ | Phiên Bản | Phân Loại | Mục Đích Kỹ Thuật Chuyên Sâu |
-| :--- | :--- | :--- | :--- |
-| **Next.js** | `16.0.10` | Fullstack Framework | App Router thế hệ mới nhất, Server Components (RSC), Turbopack build engine, Image optimization với WebP/AVIF tự động, route prefetching |
-| **React** | `19.2.0` | UI Library | React 19 Concurrent rendering, Action state handling, tối ưu hook reconciler, hỗ trợ trực tiếp WebGL canvas qua R3F |
-| **React DOM** | `19.2.0` | DOM Renderer | Client hydration và DOM manipulation |
-| **TypeScript** | `^5.x` | Programming Language | Strict type-safety, interface contracts, generics cho polymorphic components |
+| Công Nghệ      | Phiên Bản | Phân Loại            | Mục Đích Kỹ Thuật Chuyên Sâu                                                                                                             |
+| :------------- | :-------- | :------------------- | :--------------------------------------------------------------------------------------------------------------------------------------- |
+| **Next.js**    | `16.0.10` | Fullstack Framework  | App Router thế hệ mới nhất, Server Components (RSC), Turbopack build engine, Image optimization với WebP/AVIF tự động, route prefetching |
+| **React**      | `19.2.0`  | UI Library           | React 19 Concurrent rendering, Action state handling, tối ưu hook reconciler, hỗ trợ trực tiếp WebGL canvas qua R3F                      |
+| **React DOM**  | `19.2.0`  | DOM Renderer         | Client hydration và DOM manipulation                                                                                                     |
+| **TypeScript** | `^5.x`    | Programming Language | Strict type-safety, interface contracts, generics cho polymorphic components                                                             |
 
 ### 2.2 Styling, Theme & CSS Architecture
 
-| Công Nghệ | Phiên Bản | Phân Loại | Mục Đích Kỹ Thuật Chuyên Sâu |
-| :--- | :--- | :--- | :--- |
-| **Tailwind CSS** | `^4.1.9` | Styling Engine | Tailwind v4 kiến trúc mới không cần `tailwind.config.js`, nạp trực tiếp qua `@import "tailwindcss"`, hỗ trợ `@theme inline` và native OKLCH |
-| **@tailwindcss/postcss**| `^4.1.9` | PostCSS Plugin | Pipeline biên dịch CSS thế hệ mới siêu tốc |
-| **tw-animate-css** | `1.3.3` | Animation CSS | Thư viện hiệu ứng CSS keyframe tương thích hoàn toàn Tailwind 4 |
-| **next-themes** | `^0.4.6` | Theme Management | Quản lý theme `[data-theme="neon"]` và `[data-theme="amber"]`, lưu cache vào `localStorage`, ngăn chặn triệt để lỗi hydration mismatch flash |
-| **clsx** | `^2.1.1` | Utility | Xử lý ghép nối class name có điều kiện logic |
-| **tailwind-merge** | `^3.3.1` | Utility | Phân giải xung đột class Tailwind v4 thông minh trong hàm tiện ích `cn()` |
-| **class-variance-authority** | `^0.7.1` | Styling Utility | Xây dựng các biến thể component (CVA: variants, sizes, colors) có type-safety |
+| Công Nghệ                    | Phiên Bản | Phân Loại        | Mục Đích Kỹ Thuật Chuyên Sâu                                                                                                                 |
+| :--------------------------- | :-------- | :--------------- | :------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Tailwind CSS**             | `^4.1.9`  | Styling Engine   | Tailwind v4 kiến trúc mới không cần `tailwind.config.js`, nạp trực tiếp qua `@import "tailwindcss"`, hỗ trợ `@theme inline` và native OKLCH  |
+| **@tailwindcss/postcss**     | `^4.1.9`  | PostCSS Plugin   | Pipeline biên dịch CSS thế hệ mới siêu tốc                                                                                                   |
+| **tw-animate-css**           | `1.3.3`   | Animation CSS    | Thư viện hiệu ứng CSS keyframe tương thích hoàn toàn Tailwind 4                                                                              |
+| **next-themes**              | `^0.4.6`  | Theme Management | Quản lý theme `[data-theme="neon"]` và `[data-theme="amber"]`, lưu cache vào `localStorage`, ngăn chặn triệt để lỗi hydration mismatch flash |
+| **clsx**                     | `^2.1.1`  | Utility          | Xử lý ghép nối class name có điều kiện logic                                                                                                 |
+| **tailwind-merge**           | `^3.3.1`  | Utility          | Phân giải xung đột class Tailwind v4 thông minh trong hàm tiện ích `cn()`                                                                    |
+| **class-variance-authority** | `^0.7.1`  | Styling Utility  | Xây dựng các biến thể component (CVA: variants, sizes, colors) có type-safety                                                                |
 
 ### 2.3 3D Graphics & Canvas Subsystem
 
-| Công Nghệ | Phiên Bản | Phân Loại | Mục Đích Kỹ Thuật Chuyên Sâu |
-| :--- | :--- | :--- | :--- |
-| **three** | `^0.183.2` | 3D WebGL Core | Thư viện đồ họa không gian 3D cốt lõi (Scene, Camera, Fog, IcosahedronGeometry, Lights) |
-| **@react-three/fiber** | `^9.7.0` | React 3D Renderer | Declarative reconciler đưa Three.js vào cây component React, quản lý vòng lặp frame bằng hook `useFrame` |
-| **@react-three/drei** | `^10.7.8` | 3D Abstractions | Các component hỗ trợ cao cấp: `Float` (vật lý bồng bềnh), `MeshDistortMaterial` (shader biến dạng sóng bề mặt), `Stars` (vũ trường hạt sao) |
-| **cobe** | `^0.6.5` | Lightweight WebGL | Thư viện render quả địa cầu 3D siêu nhẹ (~5KB), dựng hạt mẫu 16,000 điểm và markers phát sáng tọa độ |
+| Công Nghệ              | Phiên Bản  | Phân Loại         | Mục Đích Kỹ Thuật Chuyên Sâu                                                                                                                |
+| :--------------------- | :--------- | :---------------- | :------------------------------------------------------------------------------------------------------------------------------------------ |
+| **three**              | `^0.183.2` | 3D WebGL Core     | Thư viện đồ họa không gian 3D cốt lõi (Scene, Camera, Fog, IcosahedronGeometry, Lights)                                                     |
+| **@react-three/fiber** | `^9.7.0`   | React 3D Renderer | Declarative reconciler đưa Three.js vào cây component React, quản lý vòng lặp frame bằng hook `useFrame`                                    |
+| **@react-three/drei**  | `^10.7.8`  | 3D Abstractions   | Các component hỗ trợ cao cấp: `Float` (vật lý bồng bềnh), `MeshDistortMaterial` (shader biến dạng sóng bề mặt), `Stars` (vũ trường hạt sao) |
+| **cobe**               | `^0.6.5`   | Lightweight WebGL | Thư viện render quả địa cầu 3D siêu nhẹ (~5KB), dựng hạt mẫu 16,000 điểm và markers phát sáng tọa độ                                        |
 
 ### 2.4 Animation & Motion Physics
 
-| Công Nghệ | Phiên Bản | Phân Loại | Mục Đích Kỹ Thuật Chuyên Sâu |
-| :--- | :--- | :--- | :--- |
-| **motion** | `^13.4.0` | Physics & Motion | Phiên bản độc lập mới nhất của Framer Motion (`motion/react`), quản lý MotionValues, useSpring, useTransform, AnimatePresence, layoutId animations |
-| **embla-carousel-react** | `8.5.1` | Carousel Engine | Engine trượt carousel hỗ trợ vật lý cảm ứng chạm mượt mà cho FeatureCarousel |
-| **react-wrap-balancer** | `^1.1.1` | Typography Utility | Cân bằng ngắt dòng tiêu đề tự động, tránh hiện tượng chữ lẻ (orphaned words) |
+| Công Nghệ                | Phiên Bản | Phân Loại          | Mục Đích Kỹ Thuật Chuyên Sâu                                                                                                                       |
+| :----------------------- | :-------- | :----------------- | :------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **motion**               | `^13.4.0` | Physics & Motion   | Phiên bản độc lập mới nhất của Framer Motion (`motion/react`), quản lý MotionValues, useSpring, useTransform, AnimatePresence, layoutId animations |
+| **embla-carousel-react** | `8.5.1`   | Carousel Engine    | Engine trượt carousel hỗ trợ vật lý cảm ứng chạm mượt mà cho FeatureCarousel                                                                       |
+| **react-wrap-balancer**  | `^1.1.1`  | Typography Utility | Cân bằng ngắt dòng tiêu đề tự động, tránh hiện tượng chữ lẻ (orphaned words)                                                                       |
 
 ### 2.5 UI Primitives (Radix UI & Shadcn Component Ecosystem)
 
-| Gói Thư Viện | Phiên Bản | Vai Trò & Tính Năng |
-| :--- | :--- | :--- |
-| `@radix-ui/react-accordion` | `1.2.2` | Menu sập mở có thể truy cập bằng phím |
-| `@radix-ui/react-dialog` | `1.1.4` | Hộp thoại modal chuẩn WAI-ARIA |
-| `@radix-ui/react-sheet` (Dialog wrapper)| Custom | Thanh trượt drawer cạnh phải cho Mobile Navigation |
-| `@radix-ui/react-dropdown-menu` | `2.1.4` | Menu ngữ cảnh thả xuống |
-| `@radix-ui/react-tooltip` | `1.1.6` | Chú thích nổi khi hover icon |
-| `@radix-ui/react-popover` | `1.1.4` | Khung popover thả tự do neo vị trí |
-| `@radix-ui/react-slot` | `1.1.1` | Hỗ trợ cơ chế `asChild` chuyển giao props không sinh thêm thẻ DOM |
-| `@radix-ui/react-tabs` | `1.1.2` | Chuyển đổi tab nội dung |
-| `@radix-ui/react-separator` | `1.1.1` | Đường kẻ phân cách ngữ nghĩa |
-| `@radix-ui/react-avatar` | `1.1.2` | Hiển thị avatar có fallback tự động |
-| `@radix-ui/react-progress` | `1.1.1` | Thanh tiến độ |
-| `@radix-ui/react-slider` | `1.2.2` | Thanh trượt chọn giá trị |
-| `@radix-ui/react-scroll-area` | `1.2.2` | Vùng cuộn tùy biến thanh scroll mượt |
-| `cmdk` | `1.0.4` | Hộp tìm kiếm lệnh nhanh Command Palette (Ctrl+K) |
-| `vaul` | `^1.1.2` | Drawer kéo vuốt cảm ứng trên thiết bị di động |
-| `lucide-react` | `^0.454.0` | Bộ hơn 1000+ vector icon tối giản, sắc nét |
-| `sonner` | `^1.7.4` | Hệ thống Toast notification trượt mượt mà, hỗ trợ Promise states |
+| Gói Thư Viện                             | Phiên Bản  | Vai Trò & Tính Năng                                               |
+| :--------------------------------------- | :--------- | :---------------------------------------------------------------- |
+| `@radix-ui/react-accordion`              | `1.2.2`    | Menu sập mở có thể truy cập bằng phím                             |
+| `@radix-ui/react-dialog`                 | `1.1.4`    | Hộp thoại modal chuẩn WAI-ARIA                                    |
+| `@radix-ui/react-sheet` (Dialog wrapper) | Custom     | Thanh trượt drawer cạnh phải cho Mobile Navigation                |
+| `@radix-ui/react-dropdown-menu`          | `2.1.4`    | Menu ngữ cảnh thả xuống                                           |
+| `@radix-ui/react-tooltip`                | `1.1.6`    | Chú thích nổi khi hover icon                                      |
+| `@radix-ui/react-popover`                | `1.1.4`    | Khung popover thả tự do neo vị trí                                |
+| `@radix-ui/react-slot`                   | `1.1.1`    | Hỗ trợ cơ chế `asChild` chuyển giao props không sinh thêm thẻ DOM |
+| `@radix-ui/react-tabs`                   | `1.1.2`    | Chuyển đổi tab nội dung                                           |
+| `@radix-ui/react-separator`              | `1.1.1`    | Đường kẻ phân cách ngữ nghĩa                                      |
+| `@radix-ui/react-avatar`                 | `1.1.2`    | Hiển thị avatar có fallback tự động                               |
+| `@radix-ui/react-progress`               | `1.1.1`    | Thanh tiến độ                                                     |
+| `@radix-ui/react-slider`                 | `1.2.2`    | Thanh trượt chọn giá trị                                          |
+| `@radix-ui/react-scroll-area`            | `1.2.2`    | Vùng cuộn tùy biến thanh scroll mượt                              |
+| `cmdk`                                   | `1.0.4`    | Hộp tìm kiếm lệnh nhanh Command Palette (Ctrl+K)                  |
+| `vaul`                                   | `^1.1.2`   | Drawer kéo vuốt cảm ứng trên thiết bị di động                     |
+| `lucide-react`                           | `^0.454.0` | Bộ hơn 1000+ vector icon tối giản, sắc nét                        |
+| `sonner`                                 | `^1.7.4`   | Hệ thống Toast notification trượt mượt mà, hỗ trợ Promise states  |
 
 ### 2.6 Form & Validation
 
-| Công Nghệ | Phiên Bản | Mục Đích Sử Dụng |
-| :--- | :--- | :--- |
-| **react-hook-form** | `^7.60.0` | Quản lý form không gây re-render dư thừa (uncontrolled input components) |
-| **zod** | `3.25.76` | Định nghĩa schema xác thực dữ liệu tĩnh và runtime type checking |
-| **@hookform/resolvers** | `^3.10.0` | Cầu nối tích hợp Zod schema vào React Hook Form |
+| Công Nghệ               | Phiên Bản | Mục Đích Sử Dụng                                                         |
+| :---------------------- | :-------- | :----------------------------------------------------------------------- |
+| **react-hook-form**     | `^7.60.0` | Quản lý form không gây re-render dư thừa (uncontrolled input components) |
+| **zod**                 | `3.25.76` | Định nghĩa schema xác thực dữ liệu tĩnh và runtime type checking         |
+| **@hookform/resolvers** | `^3.10.0` | Cầu nối tích hợp Zod schema vào React Hook Form                          |
 
 ---
 
@@ -263,7 +267,9 @@ Tailwind CSS v4 trong dự án được cấu hình thông qua kiến trúc CSS-
 ```
 
 #### Không Gian Màu OKLCH (Oklch Color Model)
+
 OKLCH biểu diễn màu sắc theo 3 trục: **L (Lightness - Độ sáng)**, **C (Chroma - Độ bão hòa)**, **H (Hue - Tông góc màu)**. Ưu điểm vượt trội so với HSL và RGB:
+
 - **Độ sáng đồng nhất về mặt sinh học**: Ở cùng một giá trị `L`, mắt người cảm nhận độ sáng như nhau bất kể tông màu (Hue) nào.
 - **Gam màu siêu rộng**: Khai thác tối đa dải màu P3 của các màn hình MacBook, iPhone, OLED cao cấp mà không bị clipping hay xỉn màu.
 
@@ -308,6 +314,7 @@ File [components/HeroScene.tsx](file:///e:/Web/portfolio-landing-page/components
      - `emissiveIntensity={0.4}`: Tự phát sáng nội tại.
    - Bọc ngoài bởi component `<Float speed={speed} rotationIntensity={1} floatIntensity={2}>` giúp các khối cầu bồng bềnh 3 chiều độc lập.
 4. **Vòng Lặp Render (`useFrame`)**:
+
    ```tsx
    useFrame((state) => {
      if (meshRef.current) {
@@ -316,6 +323,7 @@ File [components/HeroScene.tsx](file:///e:/Web/portfolio-landing-page/components
      }
    });
    ```
+
    Tự động tính góc quay theo thời gian thực của GPU, không phụ thuộc vào tần số quét màn hình (đảm bảo 60Hz hay 144Hz đều quay cùng tốc độ chuẩn).
 5. **Môi Trường Vũ Trụ**:
    - `<Stars radius={50} depth={50} count={1000} factor={4} speed={1} fade />`: Vũ trường 1000 hạt sao lấp lánh có chiều sâu.
@@ -332,6 +340,7 @@ File [components/ui/globe.tsx](file:///e:/Web/portfolio-landing-page/components/
    - `markers`: Các điểm phát sáng màu cam neon `[251/255, 100/255, 21/255]` đặt tại các trung tâm công nghệ quốc tế (Hà Nội, Tokyo, New York, London, Singapore...).
 2. **Giảm Chấn Vật Lý Tương Tác (Spring Damping)**:
    - Dùng MotionValue `r = useMotionValue(0)` kết hợp với lò xo:
+
      ```ts
      const rs = useSpring(r, { mass: 1, damping: 30, stiffness: 100 });
      ```
@@ -360,6 +369,7 @@ Dự án đã được refactor hoàn chỉnh từ gói cũ `framer-motion` sang
 ### 4.6 UI Primitives Layer (Radix UI + CVA)
 
 Hơn 65 component trong `components/ui/` được xây dựng trên nền tảng **Radix UI Primitives**:
+
 - **Không áp đặt CSS (Unstyled)**: Toàn bộ style được kiểm soát 100% thông qua Tailwind CSS v4.
 - **Chuẩn WAI-ARIA**: Tự động quản lý các thuộc tính `aria-expanded`, `aria-haspopup`, `aria-controls`, `role="dialog"`, bẫy tiêu điểm (focus trapping) và khôi phục tiêu điểm khi đóng modal/sheet.
 - **Polymorphism (`asChild`)**: Sử dụng `@radix-ui/react-slot` cho phép render component dưới dạng bất kỳ thẻ HTML nào (như `Link` của Next.js) mà không sinh thêm thẻ thừa trong DOM.
@@ -371,12 +381,14 @@ Hơn 65 component trong `components/ui/` được xây dựng trên nền tảng
 ### 5.1 Root Layout & Assembly Page
 
 #### File `app/layout.tsx` (Root Server Layout)
+
 - **Cấu hình Font**: Tích hợp biến font `GeistSans` và `GeistMono` tự động tối ưu hóa qua `@next/font`.
 - **Cấu trúc Providers**: Bọc toàn bộ ứng dụng bằng `ThemeProvider` (`next-themes`) với cấu hình:
   `attribute="data-theme"`, `defaultTheme="neon"`, `enableSystem={false}`.
 - **SEO Base**: Khởi tạo thẻ `<html>` với class `dark` và thuộc tính `scroll-behavior: smooth`.
 
 #### File `app/page.tsx` (Landing Page Shell)
+
 - **Tập hợp Component**: Dàn trang theo trật tự logic:
   `SpotlightBackground` ➔ `Header` ➔ `HeroSection` ➔ `AboutSection` ➔ `TechStackSection` ➔ `ProjectsSection` ➔ `ExperienceSection` ➔ `StatsSection` ➔ `TestimonialsSection` ➔ `ContactSection` ➔ `Footer` ➔ `FloatingDock`.
 - **Dock Navigation Mapping**: Cung cấp danh sách 5 anchor points nhanh: Home (`#`), About (`#about`), Projects (`#projects`), Experience (`#experience`), Contact (`#contact`).
@@ -452,7 +464,9 @@ Hơn 65 component trong `components/ui/` được xây dựng trên nền tảng
 ### 5.6 Projects Showcase, 3D Tilt Card & 3D Pin
 
 #### File `components/project-card.tsx` (3D Tilt Card)
+
 - **Công Thức Tính Góc Nghiêng 3D Bằng Chuột**:
+
   ```ts
   const xPct = mouseX / width - 0.5;   // Phạm vi: [-0.5, 0.5]
   const yPct = mouseY / height - 0.5;  // Phạm vi: [-0.5, 0.5]
@@ -468,6 +482,7 @@ Hơn 65 component trong `components/ui/` được xây dựng trên nền tảng
   - Tạo cảm giác các chi tiết nổi khối 3D tách biệt khỏi bề mặt thẻ khi người dùng rê chuột.
 
 #### File `components/ui/3d-pin.tsx` (`PinContainer` & `PinPerspective`)
+
 - Khi rê chuột vào card:
   - Thẻ card nghiêng góc 40 độ theo trục X (`rotateX(40deg) scale(0.8)`).
   - Xuất hiện một chốt pin 3D bay lên không trung.
@@ -491,6 +506,7 @@ Hơn 65 component trong `components/ui/` được xây dựng trên nền tảng
 
 - **Component `AnimatedNumber`**:
   - Sử dụng MotionValue và hook lò xo:
+
     ```ts
     const spring = useSpring(motionValue, { bounce: 0.2, duration: 2000 });
     ```
@@ -558,18 +574,23 @@ Hơn 65 component trong `components/ui/` được xây dựng trên nền tảng
 ### 6.1 Custom Hooks
 
 #### 1. `hooks/use-in-view.ts`
+
 - Sử dụng `IntersectionObserver` native để theo dõi phần tử có nằm trong khung nhìn viewport hay không.
 - Hỗ trợ các tùy chọn: `threshold` (ngưỡng hiển thị từ 0.0 đến 1.0), `rootMargin`, và cờ `once: true` để tránh kích hoạt lại animation gây tốn tài nguyên.
 
 #### 2. `hooks/use-mobile.ts`
+
 - Theo dõi sự thay đổi của viewport: `window.matchMedia("(max-width: 767px)")`.
 - Trả về boolean `isMobile` giúp các component như `FloatingDock`, `HeroScene`, `SpotlightBackground` chủ động ngắt các hiệu ứng đồ họa nặng trên thiết bị di động.
 
 #### 3. `hooks/use-toast.ts`
+
 - State machine tinh gọn quản lý danh sách thông báo nổi (toasts), hỗ trợ giới hạn số lượng toast hiển thị đồng thời (`TOAST_LIMIT = 1`) và tự động đóng sau timeout.
 
 ### 6.2 File Cấu Hình Biến Môi Trường (`lib/env.ts`)
+
 - Tập trung hóa toàn bộ biến môi trường thành đối tượng type-safe duy nhất:
+
   ```ts
   export const env = {
     EMAIL: process.env.EMAIL || "contact@duythaidev.com",
@@ -626,37 +647,40 @@ export interface ExperienceMilestone {
 ### 7.2 Danh Mục 4 Dự Án Trọng Điểm Được Tích Hợp
 
 1. **ECP (Ecommerce Connecting Platform) — Airline Distribution Middleware**:
-   - *Khách hàng / Tổ chức*: FPT Software & Vietnam Airlines.
-   - *Kiến trúc*: Monorepo 10+ Microservices Java 17 Spring Boot 3.5, Saga Choreography qua RabbitMQ, Keycloak 26 OAuth2, React 19 SPA.
-   - *Metrics*: Xử lý hàng nghìn giao dịch đặt chỗ mỗi ngày, kết nối mạng lưới đại lý vé máy bay toàn cầu.
+   - _Khách hàng / Tổ chức_: FPT Software & Vietnam Airlines.
+   - _Kiến trúc_: Monorepo 10+ Microservices Java 17 Spring Boot 3.5, Saga Choreography qua RabbitMQ, Keycloak 26 OAuth2, React 19 SPA.
+   - _Metrics_: Xử lý hàng nghìn giao dịch đặt chỗ mỗi ngày, kết nối mạng lưới đại lý vé máy bay toàn cầu.
 2. **10SAT Education Platform — Hệ Thống Luyện Thi SAT Chuẩn Quốc Tế**:
-   - *Domain*: `10sat.edu.vn`.
-   - *Kiến trúc*: Hệ sinh thái 3 ứng dụng (Student Portal React 19 + Next.js 16 Landing + Express Server), Redis 7d caching, mã hóa API response AES-256, KaTeX Math formula rendering.
-   - *Metrics*: 10,000+ học viên luyện thi, điểm Lighthouse 95+, 15+ sub-modules.
+   - _Domain_: `10sat.edu.vn`.
+   - _Kiến trúc_: Hệ sinh thái 3 ứng dụng (Student Portal React 19 + Next.js 16 Landing + Express Server), Redis 7d caching, mã hóa API response AES-256, KaTeX Math formula rendering.
+   - _Metrics_: 10,000+ học viên luyện thi, điểm Lighthouse 95+, 15+ sub-modules.
 3. **TinZ Education Platform — Nền Tảng Quản Lý Đào Tạo & Thi Chứng Chỉ**:
-   - *Domain*: `tinz.vn`.
-   - *Kiến trúc*: Monorepo 3 tầng: Next.js 15 App Router, React 19 Vite Admin, Express 5, Prisma 6 PostgreSQL, Bull Queue worker, Google Drive API v3 lifecycle, VPBank SMS Webhook.
-   - *Metrics*: 15,000+ học viên, tự động hóa 100% quy trình phân quyền tài liệu và thanh toán.
+   - _Domain_: `tinz.vn`.
+   - _Kiến trúc_: Monorepo 3 tầng: Next.js 15 App Router, React 19 Vite Admin, Express 5, Prisma 6 PostgreSQL, Bull Queue worker, Google Drive API v3 lifecycle, VPBank SMS Webhook.
+   - _Metrics_: 15,000+ học viên, tự động hóa 100% quy trình phân quyền tài liệu và thanh toán.
 4. **Aura Component Design System — Thư Viện UI Chuyên Nghiệp**:
-   - *Bản chất*: Bộ Design System 60+ primitives headless chuẩn WCAG 2.1 AA, OKLCH theme engine, Storybook documentation.
+   - _Bản chất_: Bộ Design System 60+ primitives headless chuẩn WCAG 2.1 AA, OKLCH theme engine, Storybook documentation.
 
 ---
 
 ## 8. ACCESSIBILITY (A11Y), SEO & CORE WEB VITALS
 
 ### 8.1 Tiêu Chuẩn Khả Năng Tiếp Cận (WCAG 2.1 AA)
+
 - **Tỷ lệ tương phản màu (Contrast Ratio)**: Bảng màu OKLCH đảm bảo độ tương phản giữa `--foreground` và `--background` đạt tối thiểu `7:1` (vượt chuẩn AAA), chữ phụ `--muted-foreground` đạt tối thiểu `4.6:1`.
 - **Keyboard Navigation**: Mọi phần tử tương tác đều có outline rõ ràng `:focus-visible:ring-2 :focus-visible:ring-primary`.
 - **Hỗ trợ Screen Reader**: Tất cả nút bấm icon (ThemeToggle, Social icons, Dock buttons) đều có `aria-label` minh bạch. Khung Canvas 3D Three.js và Cobe được gắn `aria-hidden="true"`.
 - **Chế độ giảm chuyển động (`prefers-reduced-motion`)**: Hỗ trợ ngắt các animation quay vô tận nếu người dùng kích hoạt cài đặt trên OS.
 
 ### 8.2 Chiến Lược Tối Ưu SEO (Search Engine Optimization)
+
 - **Metadata API Thế Hệ Mới**: Cấu hình đầy đủ trong `app/layout.tsx`: OpenGraph, Twitter Cards với kích thước chuẩn 1200x630px.
 - **Dữ Liệu Có Cấu Trúc JSON-LD (`Schema.org`)**:
   - `Person`: Định danh tác giả Nguyễn Duy Thái, chức danh Senior Fullstack Engineer, mạng xã hội chính thức.
   - `WebSite`: Định danh trang web, URL canonical, ngôn ngữ và từ khóa kỹ thuật.
 
 ### 8.3 Chỉ Số Đo Lường Hiệu Năng (Core Web Vitals)
+
 - **LCP (Largest Contentful Paint)**: < 1.8s nhờ ưu tiên hiển thị font chữ và text banner trước khi nạp WebGL.
 - **INP (Interaction to Next Paint)**: < 80ms nhờ tối ưu React 19 concurrency và hạn chế re-render qua React Hook Form.
 - **CLS (Cumulative Layout Shift)**: = 0.00 nhờ cố định trước tỷ lệ khung hình (`aspect-ratio`, `min-h-screen`) cho Hero Scene và Project Cards.
@@ -697,4 +721,5 @@ Dưới đây là 8 bullet points được chắt lọc kỹ lưỡng, sẵn sà
 - ⚡ **Chỉ Số Core Web Vitals Xuất Sắc**: Đạt điểm tối đa trên Google Lighthouse (LCP < 1.8s, INP < 80ms, CLS = 0) nhờ kỹ thuật tách bundle thông minh, tối ưu font Geist và cấu hình SEO dữ liệu có cấu trúc **JSON-LD Schema.org**.
 
 ---
-*Tài liệu được phân tích, cấu trúc và đặc tả chi tiết bởi **duythaidev Engineering Architecture Team**.*
+
+_Tài liệu được phân tích, cấu trúc và đặc tả chi tiết bởi **duythaidev Engineering Architecture Team**._

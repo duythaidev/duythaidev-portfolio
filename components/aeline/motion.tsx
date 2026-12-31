@@ -1,9 +1,9 @@
 "use client";
 
-import { useLayoutEffect } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { SplitText } from "gsap/SplitText";
+import { useLayoutEffect } from "react";
 
 export function AelineMotion() {
   useLayoutEffect(() => {
@@ -14,7 +14,6 @@ export function AelineMotion() {
     const tickers: Array<() => void> = [];
 
     const ctx = gsap.context(() => {
-
       const hero = document.querySelector("[data-hero-split]");
       if (hero) {
         const split = new SplitText(hero, {
@@ -135,9 +134,9 @@ export function AelineMotion() {
         gsap.set(c, { autoAlpha: 0, scale: 0.94 });
         tl.to(c, { autoAlpha: 1, scale: 1, duration: 0.55, ease: "power3.out" });
 
-        const labels = Array.from(
-          c.querySelectorAll<HTMLElement>('[data-anim="fade-up"]'),
-        ).filter((el) => !el.closest('[data-anim="orbit-reveal"]'));
+        const labels = Array.from(c.querySelectorAll<HTMLElement>('[data-anim="fade-up"]')).filter(
+          (el) => !el.closest('[data-anim="orbit-reveal"]'),
+        );
         if (labels.length) {
           gsap.set(labels, { autoAlpha: 0, y: 10 });
           tl.to(
@@ -168,11 +167,7 @@ export function AelineMotion() {
         if (chart) {
           const bars = chart.querySelectorAll(".bcard_bar");
           gsap.set(bars, { scaleY: 0, transformOrigin: "bottom center" });
-          tl.to(
-            bars,
-            { scaleY: 1, duration: 0.6, stagger: 0.09, ease: "back.out(1.4)" },
-            "-=0.1",
-          );
+          tl.to(bars, { scaleY: 1, duration: 0.6, stagger: 0.09, ease: "back.out(1.4)" }, "-=0.1");
         }
 
         c.querySelectorAll<HTMLElement>('[data-anim="stagger-text"]').forEach((st) => {
@@ -189,9 +184,7 @@ export function AelineMotion() {
 
       gsap.utils.toArray<HTMLElement>('[data-anim="orbit-reveal"]').forEach((o) => {
         const tl = gsap.timeline({ paused: true });
-        const pills = Array.from(
-          o.querySelectorAll<HTMLElement>('[data-anim="pill-float"]'),
-        );
+        const pills = Array.from(o.querySelectorAll<HTMLElement>('[data-anim="pill-float"]'));
         const rings = o.querySelectorAll(".ocard_ring");
         const center = o.querySelector<HTMLElement>('[data-anim="fade-up"]');
 
@@ -200,12 +193,11 @@ export function AelineMotion() {
         if (center) gsap.set(center, { scale: 0, autoAlpha: 0 });
         gsap.set(pills, { autoAlpha: 0, scale: 0.7 });
 
-        tl.to(o, { autoAlpha: 1, duration: 0.25 })
-          .to(
-            rings,
-            { scale: 1, autoAlpha: 1, duration: 0.45, stagger: 0.06, ease: "back.out(2)" },
-            "-=0.15",
-          );
+        tl.to(o, { autoAlpha: 1, duration: 0.25 }).to(
+          rings,
+          { scale: 1, autoAlpha: 1, duration: 0.45, stagger: 0.06, ease: "back.out(2)" },
+          "-=0.15",
+        );
         if (center) {
           tl.to(center, { scale: 1, autoAlpha: 1, duration: 0.45, ease: "back.out(2)" }, "-=0.4");
         }
@@ -262,7 +254,9 @@ export function AelineMotion() {
     });
 
     return () => {
-      tickers.forEach((t) => gsap.ticker.remove(t));
+      tickers.forEach((t) => {
+        gsap.ticker.remove(t);
+      });
       ctx.revert();
     };
   }, []);

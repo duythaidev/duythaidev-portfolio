@@ -1,7 +1,7 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
+import { useEffect, useRef, useState } from "react";
 import { cn } from "@/lib/utils";
 
 const primary = [
@@ -47,15 +47,7 @@ function Mark({ className }: { className?: string }) {
       xmlns="http://www.w3.org/2000/svg"
     >
       <rect x="3" y="3" width="7.5" height="18" rx="3.75" fill="currentColor" />
-      <rect
-        x="13.5"
-        y="3"
-        width="7.5"
-        height="18"
-        rx="3.75"
-        fill="currentColor"
-        opacity="0.42"
-      />
+      <rect x="13.5" y="3" width="7.5" height="18" rx="3.75" fill="currentColor" opacity="0.42" />
     </svg>
   );
 }
@@ -155,12 +147,9 @@ export function Navbar({ solid = false }: { solid?: boolean }) {
   return (
     <header className={cn("aeline-nav", solid && "is-solid")}>
       <div className="aeline-nav-inner">
-
         <a href="/#top" data-nav-item className="aeline-nav-logo" aria-label="duythaidev home">
           <Mark className="size-6" />
-          <span className="text-[17px] font-medium tracking-[-0.03em]">
-            duythaidev
-          </span>
+          <span className="text-[17px] font-medium tracking-[-0.03em]">duythaidev</span>
         </a>
 
         <nav className="aeline-nav-links" aria-label="Primary">
@@ -170,11 +159,7 @@ export function Navbar({ solid = false }: { solid?: boolean }) {
             </a>
           ))}
 
-          <div
-            className="aeline-nav-dd"
-            ref={ddWrap}
-            onMouseLeave={() => setDdOpen(false)}
-          >
+          <div className="aeline-nav-dd" ref={ddWrap} onMouseLeave={() => setDdOpen(false)}>
             <button
               type="button"
               data-nav-item
@@ -259,11 +244,7 @@ export function Navbar({ solid = false }: { solid?: boolean }) {
           >
             Career
           </a>
-          <a
-            href="/#contact"
-            className="aeline-nav-mobile-link"
-            onClick={() => setMenuOpen(false)}
-          >
+          <a href="/#contact" className="aeline-nav-mobile-link" onClick={() => setMenuOpen(false)}>
             Contact
           </a>
         </div>

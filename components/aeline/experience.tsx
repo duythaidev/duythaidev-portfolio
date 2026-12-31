@@ -1,10 +1,11 @@
 "use client";
 
-import { useState } from "react";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { motion } from "motion/react";
-import { SectionHead, ArrowButton, Chip } from "./ui";import { experience } from "@/data/portfolio";
+import { useState } from "react";
+import { experience } from "@/data/portfolio";
 import { cn } from "@/lib/utils";
+import { ArrowButton, Chip, SectionHead } from "./ui";
 
 export function Experience() {
   const [active, setActive] = useState(0);
@@ -34,13 +35,10 @@ export function Experience() {
         </div>
 
         <div className="mt-12 grid gap-10 lg:grid-cols-[minmax(0,0.92fr)_minmax(0,1.08fr)] lg:gap-14">
-
           <div data-reveal="scroll">
             <div className="mb-5 flex items-baseline justify-between border-b border-[#efeff2] pb-4">
               <span className="eyebrow">Career timeline</span>
-              <span className="mono-label text-[#a0a0a0]">
-                since 2024
-              </span>
+              <span className="mono-label text-[#a0a0a0]">since 2024</span>
             </div>
 
             <ol className="relative">
@@ -85,7 +83,9 @@ export function Experience() {
                         <span
                           className={cn(
                             "display-sm mt-1.5 block text-[1.05rem] transition-colors md:text-[1.15rem]",
-                            selected ? "text-[#050505]" : "text-[#585858] group-hover:text-[#050505]",
+                            selected
+                              ? "text-[#050505]"
+                              : "text-[#585858] group-hover:text-[#050505]",
                           )}
                         >
                           {entry.role}
@@ -133,7 +133,11 @@ export function Experience() {
             </div>
           </div>
 
-          <div data-reveal="right" data-reveal-delay="0.08" className="self-start lg:sticky lg:top-28">
+          <div
+            data-reveal="right"
+            data-reveal-delay="0.08"
+            className="self-start lg:sticky lg:top-28"
+          >
             <motion.article
               key={active}
               initial={{ opacity: 0, y: 10 }}
@@ -198,12 +202,8 @@ export function Experience() {
               )}
 
               <div className="mt-8 flex items-center justify-between border-t border-[#efeff2] pt-4">
-                <span className="mono-label text-[9.5px] text-[#a0a0a0]">
-                  {item.milestone}
-                </span>
-                <span className="mono-label text-[9.5px] text-[#a0a0a0]">
-                  duythaidev / career
-                </span>
+                <span className="mono-label text-[9.5px] text-[#a0a0a0]">{item.milestone}</span>
+                <span className="mono-label text-[9.5px] text-[#a0a0a0]">duythaidev / career</span>
               </div>
             </motion.article>
           </div>

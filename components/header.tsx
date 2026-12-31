@@ -1,16 +1,11 @@
 "use client";
 
-import { useState, useEffect } from "react";
-import Link from "next/link";
-import { cn } from "@/lib/utils";
 import { Menu, X } from "lucide-react";
+import Link from "next/link";
 import { useTheme } from "next-themes";
-import {
-  Sheet,
-  SheetContent,
-  SheetTrigger,
-  SheetClose,
-} from "@/components/ui/sheet";
+import { useEffect, useState } from "react";
+import { Sheet, SheetClose, SheetContent, SheetTrigger } from "@/components/ui/sheet";
+import { cn } from "@/lib/utils";
 
 const navItems = [
   { name: "About", href: "#about" },
@@ -26,15 +21,14 @@ function ThemeToggle() {
   useEffect(() => setMounted(true), []);
 
   if (!mounted) {
-    return (
-      <div className="w-[72px] h-7 rounded-full bg-secondary/50 animate-pulse" />
-    );
+    return <div className="w-[72px] h-7 rounded-full bg-secondary/50 animate-pulse" />;
   }
 
   const isNeon = (resolvedTheme ?? theme) === "neon";
 
   return (
     <button
+      type="button"
       onClick={() => setTheme(isNeon ? "amber" : "neon")}
       aria-label="Toggle theme"
       className={cn(
@@ -132,15 +126,12 @@ export function Header() {
 
           <Sheet open={open} onOpenChange={setOpen}>
             <SheetTrigger asChild>
-              <button className="text-foreground" aria-label="Open menu">
+              <button type="button" className="text-foreground" aria-label="Open menu">
                 <Menu size={22} />
               </button>
             </SheetTrigger>
 
-            <SheetContent
-              side="right"
-              className="w-72 flex flex-col pt-12 px-8 z-99 glass"
-            >
+            <SheetContent side="right" className="w-72 flex flex-col pt-12 px-8 z-99 glass">
               {/* Logo inside sidebar */}
               <Link
                 href="/"

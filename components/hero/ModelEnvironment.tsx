@@ -1,10 +1,10 @@
 "use client";
 
-import { OrbitControls, Environment } from "@react-three/drei";
-import { MyModel } from "./MyModel";
+import { Environment, OrbitControls } from "@react-three/drei";
 import { useThree } from "@react-three/fiber";
 import { useEffect } from "react";
 import { Vector3 } from "three";
+import { MyModel } from "./MyModel";
 
 const LOOK_AT = new Vector3(0.02, 1.35, 0.02);
 

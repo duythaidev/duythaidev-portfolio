@@ -1,7 +1,7 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
 import { ArrowUp, RotateCcw, Sparkles, X } from "lucide-react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { cn } from "@/lib/utils";
 import { Avatar3D } from "./avatar-3d";
 
@@ -169,7 +169,9 @@ export function AgentChat() {
             finalText = text;
             const snapshot = text;
             setMessages((prev) =>
-              prev.map((m, i) => (i === assistantIndex ? { role: "assistant", content: snapshot } : m)),
+              prev.map((m, i) =>
+                i === assistantIndex ? { role: "assistant", content: snapshot } : m,
+              ),
             );
           }
         }
@@ -180,9 +182,7 @@ export function AgentChat() {
       if (!controller.signal.aborted) {
         const message = err instanceof Error ? err.message : "Stream bị ngắt.";
         setError(message);
-        setMessages((prev) =>
-          prev.filter((m, i) => !(i === assistantIndex && !m.content)),
-        );
+        setMessages((prev) => prev.filter((m, i) => !(i === assistantIndex && !m.content)));
       }
     } finally {
       abortRef.current = null;
@@ -237,12 +237,15 @@ export function AgentChat() {
         )}
         style={{ width: 52, height: 52 }}
       >
-        {open ? <X className="size-5" strokeWidth={1.6} /> : <Sparkles className="size-5" strokeWidth={1.6} />}
+        {open ? (
+          <X className="size-5" strokeWidth={1.6} />
+        ) : (
+          <Sparkles className="size-5" strokeWidth={1.6} />
+        )}
       </button>
 
       {open && (
         <div className="chat-panel-in fixed bottom-[86px] right-5 z-[100] h-[min(1040px,calc(100vh-100px))] w-[min(460px,calc(100vw-32px))] overflow-hidden rounded-[28px] border border-white/10 bg-[#05080d] text-white shadow-[0_30px_80px_rgba(0,0,0,0.35)]">
-
           <div
             aria-hidden="true"
             className="pointer-events-none absolute inset-0 opacity-70"
@@ -285,53 +288,54 @@ export function AgentChat() {
 
           <div className="chat-lines absolute inset-x-3 bottom-[68px] z-[60] h-[110px] overflow-y-auto">
             <div className="flex min-h-full flex-col justify-end gap-1.5 pb-1">
-            {messages.length === 0 && (
-              <div className="space-y-1.5">
-                <p className="chat-line max-w-[80%] rounded-2xl border border-white/10 bg-black/35 px-3 py-2 text-[11.5px] leading-snug text-white/75 backdrop-blur-md">
-                  Xin chào, mình là trợ lý ảo của Thái. Hỏi mình về kinh nghiệm, dự án hoặc stack nhé.
-                </p>
-                <div className="flex flex-wrap gap-1.5">
-                  {SUGGESTIONS.map((s) => (
-                    <button
-                      key={s}
-                      type="button"
-                      onClick={() => send(s)}
-                      className="rounded-full border border-white/12 bg-white/5 px-2.5 py-1 text-[10px] text-white/65 backdrop-blur transition-colors hover:border-[#d6fd70]/60 hover:text-white"
-                    >
-                      {s}
-                    </button>
-                  ))}
+              {messages.length === 0 && (
+                <div className="space-y-1.5">
+                  <p className="chat-line max-w-[80%] rounded-2xl border border-white/10 bg-black/35 px-3 py-2 text-[11.5px] leading-snug text-white/75 backdrop-blur-md">
+                    Xin chào, mình là trợ lý ảo của Thái. Hỏi mình về kinh nghiệm, dự án hoặc stack
+                    nhé.
+                  </p>
+                  <div className="flex flex-wrap gap-1.5">
+                    {SUGGESTIONS.map((s) => (
+                      <button
+                        key={s}
+                        type="button"
+                        onClick={() => send(s)}
+                        className="rounded-full border border-white/12 bg-white/5 px-2.5 py-1 text-[10px] text-white/65 backdrop-blur transition-colors hover:border-[#d6fd70]/60 hover:text-white"
+                      >
+                        {s}
+                      </button>
+                    ))}
+                  </div>
                 </div>
-              </div>
-            )}
+              )}
 
-            {messages.map((m, i) => (
-              <div
-                key={i}
-                className={cn(
-                  "chat-line max-w-[82%] rounded-2xl px-3 py-1.5 text-[11.5px] leading-snug backdrop-blur-md",
-                  m.role === "user"
-                    ? "ml-auto bg-[#d6fd70] text-[#050505]"
-                    : "border border-white/10 bg-black/35 text-white/85",
-                )}
-              >
-                {m.content || <span className="opacity-50">Đang suy nghĩ…</span>}
-              </div>
-            ))}
-
-            {error && (
-              <div className="chat-line flex items-center justify-between gap-2 rounded-2xl border border-white/10 bg-black/60 px-3 py-1.5 backdrop-blur-md">
-                <p className="min-w-0 truncate text-[10.5px] text-[#ff8a8c]">{error}</p>
-                <button
-                  type="button"
-                  onClick={retry}
-                  className="flex shrink-0 items-center gap-1 font-mono text-[9px] uppercase tracking-[0.1em] text-white/70"
+              {messages.map((m, i) => (
+                <div
+                  key={i}
+                  className={cn(
+                    "chat-line max-w-[82%] rounded-2xl px-3 py-1.5 text-[11.5px] leading-snug backdrop-blur-md",
+                    m.role === "user"
+                      ? "ml-auto bg-[#d6fd70] text-[#050505]"
+                      : "border border-white/10 bg-black/35 text-white/85",
+                  )}
                 >
-                  <RotateCcw className="size-3" strokeWidth={1.6} /> Retry
-                </button>
-              </div>
-            )}
-            <div ref={endRef} />
+                  {m.content || <span className="opacity-50">Đang suy nghĩ…</span>}
+                </div>
+              ))}
+
+              {error && (
+                <div className="chat-line flex items-center justify-between gap-2 rounded-2xl border border-white/10 bg-black/60 px-3 py-1.5 backdrop-blur-md">
+                  <p className="min-w-0 truncate text-[10.5px] text-[#ff8a8c]">{error}</p>
+                  <button
+                    type="button"
+                    onClick={retry}
+                    className="flex shrink-0 items-center gap-1 font-mono text-[9px] uppercase tracking-[0.1em] text-white/70"
+                  >
+                    <RotateCcw className="size-3" strokeWidth={1.6} /> Retry
+                  </button>
+                </div>
+              )}
+              <div ref={endRef} />
             </div>
           </div>
 

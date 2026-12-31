@@ -1,4 +1,3 @@
-
 export function generateSlug(input: string): string {
   return input
     .normalize("NFD")

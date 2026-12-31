@@ -1,11 +1,11 @@
 "use client";
 
 import { useState } from "react";
-import { SectionHead, ArrowButton } from "./ui";
 import { ProjectCard } from "@/components/project-card";
 import { PinContainer } from "@/components/ui/3d-pin";
-import { projects, type ProjectCategory } from "@/data/portfolio";
+import { type ProjectCategory, projects } from "@/data/portfolio";
 import { cn } from "@/lib/utils";
+import { ArrowButton, SectionHead } from "./ui";
 
 type Filter = "All" | ProjectCategory;
 
@@ -17,13 +17,11 @@ const FILTERS: { label: Filter; note: string }[] = [
 
 export function Projects() {
   const [filter, setFilter] = useState<Filter>("All");
-  const visible =
-    filter === "All" ? projects : projects.filter((p) => p.category === filter);
+  const visible = filter === "All" ? projects : projects.filter((p) => p.category === filter);
 
   return (
     <section id="work" className="section-y">
       <div className="shell">
-
         <div data-reveal>
           <SectionHead
             tag="Selected work"
@@ -59,9 +57,7 @@ export function Projects() {
                 className={cn("aeline-filter", active && "is-active")}
               >
                 {label}
-                <span className="aeline-filter-count">
-                  {String(count).padStart(2, "0")}
-                </span>
+                <span className="aeline-filter-count">{String(count).padStart(2, "0")}</span>
                 <span className="sr-only">{note}</span>
               </button>
             );

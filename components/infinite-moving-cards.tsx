@@ -1,7 +1,7 @@
-"use client"
+"use client";
 
-import { cn } from "@/lib/utils"
-import { useEffect, useRef, useState } from "react"
+import { useEffect, useRef, useState } from "react";
+import { cn } from "@/lib/utils";
 
 export const InfiniteMovingCards = ({
   items,
@@ -11,62 +11,62 @@ export const InfiniteMovingCards = ({
   className,
 }: {
   items: {
-    quote: string
-    name: string
-    title: string
-    avatar?: string
-  }[]
-  direction?: "left" | "right"
-  speed?: "fast" | "normal" | "slow"
-  pauseOnHover?: boolean
-  className?: string
+    quote: string;
+    name: string;
+    title: string;
+    avatar?: string;
+  }[];
+  direction?: "left" | "right";
+  speed?: "fast" | "normal" | "slow";
+  pauseOnHover?: boolean;
+  className?: string;
 }) => {
-  const containerRef = useRef<HTMLDivElement>(null)
-  const scrollerRef = useRef<HTMLUListElement>(null)
-  const [start, setStart] = useState(false)
+  const containerRef = useRef<HTMLDivElement>(null);
+  const scrollerRef = useRef<HTMLUListElement>(null);
+  const [start, setStart] = useState(false);
 
   useEffect(() => {
-    addAnimation()
-  }, [])
+    addAnimation();
+  }, []);
 
   function addAnimation() {
     if (containerRef.current && scrollerRef.current) {
-      const scrollerContent = Array.from(scrollerRef.current.children)
+      const scrollerContent = Array.from(scrollerRef.current.children);
 
       scrollerContent.forEach((item) => {
-        const duplicatedItem = item.cloneNode(true)
+        const duplicatedItem = item.cloneNode(true);
         if (scrollerRef.current) {
-          scrollerRef.current.appendChild(duplicatedItem)
+          scrollerRef.current.appendChild(duplicatedItem);
         }
-      })
+      });
 
-      getDirection()
-      getSpeed()
-      setStart(true)
+      getDirection();
+      getSpeed();
+      setStart(true);
     }
   }
 
   const getDirection = () => {
     if (containerRef.current) {
       if (direction === "left") {
-        containerRef.current.style.setProperty("--animation-direction", "forwards")
+        containerRef.current.style.setProperty("--animation-direction", "forwards");
       } else {
-        containerRef.current.style.setProperty("--animation-direction", "reverse")
+        containerRef.current.style.setProperty("--animation-direction", "reverse");
       }
     }
-  }
+  };
 
   const getSpeed = () => {
     if (containerRef.current) {
       if (speed === "fast") {
-        containerRef.current.style.setProperty("--animation-duration", "20s")
+        containerRef.current.style.setProperty("--animation-duration", "20s");
       } else if (speed === "normal") {
-        containerRef.current.style.setProperty("--animation-duration", "40s")
+        containerRef.current.style.setProperty("--animation-duration", "40s");
       } else {
-        containerRef.current.style.setProperty("--animation-duration", "80s")
+        containerRef.current.style.setProperty("--animation-duration", "80s");
       }
     }
-  }
+  };
 
   return (
     <div
@@ -108,8 +108,12 @@ export const InfiniteMovingCards = ({
                   {item.name.charAt(0)}
                 </div>
                 <span className="flex flex-col gap-1">
-                  <span className="text-sm leading-[1.6] text-foreground font-medium">{item.name}</span>
-                  <span className="text-sm leading-[1.6] text-muted-foreground font-normal">{item.title}</span>
+                  <span className="text-sm leading-[1.6] text-foreground font-medium">
+                    {item.name}
+                  </span>
+                  <span className="text-sm leading-[1.6] text-muted-foreground font-normal">
+                    {item.title}
+                  </span>
                 </span>
               </div>
             </blockquote>
@@ -117,5 +121,5 @@ export const InfiniteMovingCards = ({
         ))}
       </ul>
     </div>
-  )
-}
+  );
+};

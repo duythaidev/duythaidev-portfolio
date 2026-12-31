@@ -1,5 +1,5 @@
-import { ContactInfo } from "./contact-info";
 import { ContactForm } from "./contact-form";
+import { ContactInfo } from "./contact-info";
 
 export function ContactSection() {
   return (

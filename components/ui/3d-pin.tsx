@@ -1,6 +1,7 @@
 "use client";
-import React, { useState } from "react";
 import { motion } from "motion/react";
+import type React from "react";
+import { useState } from "react";
 import { cn } from "@/lib/utils";
 
 export const PinContainer = ({
@@ -16,9 +17,7 @@ export const PinContainer = ({
   className?: string;
   containerClassName?: string;
 }) => {
-  const [transform, setTransform] = useState(
-    "translate(-50%,-50%) rotateX(0deg)"
-  );
+  const [transform, setTransform] = useState("translate(-50%,-50%) rotateX(0deg)");
 
   const onMouseEnter = () => {
     setTransform("translate(-50%,-50%) rotateX(40deg) scale(0.8)");
@@ -32,7 +31,7 @@ export const PinContainer = ({
       className={cn(
         "relative group/pin z-50 block w-full",
         containerClassName ?? "h-[26rem]",
-        href && "cursor-pointer"
+        href && "cursor-pointer",
       )}
       onMouseEnter={onMouseEnter}
       onMouseLeave={onMouseLeave}
@@ -61,13 +60,7 @@ export const PinContainer = ({
   );
 };
 
-export const PinPerspective = ({
-  title,
-  href,
-}: {
-  title?: string;
-  href?: string;
-}) => {
+export const PinPerspective = ({ title, href }: { title?: string; href?: string }) => {
   return (
     <motion.div className="pointer-events-none absolute inset-0 w-full h-full flex items-center justify-center opacity-0 group-hover/pin:opacity-100 z-[60] transition duration-500">
       <div className=" w-full h-full flex-none inset-0">

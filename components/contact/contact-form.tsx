@@ -1,10 +1,11 @@
 "use client";
 
-import React, { useState } from "react";
 import { Send } from "lucide-react";
+import { motion } from "motion/react";
+import type React from "react";
+import { useState } from "react";
 import { BlurFade } from "@/components/blur-fade";
 import { BorderBeam } from "@/components/border-beam";
-import { motion } from "motion/react";
 import { HoverBorderGradient } from "@/components/ui/hover-border-gradient";
 import FormInput from "../form/input";
 
@@ -44,9 +45,7 @@ export function ContactForm() {
               type="text"
               id="name"
               value={formState.name}
-              onChange={(e) =>
-                setFormState({ ...formState, name: e.target.value })
-              }
+              onChange={(e) => setFormState({ ...formState, name: e.target.value })}
               placeholder="Your name"
               required
             />
@@ -66,9 +65,7 @@ export function ContactForm() {
               type="email"
               id="email"
               value={formState.email}
-              onChange={(e) =>
-                setFormState({ ...formState, email: e.target.value })
-              }
+              onChange={(e) => setFormState({ ...formState, email: e.target.value })}
               placeholder="your@email.com"
               required
             />
@@ -81,9 +78,7 @@ export function ContactForm() {
           <textarea
             id="message"
             value={formState.message}
-            onChange={(e) =>
-              setFormState({ ...formState, message: e.target.value })
-            }
+            onChange={(e) => setFormState({ ...formState, message: e.target.value })}
             rows={5}
             className="w-full px-4 py-3 rounded-lg bg-secondary border border-border focus:border-primary focus:outline-none transition-colors resize-none text-foreground"
             placeholder="Tell me about your project..."

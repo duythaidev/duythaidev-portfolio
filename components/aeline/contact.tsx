@@ -1,10 +1,10 @@
 "use client";
 
+import { ArrowUpRight, Clock, Mail, MapPin } from "lucide-react";
 import type React from "react";
 import { useState } from "react";
-import { ArrowUpRight, Mail, MapPin, Clock } from "lucide-react";
-import { AvatarStack, Chip } from "./ui";
 import { profile } from "@/data/portfolio";
+import { AvatarStack, Chip } from "./ui";
 
 const fields = [
   { id: "name", label: "Name", type: "text", placeholder: "Your name" },
@@ -48,13 +48,10 @@ export function Contact() {
         <div className="absolute inset-0 bg-gradient-to-r from-[#04202f]/62 via-[#04202f]/28 to-transparent" />
 
         <div className="relative grid gap-10 px-6 py-14 md:grid-cols-[1.05fr_0.95fr] md:items-center md:gap-12 md:px-[3.25rem] md:py-16">
-
           <div data-reveal className="text-white">
             <div className="flex items-center gap-3">
               <AvatarStack size={26} />
-              <span className="mono-label text-white/70">
-                Trusted by teams of 5 to 500
-              </span>
+              <span className="mono-label text-white/70">Trusted by teams of 5 to 500</span>
             </div>
 
             <h2 className="display mt-7 max-w-[30rem] text-[clamp(1.9rem,3.4vw,2.85rem)]">
@@ -62,9 +59,9 @@ export function Contact() {
             </h2>
 
             <p className="mt-5 max-w-[27rem] text-[0.9375rem] leading-relaxed text-white/72">
-              I take on a small number of engagements at a time so the work gets
-              real attention. Tell me what you&apos;re building and I&apos;ll tell
-              you honestly whether I&apos;m the right fit.
+              I take on a small number of engagements at a time so the work gets real attention.
+              Tell me what you&apos;re building and I&apos;ll tell you honestly whether I&apos;m the
+              right fit.
             </p>
 
             <div className="mt-7 flex flex-wrap items-center gap-2.5">
@@ -99,10 +96,7 @@ export function Contact() {
               <div className="mt-4 space-y-3.5">
                 {fields.map((f) => (
                   <div key={f.id}>
-                    <label
-                      htmlFor={f.id}
-                      className="mono-label mb-1.5 block text-[#a0a0a0]"
-                    >
+                    <label htmlFor={f.id} className="mono-label mb-1.5 block text-[#a0a0a0]">
                       {f.label}
                     </label>
                     <input
@@ -111,19 +105,14 @@ export function Contact() {
                       required
                       placeholder={f.placeholder}
                       value={form[f.id]}
-                      onChange={(e) =>
-                        setForm({ ...form, [f.id]: e.target.value })
-                      }
+                      onChange={(e) => setForm({ ...form, [f.id]: e.target.value })}
                       className="h-11 w-full rounded-xl border border-transparent bg-[#f4f4f4] px-3.5 text-[13.5px] text-[#050505] outline-none transition-colors placeholder:text-[#a8a8a8] focus:border-[#050505] focus:bg-white"
                     />
                   </div>
                 ))}
 
                 <div>
-                  <label
-                    htmlFor="message"
-                    className="mono-label mb-1.5 block text-[#a0a0a0]"
-                  >
+                  <label htmlFor="message" className="mono-label mb-1.5 block text-[#a0a0a0]">
                     Message
                   </label>
                   <textarea

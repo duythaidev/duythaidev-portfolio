@@ -1,36 +1,43 @@
-"use client"
+"use client";
 
-import type React from "react"
-
-import { useRef, useState } from "react"
-import { motion, useMotionValue, useSpring, useTransform, AnimatePresence } from "motion/react"
-import { cn } from "@/lib/utils"
-import Link from "next/link"
+import { AnimatePresence, motion, useMotionValue, useSpring, useTransform } from "motion/react";
+import Link from "next/link";
+import type React from "react";
+import { useRef, useState } from "react";
+import { cn } from "@/lib/utils";
 
 interface DockItem {
-  title: string
-  icon: React.ReactNode
-  href: string
+  title: string;
+  icon: React.ReactNode;
+  href: string;
 }
 
 interface FloatingDockProps {
-  items: DockItem[]
-  className?: string
-  desktopClassName?: string
-  mobileClassName?: string
+  items: DockItem[];
+  className?: string;
+  desktopClassName?: string;
+  mobileClassName?: string;
 }
 
-export function FloatingDock({ items, className, desktopClassName, mobileClassName }: FloatingDockProps) {
+export function FloatingDock({
+  items,
+  className,
+  desktopClassName,
+  mobileClassName,
+}: FloatingDockProps) {
   return (
     <>
-      <FloatingDockDesktop items={items} className={cn(desktopClassName, "hidden md:flex", className)} />
+      <FloatingDockDesktop
+        items={items}
+        className={cn(desktopClassName, "hidden md:flex", className)}
+      />
       <FloatingDockMobile items={items} className={cn(mobileClassName, "md:hidden", className)} />
     </>
-  )
+  );
 }
 
 function FloatingDockMobile({ items, className }: { items: DockItem[]; className?: string }) {
-  const [open, setOpen] = useState(false)
+  const [open, setOpen] = useState(false);
 
   return (
     <div className={cn("fixed bottom-6 right-6 z-50", className)}>
@@ -62,6 +69,7 @@ function FloatingDockMobile({ items, className }: { items: DockItem[]; className
         )}
       </AnimatePresence>
       <button
+        type="button"
         onClick={() => setOpen(!open)}
         className="flex h-12 w-12 items-center justify-center rounded-full bg-primary text-primary-foreground"
       >
@@ -75,11 +83,11 @@ function FloatingDockMobile({ items, className }: { items: DockItem[]; className
         </svg>
       </button>
     </div>
-  )
+  );
 }
 
 function FloatingDockDesktop({ items, className }: { items: DockItem[]; className?: string }) {
-  const mouseX = useMotionValue(Number.POSITIVE_INFINITY)
+  const mouseX = useMotionValue(Number.POSITIVE_INFINITY);
 
   return (
     <motion.div
@@ -94,7 +102,7 @@ function FloatingDockDesktop({ items, className }: { items: DockItem[]; classNam
         <DockIcon key={item.title} mouseX={mouseX} {...item} />
       ))}
     </motion.div>
-  )
+  );
 }
 
 function DockIcon({
@@ -103,23 +111,23 @@ function DockIcon({
   icon,
   href,
 }: {
-  mouseX: any
-  title: string
-  icon: React.ReactNode
-  href: string
+  mouseX: any;
+  title: string;
+  icon: React.ReactNode;
+  href: string;
 }) {
-  const ref = useRef<HTMLDivElement>(null)
-  const [hovered, setHovered] = useState(false)
+  const ref = useRef<HTMLDivElement>(null);
+  const [hovered, setHovered] = useState(false);
 
   const distance = useTransform(mouseX, (val: number) => {
-    const bounds = ref.current?.getBoundingClientRect() ?? { x: 0, width: 0 }
-    return val - bounds.x - bounds.width / 2
-  })
+    const bounds = ref.current?.getBoundingClientRect() ?? { x: 0, width: 0 };
+    return val - bounds.x - bounds.width / 2;
+  });
 
-  const widthTransform = useTransform(distance, [-150, 0, 150], [40, 60, 40])
-  const heightTransform = useTransform(distance, [-150, 0, 150], [40, 60, 40])
-  const width = useSpring(widthTransform, { mass: 0.1, stiffness: 150, damping: 12 })
-  const height = useSpring(heightTransform, { mass: 0.1, stiffness: 150, damping: 12 })
+  const widthTransform = useTransform(distance, [-150, 0, 150], [40, 60, 40]);
+  const heightTransform = useTransform(distance, [-150, 0, 150], [40, 60, 40]);
+  const width = useSpring(widthTransform, { mass: 0.1, stiffness: 150, damping: 12 });
+  const height = useSpring(heightTransform, { mass: 0.1, stiffness: 150, damping: 12 });
 
   return (
     <Link href={href}>
@@ -145,5 +153,5 @@ function DockIcon({
         <div className="flex h-5 w-5 items-center justify-center">{icon}</div>
       </motion.div>
     </Link>
-  )
+  );
 }

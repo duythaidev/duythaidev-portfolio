@@ -1,10 +1,10 @@
 "use client";
 
+import { Code2, Palette, Rocket, Sparkles } from "lucide-react";
 import { useRef } from "react";
 import { useInView } from "@/hooks/use-in-view";
-import { Code2, Palette, Rocket, Sparkles } from "lucide-react";
-import { FeatureCarousel, type ServiceStep } from "./ui/feature-carousel";
 import { socialLinks } from "@/lib/utils";
+import { FeatureCarousel, type ServiceStep } from "./ui/feature-carousel";
 
 const serviceSteps: ServiceStep[] = [
   {
@@ -75,28 +75,23 @@ export function AboutSection() {
         <div className="grid md:grid-cols-2 gap-16 items-center">
           <div
             className={`transition-all duration-700 ${
-              isInView
-                ? "opacity-100 translate-x-0"
-                : "opacity-0 -translate-x-8"
+              isInView ? "opacity-100 translate-x-0" : "opacity-0 -translate-x-8"
             }`}
           >
-            <p className="text-primary text-sm font-medium tracking-wider uppercase mb-4">
-              About
-            </p>
+            <p className="text-primary text-sm font-medium tracking-wider uppercase mb-4">About</p>
             <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-6 text-balance">
-              I build <span className="text-gradient">accessible</span>,
-              pixel-perfect digital experiences
+              I build <span className="text-gradient">accessible</span>, pixel-perfect digital
+              experiences
             </h2>
             <div className="space-y-4 text-muted-foreground leading-relaxed">
               <p>
-                I'm a developer passionate about crafting accessible,
-                pixel-perfect user interfaces that blend thoughtful design with
-                robust engineering.
+                I'm a developer passionate about crafting accessible, pixel-perfect user interfaces
+                that blend thoughtful design with robust engineering.
               </p>
               <p>
-                My favorite work lies at the intersection of design and
-                development, creating experiences that not only look great but
-                are meticulously built for performance and usability.
+                My favorite work lies at the intersection of design and development, creating
+                experiences that not only look great but are meticulously built for performance and
+                usability.
               </p>
             </div>
 

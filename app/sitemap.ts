@@ -13,9 +13,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   }
 
   const newest = posts[0];
-  const blogUpdated = newest
-    ? new Date(newest.updatedAt || newest.publishedAt)
-    : new Date();
+  const blogUpdated = newest ? new Date(newest.updatedAt || newest.publishedAt) : new Date();
 
   const postEntries: MetadataRoute.Sitemap = posts.map((post) => ({
     url: `${SITE_URL}/blog/${post.slug}`,

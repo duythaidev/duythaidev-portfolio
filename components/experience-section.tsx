@@ -1,18 +1,20 @@
-"use client"
+"use client";
 
-import { Timeline } from "./timeline"
-import { BlurFade } from "./blur-fade"
-import { GlowingEffect } from "./ui/glowing-effect"
+import { BlurFade } from "./blur-fade";
+import { Timeline } from "./timeline";
+import { GlowingEffect } from "./ui/glowing-effect";
 
 const experienceData = [
   {
     title: "2024",
     content: (
       <div>
-        <p className="text-foreground text-base md:text-lg font-semibold mb-4">Senior Frontend Engineer at TechCorp</p>
+        <p className="text-foreground text-base md:text-lg font-semibold mb-4">
+          Senior Frontend Engineer at TechCorp
+        </p>
         <p className="text-muted-foreground text-sm md:text-base mb-4">
-          Leading the frontend architecture for a next-generation SaaS platform. Implemented micro-frontend
-          architecture, reducing deployment time by 60% and improving team velocity.
+          Leading the frontend architecture for a next-generation SaaS platform. Implemented
+          micro-frontend architecture, reducing deployment time by 60% and improving team velocity.
         </p>
         <div className="grid grid-cols-2 gap-4">
           <div className="glass rounded-lg p-4">
@@ -26,7 +28,7 @@ const experienceData = [
             <p className="text-primary text-2xl font-bold">15+</p>
             <p className="text-muted-foreground text-sm">Team Members Led</p>
           </div>
-          <div className="glass rounded-lg p-4">  
+          <div className="glass rounded-lg p-4">
             <GlowingEffect
               spread={40}
               glow={true}
@@ -45,10 +47,12 @@ const experienceData = [
     title: "2022",
     content: (
       <div>
-        <p className="text-foreground text-base md:text-lg font-semibold mb-4">Full Stack Developer at StartupXYZ</p>
+        <p className="text-foreground text-base md:text-lg font-semibold mb-4">
+          Full Stack Developer at StartupXYZ
+        </p>
         <p className="text-muted-foreground text-sm md:text-base mb-4">
-          Built the entire frontend from scratch using Next.js and TypeScript. Implemented real-time features with
-          WebSockets and designed a component library used across multiple products.
+          Built the entire frontend from scratch using Next.js and TypeScript. Implemented real-time
+          features with WebSockets and designed a component library used across multiple products.
         </p>
         <div className="flex flex-wrap gap-2">
           {["Next.js", "TypeScript", "GraphQL", "Prisma", "PostgreSQL"].map((tech) => (
@@ -64,10 +68,12 @@ const experienceData = [
     title: "2020",
     content: (
       <div>
-        <p className="text-foreground text-base md:text-lg font-semibold mb-4">Frontend Developer at AgencyPro</p>
+        <p className="text-foreground text-base md:text-lg font-semibold mb-4">
+          Frontend Developer at AgencyPro
+        </p>
         <p className="text-muted-foreground text-sm md:text-base mb-4">
-          Delivered 20+ client projects ranging from e-commerce platforms to corporate websites. Specialized in
-          performance optimization and achieving 90+ Lighthouse scores.
+          Delivered 20+ client projects ranging from e-commerce platforms to corporate websites.
+          Specialized in performance optimization and achieving 90+ Lighthouse scores.
         </p>
         <div className="glass rounded-lg p-4">
           <GlowingEffect
@@ -87,14 +93,20 @@ const experienceData = [
     title: "2018",
     content: (
       <div>
-        <p className="text-foreground text-base md:text-lg font-semibold mb-4">Started My Journey</p>
+        <p className="text-foreground text-base md:text-lg font-semibold mb-4">
+          Started My Journey
+        </p>
         <p className="text-muted-foreground text-sm md:text-base mb-4">
-          Graduated with a Computer Science degree and began my professional journey as a junior developer. Quickly fell
-          in love with frontend development and the art of creating beautiful, functional user interfaces.
+          Graduated with a Computer Science degree and began my professional journey as a junior
+          developer. Quickly fell in love with frontend development and the art of creating
+          beautiful, functional user interfaces.
         </p>
         <div className="flex flex-wrap gap-2">
           {["HTML", "CSS", "JavaScript", "React", "Git"].map((tech) => (
-            <span key={tech} className="px-3 py-1 rounded-full bg-secondary text-secondary-foreground text-sm">
+            <span
+              key={tech}
+              className="px-3 py-1 rounded-full bg-secondary text-secondary-foreground text-sm"
+            >
               {tech}
             </span>
           ))}
@@ -102,7 +114,7 @@ const experienceData = [
       </div>
     ),
   },
-]
+];
 
 export function ExperienceSection() {
   return (
@@ -119,5 +131,5 @@ export function ExperienceSection() {
       </div>
       <Timeline data={experienceData} />
     </section>
-  )
+  );
 }

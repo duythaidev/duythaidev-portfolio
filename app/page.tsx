@@ -1,24 +1,19 @@
-import { Navbar } from "@/components/aeline/navbar";
-import { AelineMotion } from "@/components/aeline/motion";
+import { About } from "@/components/aeline/about";
+import { AgentChat } from "@/components/aeline/agent-chat";
+import { Contact } from "@/components/aeline/contact";
+import { Experience } from "@/components/aeline/experience";
+import { Expertise } from "@/components/aeline/expertise";
+import { Footer } from "@/components/aeline/footer";
 import { Hero } from "@/components/aeline/hero";
 import { LogoLoop } from "@/components/aeline/logo-loop";
-import { About } from "@/components/aeline/about";
-import { Services } from "@/components/aeline/services";
-import { Expertise } from "@/components/aeline/expertise";
-import { TechStack } from "@/components/aeline/tech-stack";
+import { AelineMotion } from "@/components/aeline/motion";
+import { Navbar } from "@/components/aeline/navbar";
 import { Projects } from "@/components/aeline/projects";
-import { Experience } from "@/components/aeline/experience";
+import { Services } from "@/components/aeline/services";
+import { TechStack } from "@/components/aeline/tech-stack";
 import { Testimonials } from "@/components/aeline/testimonials";
-import { Contact } from "@/components/aeline/contact";
-import { Footer } from "@/components/aeline/footer";
-import { AgentChat } from "@/components/aeline/agent-chat";
 import { profile } from "@/data/portfolio";
-import {
-  SITE_DESCRIPTION,
-  SITE_NAME,
-  SITE_URL,
-  serializeJsonLd,
-} from "@/lib/seo";
+import { SITE_DESCRIPTION, SITE_NAME, SITE_URL, serializeJsonLd } from "@/lib/seo";
 
 const homeJsonLd = {
   "@context": "https://schema.org",

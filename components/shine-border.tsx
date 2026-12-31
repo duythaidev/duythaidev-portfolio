@@ -1,15 +1,15 @@
-"use client"
+"use client";
 
-import type React from "react"
+import type React from "react";
 
-import { cn } from "@/lib/utils"
+import { cn } from "@/lib/utils";
 
 interface ShineBorderProps {
-  borderWidth?: number
-  duration?: number
-  shineColor?: string | string[]
-  className?: string
-  children?: React.ReactNode
+  borderWidth?: number;
+  duration?: number;
+  shineColor?: string | string[];
+  className?: string;
+  children?: React.ReactNode;
 }
 
 export function ShineBorder({
@@ -39,5 +39,5 @@ export function ShineBorder({
     >
       {children}
     </div>
-  )
+  );
 }

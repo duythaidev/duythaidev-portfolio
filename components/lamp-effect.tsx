@@ -1,11 +1,16 @@
-"use client"
+"use client";
 
-import type React from "react"
+import { motion } from "motion/react";
+import type React from "react";
+import { cn } from "@/lib/utils";
 
-import { motion } from "motion/react"
-import { cn } from "@/lib/utils"
-
-export function LampEffect({ children, className }: { children: React.ReactNode; className?: string }) {
+export function LampEffect({
+  children,
+  className,
+}: {
+  children: React.ReactNode;
+  className?: string;
+}) {
   return (
     <div
       className={cn(
@@ -72,7 +77,9 @@ export function LampEffect({ children, className }: { children: React.ReactNode;
         <div className="absolute inset-auto z-40 h-44 w-full -translate-y-[12.5rem] bg-background"></div>
       </div>
 
-      <div className="relative z-50 flex -translate-y-60 flex-col items-center px-5">{children}</div>
+      <div className="relative z-50 flex -translate-y-60 flex-col items-center px-5">
+        {children}
+      </div>
     </div>
-  )
+  );
 }

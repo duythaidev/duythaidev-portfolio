@@ -231,13 +231,7 @@ section[id] {
 }
 
 .marquee-mask {
-  mask-image: linear-gradient(
-    to right,
-    transparent,
-    #000 8%,
-    #000 92%,
-    transparent
-  );
+  mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
 }
 
 .marquee-wrap:hover .marquee-track {
@@ -399,13 +393,27 @@ section[id] {
   transform: translateZ(-1px);
 }
 
-.aeline-hero-card.is-1 { transform: rotate(-45deg) translateZ(-1px); }
-.aeline-hero-card.is-2 { transform: rotate(-90deg) translateZ(-1px); }
-.aeline-hero-card.is-3 { transform: rotate(-135deg) translateZ(-1px); }
-.aeline-hero-card.is-4 { transform: rotate(-180deg) translateZ(-1px); }
-.aeline-hero-card.is-5 { transform: rotate(-225deg) translateZ(-1px); }
-.aeline-hero-card.is-6 { transform: rotate(-270deg) translateZ(-1px); }
-.aeline-hero-card.is-7 { transform: rotate(-315deg) translateZ(-1px); }
+.aeline-hero-card.is-1 {
+  transform: rotate(-45deg) translateZ(-1px);
+}
+.aeline-hero-card.is-2 {
+  transform: rotate(-90deg) translateZ(-1px);
+}
+.aeline-hero-card.is-3 {
+  transform: rotate(-135deg) translateZ(-1px);
+}
+.aeline-hero-card.is-4 {
+  transform: rotate(-180deg) translateZ(-1px);
+}
+.aeline-hero-card.is-5 {
+  transform: rotate(-225deg) translateZ(-1px);
+}
+.aeline-hero-card.is-6 {
+  transform: rotate(-270deg) translateZ(-1px);
+}
+.aeline-hero-card.is-7 {
+  transform: rotate(-315deg) translateZ(-1px);
+}
 
 .aeline-hero-card img {
   display: block;

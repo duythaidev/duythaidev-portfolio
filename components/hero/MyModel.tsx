@@ -1,12 +1,12 @@
 "use client";
 
-import * as THREE from "three";
-import React, { JSX, useEffect, useRef, useState } from "react";
-import { useFrame, useGraph } from "@react-three/fiber";
 import { useAnimations, useFBX, useGLTF } from "@react-three/drei";
-import { GLTF, SkeletonUtils } from "three-stdlib";
-import { lipsyncManager } from "./ModelSide";
+import { useFrame, useGraph } from "@react-three/fiber";
+import React, { type JSX, useEffect, useRef, useState } from "react";
+import * as THREE from "three";
+import { type GLTF, SkeletonUtils } from "three-stdlib";
 import { VISEMES } from "wawa-lipsync";
+import { lipsyncManager } from "./ModelSide";
 
 type GLTFResult = GLTF & {
   nodes: {
@@ -63,9 +63,7 @@ export function MyModel(props: JSX.IntrinsicElements["group"] & AvatarProps) {
   const clone = React.useMemo(() => SkeletonUtils.clone(scene), [scene]);
   const { nodes, materials } = useGraph(clone) as unknown as GLTFResult;
 
-  const [currentAnimation, setCurrentAnimation] = useState(
-    ANIMATION_NAMES.idle,
-  );
+  const [currentAnimation, setCurrentAnimation] = useState(ANIMATION_NAMES.idle);
 
   const { animations: idle } = useFBX(ANIMATIONS_URL.idle);
 
@@ -110,15 +108,10 @@ export function MyModel(props: JSX.IntrinsicElements["group"] & AvatarProps) {
         : `viseme_${viseme}`
       : "viseme_sil";
 
-    const morphMeshes = [
-      nodes.AvatarHead,
-      nodes.AvatarTeethLower,
-      nodes.AvatarTeethUpper,
-    ];
+    const morphMeshes = [nodes.AvatarHead, nodes.AvatarTeethLower, nodes.AvatarTeethUpper];
 
     morphMeshes.forEach((mesh) => {
-      if (!mesh || !mesh.morphTargetDictionary || !mesh.morphTargetInfluences)
-        return;
+      if (!mesh || !mesh.morphTargetDictionary || !mesh.morphTargetInfluences) return;
       const meshDict = mesh.morphTargetDictionary;
 
       Object.values(VISEMES).forEach((visemeName) => {

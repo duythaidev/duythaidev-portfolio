@@ -1,10 +1,10 @@
 "use client";
 
-import * as THREE from "three";
-import React, { Suspense, useEffect, useMemo, useRef } from "react";
-import { Canvas, useFrame, useGraph, useThree } from "@react-three/fiber";
 import { OrbitControls, useAnimations, useFBX, useGLTF } from "@react-three/drei";
-import { GLTF, SkeletonUtils } from "three-stdlib";
+import { Canvas, useFrame, useGraph, useThree } from "@react-three/fiber";
+import React, { Suspense, useEffect, useMemo, useRef } from "react";
+import * as THREE from "three";
+import { type GLTF, SkeletonUtils } from "three-stdlib";
 
 const LOOK_AT = new THREE.Vector3(0.02, 1.35, 0.02);
 
@@ -26,9 +26,23 @@ const VISEMES = [
 ];
 
 const VISEME_POOL = [
-  "viseme_aa", "viseme_aa", "viseme_E", "viseme_E", "viseme_I", "viseme_O",
-  "viseme_O", "viseme_U", "viseme_PP", "viseme_FF", "viseme_DD", "viseme_SS",
-  "viseme_TH", "viseme_CH", "viseme_kk", "viseme_nn", "viseme_RR",
+  "viseme_aa",
+  "viseme_aa",
+  "viseme_E",
+  "viseme_E",
+  "viseme_I",
+  "viseme_O",
+  "viseme_O",
+  "viseme_U",
+  "viseme_PP",
+  "viseme_FF",
+  "viseme_DD",
+  "viseme_SS",
+  "viseme_TH",
+  "viseme_CH",
+  "viseme_kk",
+  "viseme_nn",
+  "viseme_RR",
 ];
 
 type GLTFResult = GLTF & {
@@ -41,13 +55,7 @@ type GLTFResult = GLTF & {
   materials: Record<string, THREE.MeshStandardMaterial>;
 };
 
-function AvatarModel({
-  speaking,
-  gesture,
-}: {
-  speaking: boolean;
-  gesture: "idle" | "wave";
-}) {
+function AvatarModel({ speaking, gesture }: { speaking: boolean; gesture: "idle" | "wave" }) {
   const { scene } = useGLTF("/models/duythaidev.glb");
   const clone = useMemo(() => SkeletonUtils.clone(scene), [scene]);
   const { nodes, materials } = useGraph(clone) as unknown as GLTFResult;
@@ -91,7 +99,6 @@ function AvatarModel({
     if (!idleAction || !waveAction) return;
 
     if (gesture === "wave") {
-
       if (wavePlayedFor.current === actions && waveAction.isRunning()) return;
       wavePlayedFor.current = actions;
       waveAction.reset();
@@ -132,7 +139,7 @@ function AvatarModel({
     }
 
     const meshes = [nodes.AvatarHead, nodes.AvatarTeethLower, nodes.AvatarTeethUpper];
-    const k = 1 - Math.pow(0.0001, delta);
+    const k = 1 - 0.0001 ** delta;
 
     meshes.forEach((mesh) => {
       if (!mesh || !mesh.morphTargetDictionary || !mesh.morphTargetInfluences) return;
@@ -205,7 +212,13 @@ export function Avatar3D({
 }) {
   return (
     <Canvas
-      style={{ position: "absolute", inset: 0, width: "100%", height: "100%", background: "transparent" }}
+      style={{
+        position: "absolute",
+        inset: 0,
+        width: "100%",
+        height: "100%",
+        background: "transparent",
+      }}
       camera={{ position: [0.54, 1.68, 2.15], fov: 30 }}
       gl={{ alpha: true, antialias: true, powerPreference: "low-power" }}
       dpr={[1, 1.5]}

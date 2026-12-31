@@ -1,7 +1,7 @@
-import type React from "react";
-import type { Metadata, Viewport } from "next";
 import { Analytics } from "@vercel/analytics/next";
-import { Plus_Jakarta_Sans, Geist_Mono } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { Geist_Mono, Plus_Jakarta_Sans } from "next/font/google";
+import type React from "react";
 import {
   OG_IMAGE,
   SITE_DESCRIPTION,

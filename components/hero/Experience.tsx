@@ -1,7 +1,6 @@
 "use client";
 
-import { OrbitControls } from "@react-three/drei";
-import { Environment } from "@react-three/drei";
+import { Environment, OrbitControls } from "@react-three/drei";
 import { MyModel } from "./MyModel";
 
 interface ExperienceProps {

@@ -1,4 +1,4 @@
-import { clsx, type ClassValue } from "clsx";
+import { type ClassValue, clsx } from "clsx";
 import { Facebook, Github, Linkedin } from "lucide-react";
 import { twMerge } from "tailwind-merge";
 import { env } from "./env";

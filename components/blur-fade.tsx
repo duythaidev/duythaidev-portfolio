@@ -1,24 +1,23 @@
-"use client"
+"use client";
 
-import type React from "react"
-
-import { useRef } from "react"
-import { motion, useInView, type Variants } from "motion/react"
+import { motion, useInView, type Variants } from "motion/react";
+import type React from "react";
+import { useRef } from "react";
 
 interface BlurFadeProps {
-  children: React.ReactNode
-  className?: string
+  children: React.ReactNode;
+  className?: string;
   variant?: {
-    hidden: { y: number }
-    visible: { y: number }
-  }
-  duration?: number
-  delay?: number
-  offset?: number
-  direction?: "up" | "down" | "left" | "right"
-  inView?: boolean
-  inViewMargin?: string
-  blur?: string
+    hidden: { y: number };
+    visible: { y: number };
+  };
+  duration?: number;
+  delay?: number;
+  offset?: number;
+  direction?: "up" | "down" | "left" | "right";
+  inView?: boolean;
+  inViewMargin?: string;
+  blur?: string;
 }
 
 export function BlurFade({
@@ -33,9 +32,9 @@ export function BlurFade({
   inViewMargin = "-50px",
   blur = "6px",
 }: BlurFadeProps) {
-  const ref = useRef(null)
-  const inViewResult = useInView(ref, { once: true, margin: inViewMargin as any })
-  const isInView = !inView || inViewResult
+  const ref = useRef(null);
+  const inViewResult = useInView(ref, { once: true, margin: inViewMargin as any });
+  const isInView = !inView || inViewResult;
 
   const defaultVariants: Variants = {
     hidden: {
@@ -49,9 +48,9 @@ export function BlurFade({
       opacity: 1,
       filter: "blur(0px)",
     },
-  }
+  };
 
-  const combinedVariants = variant || defaultVariants
+  const combinedVariants = variant || defaultVariants;
 
   return (
     <motion.div
@@ -69,5 +68,5 @@ export function BlurFade({
     >
       {children}
     </motion.div>
-  )
+  );
 }

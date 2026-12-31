@@ -1,11 +1,11 @@
 "use client";
 
 import { useRef } from "react";
-import { useInView } from "@/hooks/use-in-view";
-import { ProjectCard } from "@/components/project-card";
 import { BlurFade } from "@/components/blur-fade";
+import { ProjectCard } from "@/components/project-card";
 import { TextEffect } from "@/components/text-effect";
 import { PinContainer } from "@/components/ui/3d-pin";
+import { useInView } from "@/hooks/use-in-view";
 
 const projects = [
   {
@@ -77,11 +77,7 @@ export function ProjectsSection() {
               className="mb-6"
             >
               <BlurFade key={project.title} delay={0.2 + index * 0.1} inView>
-                <ProjectCard
-                  project={project}
-                  index={index}
-                  isInView={isInView}
-                />
+                <ProjectCard project={project} index={index} isInView={isInView} />
               </BlurFade>
             </PinContainer>
           ))}

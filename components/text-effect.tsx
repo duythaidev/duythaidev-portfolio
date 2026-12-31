@@ -1,24 +1,24 @@
-"use client"
+"use client";
 
-import { useMemo, useCallback } from "react"
-import { motion, type Variants } from "motion/react"
-import type { JSX } from "react/jsx-runtime"
+import { motion, type Variants } from "motion/react";
+import { useCallback, useMemo } from "react";
+import type { JSX } from "react/jsx-runtime";
 
 type TextEffectProps = {
-  children: string
-  per?: "word" | "char" | "line"
-  as?: keyof JSX.IntrinsicElements
+  children: string;
+  per?: "word" | "char" | "line";
+  as?: keyof JSX.IntrinsicElements;
   variants?: {
-    container?: Variants
-    item?: Variants
-  }
-  className?: string
-  preset?: "fade" | "blur" | "slide" | "scale" | "blur-sm"
-  delay?: number
-  trigger?: boolean
-  speedReveal?: number
-  speedSegment?: number
-}
+    container?: Variants;
+    item?: Variants;
+  };
+  className?: string;
+  preset?: "fade" | "blur" | "slide" | "scale" | "blur-sm";
+  delay?: number;
+  trigger?: boolean;
+  speedReveal?: number;
+  speedSegment?: number;
+};
 
 const defaultContainerVariants: Variants = {
   hidden: { opacity: 0 },
@@ -26,7 +26,7 @@ const defaultContainerVariants: Variants = {
     opacity: 1,
     transition: { staggerChildren: 0.05 },
   },
-}
+};
 
 const presetVariants: Record<string, Variants> = {
   fade: {
@@ -49,7 +49,7 @@ const presetVariants: Record<string, Variants> = {
     hidden: { opacity: 0, scale: 0.8 },
     visible: { opacity: 1, scale: 1 },
   },
-}
+};
 
 export function TextEffect({
   children,
@@ -63,13 +63,13 @@ export function TextEffect({
   speedReveal = 1,
   speedSegment = 1,
 }: TextEffectProps) {
-  const MotionComponent = motion[Component]
+  const MotionComponent = motion[Component];
 
   const segments = useMemo(() => {
-    if (per === "line") return children.split("\n")
-    if (per === "word") return children.split(/(\s+)/)
-    return children.split("")
-  }, [children, per])
+    if (per === "line") return children.split("\n");
+    if (per === "word") return children.split(/(\s+)/);
+    return children.split("");
+  }, [children, per]);
 
   const containerVariants = useMemo(
     () =>
@@ -84,14 +84,14 @@ export function TextEffect({
         },
       },
     [variants, delay, speedReveal],
-  )
+  );
 
-  const itemVariants = useMemo(() => variants?.item || presetVariants[preset], [variants, preset])
+  const itemVariants = useMemo(() => variants?.item || presetVariants[preset], [variants, preset]);
 
   const renderSegment = useCallback(
     (segment: string, index: number) => {
       if (per === "word" && /^\s+$/.test(segment)) {
-        return <span key={index}>{segment}</span>
+        return <span key={index}>{segment}</span>;
       }
       return (
         <motion.span
@@ -102,10 +102,10 @@ export function TextEffect({
         >
           {segment}
         </motion.span>
-      )
+      );
     },
     [per, itemVariants, speedSegment],
-  )
+  );
 
   return (
     <MotionComponent
@@ -116,5 +116,5 @@ export function TextEffect({
     >
       {segments.map(renderSegment)}
     </MotionComponent>
-  )
+  );
 }

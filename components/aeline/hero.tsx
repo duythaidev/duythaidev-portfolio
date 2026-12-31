@@ -1,5 +1,5 @@
-import { ArrowButton } from "./ui";
 import { profile } from "@/data/portfolio";
+import { ArrowButton } from "./ui";
 
 const groups = [
   [
@@ -99,9 +99,7 @@ export function Hero() {
                 {cards.map((card, i) => (
                   <div
                     key={`${card}-${i}`}
-                    className={
-                      i === 0 ? "aeline-hero-card" : `aeline-hero-card is-${i}`
-                    }
+                    className={i === 0 ? "aeline-hero-card" : `aeline-hero-card is-${i}`}
                   >
                     <img src={card} alt="" aria-hidden="true" />
                   </div>

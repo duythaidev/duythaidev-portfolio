@@ -1,9 +1,9 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import Link from "next/link";
-import type { Post, PostStatus } from "@/lib/types";
+import { useEffect, useState } from "react";
 import { generateSlug } from "@/lib/slug";
+import type { Post, PostStatus } from "@/lib/types";
 
 type Draft = {
   slug: string;
@@ -81,8 +81,14 @@ export default function AdminPage() {
     setNotice("");
     const payload = {
       ...draft,
-      tags: draft.tags.split(",").map((t) => t.trim()).filter(Boolean),
-      relatedPostIds: draft.relatedPostIds.split(",").map((t) => t.trim()).filter(Boolean),
+      tags: draft.tags
+        .split(",")
+        .map((t) => t.trim())
+        .filter(Boolean),
+      relatedPostIds: draft.relatedPostIds
+        .split(",")
+        .map((t) => t.trim())
+        .filter(Boolean),
       updatedAt: new Date().toISOString(),
     };
     try {
@@ -134,11 +140,18 @@ export default function AdminPage() {
               autoComplete="current-password"
               className="h-11 w-full rounded-xl bg-[#f2f2f2] px-3.5 text-[13.5px] outline-none focus:bg-white focus:ring-1 focus:ring-[#050505]"
             />
-            <button type="submit" className="mono-label mt-4 rounded-full bg-[#d6fd70] px-5 py-3 text-[#050505]">
+            <button
+              type="submit"
+              className="mono-label mt-4 rounded-full bg-[#d6fd70] px-5 py-3 text-[#050505]"
+            >
               Unlock
             </button>
           </form>
-          {error && <p role="alert" className="mt-4 text-[12px] text-[#ff3336]">{error}</p>}
+          {error && (
+            <p role="alert" className="mt-4 text-[12px] text-[#ff3336]">
+              {error}
+            </p>
+          )}
         </div>
       </main>
     );
@@ -153,7 +166,10 @@ export default function AdminPage() {
             <h1 className="display mt-4 text-3xl">Writing desk</h1>
           </div>
           <div className="flex gap-3">
-            <Link href="/blog" className="mono-label text-[10px] text-[#8a8a8a] hover:text-[#050505]">
+            <Link
+              href="/blog"
+              className="mono-label text-[10px] text-[#8a8a8a] hover:text-[#050505]"
+            >
               View site →
             </Link>
             <button
@@ -169,20 +185,29 @@ export default function AdminPage() {
           </div>
         </div>
 
-        {error && <p role="alert" className="mt-6 text-[12px] text-[#ff3336]">{error}</p>}
+        {error && (
+          <p role="alert" className="mt-6 text-[12px] text-[#ff3336]">
+            {error}
+          </p>
+        )}
         {notice && <p className="mt-6 text-[12px] text-[#050505]">{notice}</p>}
 
         <div className="mt-10 grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.9fr)]">
-          <form onSubmit={save} className="self-start rounded-[28px] border border-[#efeff2] p-6 md:p-8">
+          <form
+            onSubmit={save}
+            className="self-start rounded-[28px] border border-[#efeff2] p-6 md:p-8"
+          >
             <p className="eyebrow">{editing ? "Edit post" : "New post"}</p>
             <div className="mt-5 grid gap-3.5 sm:grid-cols-2">
-              {([
-                ["slug", "Slug", "kafka-vs-rabbitmq"],
-                ["title", "Title", "Kafka vs RabbitMQ"],
-                ["category", "Category", "Deep dive"],
-                ["tags", "Tags (comma)", "kafka, saga"],
-                ["publishedAt", "Date", "2026-11-29"],
-              ] as const).map(([key, label, placeholder]) => (
+              {(
+                [
+                  ["slug", "Slug", "kafka-vs-rabbitmq"],
+                  ["title", "Title", "Kafka vs RabbitMQ"],
+                  ["category", "Category", "Deep dive"],
+                  ["tags", "Tags (comma)", "kafka, saga"],
+                  ["publishedAt", "Date", "2026-11-29"],
+                ] as const
+              ).map(([key, label, placeholder]) => (
                 <div key={key}>
                   <label htmlFor={key} className="mono-label mb-1.5 block text-[#a0a0a0]">
                     {label}
@@ -249,14 +274,16 @@ export default function AdminPage() {
             <div className="mt-6 border-t border-[#efeff2] pt-6">
               <p className="eyebrow">Presentation & SEO</p>
               <div className="mt-4 grid gap-3.5 sm:grid-cols-2">
-                {([
-                  ["coverImage", "Cover image URL", "https://…/cover.webp"],
-                  ["authorName", "Author name", "duythaidev"],
-                  ["authorUrl", "Author URL", "https://github.com/duythaidev"],
-                  ["seoTitle", "SEO title", "Để trống = dùng title"],
-                  ["seoDescription", "SEO description", "Để trống = dùng excerpt"],
-                  ["relatedPostIds", "Related slugs (comma)", "slug-khac, slug-nua"],
-                ] as const).map(([key, label, placeholder]) => (
+                {(
+                  [
+                    ["coverImage", "Cover image URL", "https://…/cover.webp"],
+                    ["authorName", "Author name", "duythaidev"],
+                    ["authorUrl", "Author URL", "https://github.com/duythaidev"],
+                    ["seoTitle", "SEO title", "Để trống = dùng title"],
+                    ["seoDescription", "SEO description", "Để trống = dùng excerpt"],
+                    ["relatedPostIds", "Related slugs (comma)", "slug-khac, slug-nua"],
+                  ] as const
+                ).map(([key, label, placeholder]) => (
                   <div key={key} className={key === "seoDescription" ? "sm:col-span-2" : ""}>
                     <label htmlFor={key} className="mono-label mb-1.5 block text-[#a0a0a0]">
                       {label}
@@ -286,7 +313,9 @@ export default function AdminPage() {
                 <p className="mt-2 truncate text-[13px] text-[#1a0dab]">
                   {draft.seoTitle || draft.title || "Tiêu đề bài viết"}
                 </p>
-                <p className="text-[11px] text-[#006621]">duythaidev.com/blog/{draft.slug || "slug"}</p>
+                <p className="text-[11px] text-[#006621]">
+                  duythaidev.com/blog/{draft.slug || "slug"}
+                </p>
                 <p className="mt-1 line-clamp-2 text-[12px] text-[#545454]">
                   {draft.seoDescription || draft.excerpt || "Mô tả bài viết"}
                 </p>
@@ -294,12 +323,18 @@ export default function AdminPage() {
             </div>
 
             <div className="mt-5 flex gap-2">
-              <button type="submit" className="mono-label rounded-full bg-[#d6fd70] px-5 py-3 text-[#050505]">
+              <button
+                type="submit"
+                className="mono-label rounded-full bg-[#d6fd70] px-5 py-3 text-[#050505]"
+              >
                 {editing ? "Save changes" : "Create post"}
               </button>
               <button
                 type="button"
-                onClick={() => { setDraft(empty); setEditing(false); }}
+                onClick={() => {
+                  setDraft(empty);
+                  setEditing(false);
+                }}
                 className="mono-label rounded-full border border-[#efeff2] px-5 py-3 text-[#585858]"
               >
                 Reset

@@ -1,7 +1,7 @@
 import type React from "react";
-import { SectionHead } from "./ui";
 import { expertise } from "@/data/portfolio";
 import { cn } from "@/lib/utils";
+import { SectionHead } from "./ui";
 
 function UiVisual() {
   return (
@@ -42,17 +42,13 @@ function FlowVisual() {
             <span
               className={cn(
                 "size-1.5 shrink-0 rounded-full",
-                i === 1
-                  ? "bg-[#d6fd70] ring-[3px] ring-[#d6fd70]/35"
-                  : "bg-[#050505]/20",
+                i === 1 ? "bg-[#d6fd70] ring-[3px] ring-[#d6fd70]/35" : "bg-[#050505]/20",
               )}
             />
             <span className="font-mono text-[9.5px] tracking-[-0.01em] text-[#3f3f3f]">
               {e.name}
             </span>
-            <span className="ml-auto font-mono text-[9px] text-[#b0b0b0]">
-              {e.ms}
-            </span>
+            <span className="ml-auto font-mono text-[9px] text-[#b0b0b0]">{e.ms}</span>
           </div>
         ))}
       </div>
@@ -95,8 +91,7 @@ function PerfVisual() {
             className="bcard_bar flex-1 rounded-[2px]"
             style={{
               height: `${h}%`,
-              background:
-                i === bars.length - 1 ? "#d6fd70" : "rgba(255,255,255,0.17)",
+              background: i === bars.length - 1 ? "#d6fd70" : "rgba(255,255,255,0.17)",
             }}
           />
         ))}
@@ -137,9 +132,7 @@ function OrbitVisual() {
           data-anim="fade-up"
           className="grid size-14 place-items-center rounded-2xl bg-[#050505] shadow-[0_14px_32px_rgba(0,0,0,0.18)]"
         >
-          <span className="font-mono text-[11px] tracking-[0.06em] text-[#d6fd70]">
-            DT
-          </span>
+          <span className="font-mono text-[11px] tracking-[0.06em] text-[#d6fd70]">DT</span>
         </span>
       </span>
       {orbitPills.map((p) => (
@@ -155,9 +148,7 @@ function OrbitVisual() {
           }}
         >
           <img src={p.img} alt="" aria-hidden="true" className="size-6 rounded-full object-cover" />
-          <span className="font-mono text-[10px] tracking-[-0.01em] text-[#3f3f3f]">
-            {p.label}
-          </span>
+          <span className="font-mono text-[10px] tracking-[-0.01em] text-[#3f3f3f]">{p.label}</span>
           <span className="rounded-full bg-[#d6fd70] px-1.5 py-0.5 font-mono text-[9px] leading-none text-[#050505]">
             {p.badge}
           </span>
@@ -195,11 +186,7 @@ export function Expertise() {
           {expertise.map((item, i) => {
             const Visual = visuals[item.visual] ?? UiVisual;
             return (
-              <article
-                key={item.title}
-                data-anim="card-reveal"
-                className="aeline-expertise-card"
-              >
+              <article key={item.title} data-anim="card-reveal" className="aeline-expertise-card">
                 <div className="aeline-expertise-visual">
                   <Visual />
                 </div>

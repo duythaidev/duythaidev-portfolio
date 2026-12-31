@@ -3,10 +3,9 @@
 import { Canvas, useThree } from "@react-three/fiber";
 
 import { Suspense, useEffect, useRef, useState } from "react";
-
-import { ModelEnvironment } from "./ModelEnvironment";
 import { Lipsync } from "wawa-lipsync";
 import ChatBar from "./ChatBar";
+import { ModelEnvironment } from "./ModelEnvironment";
 
 async function base64ToArrayBuffer(base64String: string): Promise<ArrayBuffer> {
   // Add data URI prefix if it is missing
@@ -105,7 +104,7 @@ export default function ModelSide() {
         if (done) break;
 
         buffer += decoder.decode(value, { stream: true }); // decode data chunk từ string -> base64 (original data mà server gửi)
-        let lines = buffer.split("\n\n"); // split data chunk theo \n\n vì từng message được ngăn cách bởi \n\n
+        const lines = buffer.split("\n\n"); // split data chunk theo \n\n vì từng message được ngăn cách bởi \n\n
 
         // Giữ lại phần chưa kết thúc đầy đủ ở cuối buffer
         // vì khi stream , có thể server gửi 1 dòng nhưng chưa có \n\n

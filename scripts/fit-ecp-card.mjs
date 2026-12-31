@@ -1,7 +1,6 @@
-
-import sharp from "sharp";
-import { fileURLToPath } from "node:url";
 import path from "node:path";
+import { fileURLToPath } from "node:url";
+import sharp from "sharp";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const srcName = process.argv[2] ?? "ecp-dashboard-v6.webp";
@@ -15,10 +14,7 @@ const targetH = Math.round((width * 3) / 4);
 const pad = targetH - height;
 const top = Math.floor(pad / 2);
 
-const px = await sharp(src)
-  .extract({ left: 2, top: 2, width: 1, height: 1 })
-  .raw()
-  .toBuffer();
+const px = await sharp(src).extract({ left: 2, top: 2, width: 1, height: 1 }).raw().toBuffer();
 const bg = { r: px[0], g: px[1], b: px[2], alpha: 1 };
 
 await sharp(src)
@@ -37,7 +33,11 @@ console.log(
   JSON.stringify({
     src: { width, height, ratio: +(width / height).toFixed(3) },
     pad: { top, bottom: pad - top, bg: `rgb(${bg.r},${bg.g},${bg.b})` },
-    out: { width: after.width, height: after.height, ratio: +(after.width / after.height).toFixed(3) },
+    out: {
+      width: after.width,
+      height: after.height,
+      ratio: +(after.width / after.height).toFixed(3),
+    },
     bytes: (await sharp(out).toBuffer()).length,
-  })
+  }),
 );

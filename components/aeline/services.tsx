@@ -1,10 +1,10 @@
 "use client";
 
+import { Code2, Gauge, Layers } from "lucide-react";
 import { useEffect, useState } from "react";
-import { Code2, Layers, Gauge } from "lucide-react";
-import { SectionHead, ArrowButton } from "./ui";
 import { services } from "@/data/portfolio";
 import { cn } from "@/lib/utils";
+import { ArrowButton, SectionHead } from "./ui";
 
 const icons = [Code2, Layers, Gauge];
 const images = [

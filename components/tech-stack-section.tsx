@@ -97,10 +97,7 @@ export function TechStackSection() {
                 </Circle>
               </div>
               <div className="flex flex-col justify-center">
-                <Circle
-                  ref={div6Ref}
-                  className="size-20 bg-primary/20 border-primary"
-                >
+                <Circle ref={div6Ref} className="size-20 bg-primary/20 border-primary">
                   <Icons.user />
                 </Circle>
               </div>
@@ -126,11 +123,7 @@ export function TechStackSection() {
               curvature={-75}
               endYOffset={-10}
             />
-            <AnimatedBeam
-              containerRef={containerRef}
-              fromRef={div2Ref}
-              toRef={div6Ref}
-            />
+            <AnimatedBeam containerRef={containerRef} fromRef={div2Ref} toRef={div6Ref} />
             <AnimatedBeam
               containerRef={containerRef}
               fromRef={div3Ref}
@@ -146,12 +139,7 @@ export function TechStackSection() {
               endYOffset={-10}
               reverse
             />
-            <AnimatedBeam
-              containerRef={containerRef}
-              fromRef={div5Ref}
-              toRef={div6Ref}
-              reverse
-            />
+            <AnimatedBeam containerRef={containerRef} fromRef={div5Ref} toRef={div6Ref} reverse />
             <AnimatedBeam
               containerRef={containerRef}
               fromRef={div7Ref}

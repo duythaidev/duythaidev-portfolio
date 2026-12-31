@@ -1,26 +1,19 @@
 "use client";
 
-import {
-  forwardRef,
-  useCallback,
-  useEffect,
-  useRef,
-  useState,
-  type MouseEvent,
-} from "react";
-import Image, { type StaticImageData } from "next/image";
 import clsx from "clsx";
+import type { LucideIcon } from "lucide-react";
 import {
   AnimatePresence,
+  type MotionStyle,
+  type MotionValue,
   motion,
   useMotionTemplate,
   useMotionValue,
-  type MotionStyle,
-  type MotionValue,
   type Variants,
 } from "motion/react";
+import Image, { type StaticImageData } from "next/image";
+import { forwardRef, type MouseEvent, useCallback, useEffect, useRef, useState } from "react";
 import Balancer from "react-wrap-balancer";
-import { type LucideIcon } from "lucide-react";
 
 import { cn } from "@/lib/utils";
 
@@ -170,10 +163,7 @@ const ANIMATION_PRESETS = {
 
 type AnimationPreset = keyof typeof ANIMATION_PRESETS;
 
-function useNumberCycler(
-  totalSteps: number = TOTAL_STEPS,
-  interval: number = 3000,
-) {
+function useNumberCycler(totalSteps: number = TOTAL_STEPS, interval: number = 3000) {
   const [currentNumber, setCurrentNumber] = useState(0);
   const [isManualInteraction, setIsManualInteraction] = useState(false);
   const timerRef = useRef<NodeJS.Timeout | null>(null);
@@ -219,9 +209,7 @@ function useIsMobile() {
     const userAgent = navigator.userAgent;
     const isSmall = window.matchMedia("(max-width: 768px)").matches;
     const isMobile = Boolean(
-      /Android|BlackBerry|iPhone|iPad|iPod|Opera Mini|IEMobile|WPDesktop/i.exec(
-        userAgent,
-      ),
+      /Android|BlackBerry|iPhone|iPad|iPod|Opera Mini|IEMobile|WPDesktop/i.exec(userAgent),
     );
     const isDev = process.env.NODE_ENV !== "production";
     if (isDev) setIsMobile(isSmall || isMobile);
@@ -250,14 +238,8 @@ const stepVariants: Variants = {
   active: { scale: 1, opacity: 1 },
 };
 
-const StepImage = forwardRef<
-  HTMLImageElement,
-  StepImageProps & { [key: string]: any }
->(
-  (
-    { src, alt, className, style, width = 1200, height = 630, ...props },
-    ref,
-  ) => {
+const StepImage = forwardRef<HTMLImageElement, StepImageProps & { [key: string]: any }>(
+  ({ src, alt, className, style, width = 1200, height = 630, ...props }, ref) => {
     return (
       <Image
         ref={ref}
@@ -410,10 +392,7 @@ function ServiceCard({
                   className="mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full"
                   style={{ background: `${accent}25` }}
                 >
-                  <IconCheck
-                    className="h-2.5 w-2.5"
-                    style={{ color: accent }}
-                  />
+                  <IconCheck className="h-2.5 w-2.5" style={{ color: accent }} />
                 </span>
                 {bullet}
               </motion.li>
@@ -467,9 +446,7 @@ function FeatureCard({
   }, []);
 
   // Use service step data when available, fall back to default steps
-  const activeTitle = serviceSteps
-    ? serviceSteps[step]?.title
-    : steps[step].title;
+  const activeTitle = serviceSteps ? serviceSteps[step]?.title : steps[step].title;
   const activeDescription = serviceSteps
     ? serviceSteps[step]?.description
     : steps[step].description;
@@ -592,10 +569,8 @@ function Steps({
                     animate={{ scale: isCurrent ? 1.2 : 1 }}
                     className={cn(
                       "flex h-4 w-4 shrink-0 items-center justify-center rounded-full duration-300",
-                      isCompleted &&
-                        "bg-brand-400 text-white dark:bg-brand-400",
-                      isCurrent &&
-                        "bg-brand-300/80 text-neutral-400 dark:bg-neutral-500/50",
+                      isCompleted && "bg-brand-400 text-white dark:bg-brand-400",
+                      isCurrent && "bg-brand-300/80 text-neutral-400 dark:bg-neutral-500/50",
                       isFuture && "bg-brand-300/10 dark:bg-neutral-500/20",
                     )}
                   >
@@ -612,12 +587,7 @@ function Steps({
                         <IconCheck className="h-3 w-3 stroke-white stroke-[3] text-white dark:stroke-black" />
                       </motion.div>
                     ) : (
-                      <span
-                        className={cn(
-                          "text-xs",
-                          !isCurrent && "text-[#C6EA7E]",
-                        )}
-                      >
+                      <span className={cn("text-xs", !isCurrent && "text-[#C6EA7E]")}>
                         {stepIdx + 1}
                       </span>
                     )}
@@ -702,15 +672,8 @@ export function FeatureCarousel({
 
     return (
       <AnimatePresence mode="wait">
-        <motion.div
-          key={step}
-          className="absolute inset-0"
-          {...ANIMATION_PRESETS.fadeInScale}
-        >
-          <ServiceCard
-            service={service}
-            onAnimationComplete={handleAnimationComplete}
-          />
+        <motion.div key={step} className="absolute inset-0" {...ANIMATION_PRESETS.fadeInScale}>
+          <ServiceCard service={service} onAnimationComplete={handleAnimationComplete} />
         </motion.div>
       </AnimatePresence>
     );

@@ -1,12 +1,12 @@
 "use client";
 
-import { useRef } from "react";
 import { ArrowLeft, ArrowRight, Quote } from "lucide-react";
-import { Swiper, SwiperSlide } from "swiper/react";
-import { A11y, Keyboard, Mousewheel, Navigation } from "swiper/modules";
+import { useRef } from "react";
 import type { Swiper as SwiperClass } from "swiper";
-import { SectionHead } from "./ui";
+import { A11y, Keyboard, Mousewheel, Navigation } from "swiper/modules";
+import { Swiper, SwiperSlide } from "swiper/react";
 import { testimonials } from "@/data/portfolio";
+import { SectionHead } from "./ui";
 
 const portraits = [
   "/aeline/testimonials-img-1.avif",

@@ -2,15 +2,12 @@ import type React from "react";
 import { companies } from "@/data/portfolio";
 
 export function LogoLoop() {
-
   const half = [...companies, ...companies, ...companies];
   const row = [...half, ...half];
 
   return (
     <section className="border-y border-[#efeff2] py-9">
-      <p className="mono-label mb-7 text-center text-[#9a9a9a]">
-        Teams I&apos;ve built with
-      </p>
+      <p className="mono-label mb-7 text-center text-[#9a9a9a]">Teams I&apos;ve built with</p>
       <div className="marquee-wrap marquee-mask overflow-hidden">
         <div
           className="marquee-track items-center"

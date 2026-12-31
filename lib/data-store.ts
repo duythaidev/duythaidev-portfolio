@@ -1,6 +1,6 @@
 import { promises as fs } from "node:fs";
 import path from "node:path";
-import { createClient, type Client, type Row } from "@libsql/client";
+import { type Client, createClient, type Row } from "@libsql/client";
 import type { ContactMessage, GuestbookEntry, Post } from "./types";
 
 type Collection = "contact" | "guestbook" | "posts";
@@ -26,7 +26,9 @@ export class StoreError extends Error {
 }
 
 export function newId(): string {
-  return globalThis.crypto?.randomUUID?.() ?? `${Date.now()}-${Math.random().toString(36).slice(2)}`;
+  return (
+    globalThis.crypto?.randomUUID?.() ?? `${Date.now()}-${Math.random().toString(36).slice(2)}`
+  );
 }
 
 let client: Client | null = null;
@@ -189,10 +191,7 @@ async function writeFileJson<T>(collection: Collection, rows: T[]): Promise<void
   await fs.rename(tmp, file);
 }
 
-async function appendFile<T extends { id: string }>(
-  collection: Collection,
-  row: T,
-): Promise<T> {
+async function appendFile<T extends { id: string }>(collection: Collection, row: T): Promise<T> {
   return serialize(async () => {
     const rows = await readFileJson<T>(collection);
     rows.push(row);
@@ -251,7 +250,8 @@ export async function addContact(row: ContactMessage): Promise<ContactMessage> {
     });
     return row;
   }
-  if (API_URL) return http<ContactMessage>("/contact", { method: "POST", body: JSON.stringify(row) });
+  if (API_URL)
+    return http<ContactMessage>("/contact", { method: "POST", body: JSON.stringify(row) });
   return appendFile("contact", row);
 }
 
@@ -280,7 +280,8 @@ export async function addGuestbook(row: GuestbookEntry): Promise<GuestbookEntry>
     });
     return row;
   }
-  if (API_URL) return http<GuestbookEntry>("/guestbook", { method: "POST", body: JSON.stringify(row) });
+  if (API_URL)
+    return http<GuestbookEntry>("/guestbook", { method: "POST", body: JSON.stringify(row) });
   return appendFile("guestbook", row);
 }
 
@@ -299,9 +300,10 @@ export async function listPosts(onlyPublished = true): Promise<Post[]> {
     rows = await readFileJson<Post>("posts");
   }
   const visible = onlyPublished ? rows.filter((p) => p.status === "published") : rows;
-  return visible.sort((a, b) =>
-    Number(Boolean(b.pinned)) - Number(Boolean(a.pinned)) ||
-    b.publishedAt.localeCompare(a.publishedAt),
+  return visible.sort(
+    (a, b) =>
+      Number(Boolean(b.pinned)) - Number(Boolean(a.pinned)) ||
+      b.publishedAt.localeCompare(a.publishedAt),
   );
 }
 

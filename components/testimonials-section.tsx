@@ -1,7 +1,7 @@
-"use client"
+"use client";
 
-import { InfiniteMovingCards } from "./infinite-moving-cards"
-import { BlurFade } from "./blur-fade"
+import { BlurFade } from "./blur-fade";
+import { InfiniteMovingCards } from "./infinite-moving-cards";
 
 const testimonials = [
   {
@@ -34,7 +34,7 @@ const testimonials = [
     name: "Lisa Anderson",
     title: "Director of Engineering at DataFlow",
   },
-]
+];
 
 export function TestimonialsSection() {
   return (
@@ -45,7 +45,8 @@ export function TestimonialsSection() {
             What <span className="text-gradient">Clients Say</span>
           </h2>
           <p className="text-muted-foreground text-center max-w-2xl mx-auto">
-            Don't just take my word for it. Here's what clients and collaborators have to say about working with me.
+            Don't just take my word for it. Here's what clients and collaborators have to say about
+            working with me.
           </p>
         </BlurFade>
       </div>
@@ -53,5 +54,5 @@ export function TestimonialsSection() {
         <InfiniteMovingCards items={testimonials} direction="right" speed="slow" />
       </BlurFade>
     </section>
-  )
+  );
 }

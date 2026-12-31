@@ -1,7 +1,7 @@
 "use client";
 
-import type { ReactNode } from "react";
 import { motion } from "motion/react";
+import type { ReactNode } from "react";
 import { cn } from "@/lib/utils";
 
 export function Reveal({
@@ -43,8 +43,7 @@ const toneStyles: Record<
   ink: {
     root: "bg-[#131313] text-[#d6fd70] hover:text-[#131313]",
     fill: "bg-[#d6fd70]",
-    circle:
-      "bg-[#d6fd70] text-[#131313] group-hover:bg-[#131313] group-hover:text-[#d6fd70]",
+    circle: "bg-[#d6fd70] text-[#131313] group-hover:bg-[#131313] group-hover:text-[#d6fd70]",
     label: "",
   },
   ghost: {
@@ -56,8 +55,7 @@ const toneStyles: Record<
   outline: {
     root: "border border-[#e4e4e8] bg-transparent text-[#050505] hover:border-[#131313] hover:text-white",
     fill: "bg-[#131313]",
-    circle:
-      "bg-[#131313] text-white group-hover:bg-[#d6fd70] group-hover:text-[#131313]",
+    circle: "bg-[#131313] text-white group-hover:bg-[#d6fd70] group-hover:text-[#131313]",
     label: "",
   },
 };
@@ -83,11 +81,7 @@ export function ArrowButton({
       href={href}
       className={cn(
         "group relative isolate inline-flex items-center overflow-hidden rounded-[5rem]",
-        showArrow
-          ? size === "md"
-            ? "gap-2 py-1 pl-4 pr-1"
-            : "gap-2 py-1 pl-4 pr-1"
-          : "gap-4",
+        showArrow ? (size === "md" ? "gap-2 py-1 pl-4 pr-1" : "gap-2 py-1 pl-4 pr-1") : "gap-4",
         t.root,
         className,
       )}
@@ -101,12 +95,7 @@ export function ArrowButton({
             tone === "outline" ? "inset-0" : "inset-1",
           )}
         >
-          <span
-            className={cn(
-              "arrow-btn-fill absolute inset-0 rounded-full opacity-0",
-              t.fill,
-            )}
-          />
+          <span className={cn("arrow-btn-fill absolute inset-0 rounded-full opacity-0", t.fill)} />
         </span>
       )}
       <span

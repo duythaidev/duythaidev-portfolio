@@ -1,4 +1,3 @@
-
 export type ContactMessage = {
   id: string;
   name: string;

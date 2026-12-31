@@ -37,11 +37,18 @@ function inline(text: string, keyPrefix: string): ReactNode[] {
   return parts.map((part, i) => {
     const key = `${keyPrefix}-${i}`;
     if (part.startsWith("**") && part.endsWith("**")) {
-      return <strong key={key} className="font-medium text-[#050505]">{part.slice(2, -2)}</strong>;
+      return (
+        <strong key={key} className="font-medium text-[#050505]">
+          {part.slice(2, -2)}
+        </strong>
+      );
     }
     if (part.startsWith("`") && part.endsWith("`")) {
       return (
-        <code key={key} className="rounded-md bg-[#f2f2f2] px-1.5 py-0.5 font-mono text-[0.9em] text-[#050505]">
+        <code
+          key={key}
+          className="rounded-md bg-[#f2f2f2] px-1.5 py-0.5 font-mono text-[0.9em] text-[#050505]"
+        >
           {part.slice(1, -1)}
         </code>
       );
@@ -49,7 +56,11 @@ function inline(text: string, keyPrefix: string): ReactNode[] {
     const link = /^\[([^\]]+)\]\(([^)]+)\)$/.exec(part);
     if (link) {
       return (
-        <a key={key} href={safeHref(link[2])} className="text-[#050505] underline underline-offset-4">
+        <a
+          key={key}
+          href={safeHref(link[2])}
+          className="text-[#050505] underline underline-offset-4"
+        >
           {link[1]}
         </a>
       );
@@ -71,12 +82,24 @@ export function PostBody({ body }: { body: string }) {
           const label = heading[2].trim();
           const id = headingId(label);
           if (level === 1) {
-            return <h2 key={i} id={id} className="display-sm pt-4 text-[1.35rem] text-[#050505]">{label}</h2>;
+            return (
+              <h2 key={i} id={id} className="display-sm pt-4 text-[1.35rem] text-[#050505]">
+                {label}
+              </h2>
+            );
           }
           if (level === 2) {
-            return <h3 key={i} id={id} className="display-sm pt-2 text-[1.15rem] text-[#050505]">{label}</h3>;
+            return (
+              <h3 key={i} id={id} className="display-sm pt-2 text-[1.15rem] text-[#050505]">
+                {label}
+              </h3>
+            );
           }
-          return <h4 key={i} id={id} className="mono-label pt-2 text-[11px] text-[#050505]">{label}</h4>;
+          return (
+            <h4 key={i} id={id} className="mono-label pt-2 text-[11px] text-[#050505]">
+              {label}
+            </h4>
+          );
         }
 
         const lines = trimmed.split("\n");

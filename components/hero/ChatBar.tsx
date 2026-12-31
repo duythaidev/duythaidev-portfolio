@@ -1,7 +1,7 @@
-import FormInput from "../form/input";
-import { Button } from "@/components/ui/button";
 import { Loader2, Send } from "lucide-react";
 import { useState } from "react";
+import { Button } from "@/components/ui/button";
+import FormInput from "../form/input";
 
 interface Props {
   handleGenerate: (text: string) => void;

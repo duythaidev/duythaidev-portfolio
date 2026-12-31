@@ -1,31 +1,31 @@
 "use client";
 
-import { useRef, type RefObject } from "react";
+import { type RefObject, useRef } from "react";
 import type { IconType } from "react-icons";
 import {
-  SiTypescript,
-  SiReact,
-  SiNextdotjs,
-  SiTailwindcss,
-  SiFramer,
-  SiNodedotjs,
-  SiNestjs,
-  SiExpress,
-  SiOpenjdk,
-  SiSpringboot,
-  SiPostgresql,
-  SiPrisma,
-  SiMongodb,
-  SiRedis,
-  SiRabbitmq,
   SiApachekafka,
   SiDocker,
+  SiExpress,
+  SiFramer,
   SiKeycloak,
+  SiMongodb,
+  SiNestjs,
+  SiNextdotjs,
+  SiNodedotjs,
+  SiOpenjdk,
+  SiPostgresql,
+  SiPrisma,
+  SiRabbitmq,
+  SiReact,
+  SiRedis,
+  SiSpringboot,
+  SiTailwindcss,
+  SiTypescript,
 } from "react-icons/si";
 import { AnimatedBeam } from "@/components/animated-beam";
 import { Icons } from "@/components/tech-stack-section";
-import { SectionHead } from "./ui";
 import { stackGroups } from "@/data/portfolio";
+import { SectionHead } from "./ui";
 
 const TECH: Record<string, { Icon: IconType; color: string }> = {
   TypeScript: { Icon: SiTypescript, color: "#3178C6" },
@@ -70,9 +70,7 @@ function GroupCard({
 }) {
   return (
     <article className="relative z-10 rounded-2xl border border-[#efeff2] bg-white p-4 shadow-[0_8px_24px_rgba(5,5,5,0.04)]">
-      <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#9a9a9a]">
-        {label}
-      </p>
+      <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#9a9a9a]">{label}</p>
 
       <ul className="mt-3 grid grid-cols-2 gap-x-3 gap-y-2">
         {items.map((item) => {
@@ -99,9 +97,7 @@ function GroupCard({
         ref={anchorRef}
         aria-hidden="true"
         className={`absolute top-1/2 size-2 -translate-y-1/2 rounded-full bg-[#d6fd70] opacity-0 ring-4 ring-[#d6fd70]/25 md:opacity-100 ${
-          anchorSide === "left"
-            ? "-right-1 translate-x-1/2"
-            : "-left-1 -translate-x-1/2"
+          anchorSide === "left" ? "-right-1 translate-x-1/2" : "-left-1 -translate-x-1/2"
         }`}
       />
     </article>

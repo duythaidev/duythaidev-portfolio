@@ -1,9 +1,9 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import { ArrowRight } from "lucide-react";
-import { SectionHead } from "./ui";
+import { useEffect, useState } from "react";
 import type { GuestbookEntry } from "@/lib/types";
+import { SectionHead } from "./ui";
 
 const formatDate = (iso: string) =>
   new Intl.DateTimeFormat("vi-VN", {
@@ -152,7 +152,11 @@ export function Guestbook() {
             )}
           </form>
 
-          <div data-reveal="right" data-reveal-delay="0.08" className="rounded-[28px] border border-[#efeff2] bg-white p-6 md:p-8">
+          <div
+            data-reveal="right"
+            data-reveal-delay="0.08"
+            className="rounded-[28px] border border-[#efeff2] bg-white p-6 md:p-8"
+          >
             <div className="flex items-center justify-between border-b border-[#efeff2] pb-4">
               <p className="eyebrow">Recent notes</p>
               <span className="mono-label text-[10px] text-[#a0a0a0]">
@@ -176,9 +180,7 @@ export function Guestbook() {
                     →
                   </span>
                   <div className="min-w-0 flex-1">
-                    <p className="text-[13.5px] leading-relaxed text-[#050505]">
-                      {entry.message}
-                    </p>
+                    <p className="text-[13.5px] leading-relaxed text-[#050505]">{entry.message}</p>
                     <p className="mono-label mt-2 text-[9.5px] text-[#8a8a8a]">
                       {entry.name} / {formatDate(entry.createdAt)}
                     </p>

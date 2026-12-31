@@ -1,7 +1,7 @@
-import type React from "react";
 import { Sparkles, Zap } from "lucide-react";
-import { AvatarStack } from "./ui";
+import type React from "react";
 import { about, testimonials } from "@/data/portfolio";
+import { AvatarStack } from "./ui";
 
 function TitleIcon({ children }: { children: React.ReactNode }) {
   return (
@@ -65,7 +65,10 @@ export function About() {
               <span className="aeline-about-label">duythaidev</span>
               <span className="grid size-10 place-items-center rounded-xl bg-white text-[#050505]">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                  <path d="M16 20V13H20V20H16ZM10 20V4H14V20H10ZM4 20V9H8V20H4Z" fill="currentColor" />
+                  <path
+                    d="M16 20V13H20V20H16ZM10 20V4H14V20H10ZM4 20V9H8V20H4Z"
+                    fill="currentColor"
+                  />
                 </svg>
               </span>
             </div>
@@ -80,7 +83,11 @@ export function About() {
             </div>
           </article>
 
-          <article data-reveal="scale" data-reveal-delay="0.06" className="aeline-about-card aeline-about-commit">
+          <article
+            data-reveal="scale"
+            data-reveal-delay="0.06"
+            className="aeline-about-card aeline-about-commit"
+          >
             <div>
               <p className="aeline-about-label text-[#8a8a8a]">{commitment.label}</p>
               <p className="aeline-about-number mt-4" data-count={c.n} data-suffix={c.suffix}>
@@ -95,7 +102,11 @@ export function About() {
             </div>
           </article>
 
-          <article data-reveal="scale" data-reveal-delay="0.12" className="aeline-about-card aeline-about-products">
+          <article
+            data-reveal="scale"
+            data-reveal-delay="0.12"
+            className="aeline-about-card aeline-about-products"
+          >
             <div>
               <p className="aeline-about-label text-[#050505]/55">{products.label}</p>
               <p className="aeline-about-number mt-4" data-count={p.n} data-suffix={p.suffix}>
@@ -107,7 +118,11 @@ export function About() {
             </p>
           </article>
 
-          <article data-reveal="scale" data-reveal-delay="0.18" className="aeline-about-card aeline-about-users">
+          <article
+            data-reveal="scale"
+            data-reveal-delay="0.18"
+            className="aeline-about-card aeline-about-users"
+          >
             <p className="aeline-about-label text-white/45">{users.label}</p>
             <div className="flex items-end justify-between gap-4">
               <p className="aeline-about-number" data-count={u.n} data-suffix={u.suffix}>
