@@ -5,7 +5,7 @@ import { AnimatedBeam, Circle } from "./animated-beam";
 import { BlurFade } from "./blur-fade";
 import { GlowEffect } from "./ui/glow-effect";
 
-const Icons = {
+export const Icons = {
   react: () => (
     <svg viewBox="0 0 24 24" className="w-6 h-6 fill-[#61DAFB]">
       <path d="M12 13.5a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3Z" />

@@ -18,6 +18,10 @@ yarn-error.log*
 
 # env files
 .env*
+!.env.example
+
+# local data written by API routes
+/.data/
 
 # vercel
 .vercel
@@ -31,3 +35,8 @@ dist
 docs
 pnpm-lock.yaml
 package-lock.json
+
+# local tooling / reference clone / personal files
+/.workbuddy-ai/
+/aeline-clone/
+/*.pdf

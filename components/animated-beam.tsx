@@ -52,13 +52,13 @@ export const AnimatedBeam: React.FC<AnimatedBeamProps> = ({
   const gradientCoordinates = reverse
     ? {
         x1: ["90%", "-10%"],
-        x2: ["100%", "0%"],
+        x2: ["120%", "20%"],
         y1: ["0%", "0%"],
         y2: ["0%", "0%"],
       }
     : {
         x1: ["10%", "110%"],
-        x2: ["0%", "100%"],
+        x2: ["-20%", "80%"],
         y1: ["0%", "0%"],
         y2: ["0%", "0%"],
       }

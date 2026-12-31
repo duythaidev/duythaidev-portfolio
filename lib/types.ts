@@ -1,0 +1,37 @@
+
+export type ContactMessage = {
+  id: string;
+  name: string;
+  email: string;
+  message: string;
+  createdAt: string;
+};
+
+export type GuestbookEntry = {
+  id: string;
+  name: string;
+  message: string;
+  createdAt: string;
+};
+
+export type PostStatus = "draft" | "published";
+
+export type Post = {
+  slug: string;
+  title: string;
+  excerpt: string;
+  body: string;
+  category: string;
+  tags: string[];
+  publishedAt: string;
+  status: PostStatus;
+  updatedAt: string;
+
+  coverImage?: string;
+  authorName?: string;
+  authorUrl?: string;
+  seoTitle?: string;
+  seoDescription?: string;
+  pinned?: boolean;
+  relatedPostIds?: string[];
+};

@@ -1,41 +1,59 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 
-@import "./theme-neon.css";
-@import "./theme-amber.css";
+/* ============================================================
+   Aeline design system — light canvas, lime accent, tight type
+   ============================================================ */
 
-@custom-variant dark (&:is(.dark *));
-
-html {
-  scroll-behavior: smooth;
+@font-face {
+  font-family: "Geistmono";
+  src: url("/aeline/GeistMono-Medium.ttf") format("truetype");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
 }
 
-@layer base {
-  * {
-    @apply border-border outline-ring/50;
-  }
-  body {
-    @apply bg-background text-foreground;
-  }
-}
+:root {
+  --background: #ffffff;
+  --foreground: #050505;
 
-::-webkit-scrollbar {
-  width: 4px;
-  height: 4px;
-}
+  --card: #ffffff;
+  --card-foreground: #050505;
+  --popover: #ffffff;
+  --popover-foreground: #050505;
 
-::-webkit-scrollbar-track {
-  background: var(--secondary);
-}
+  /* lime is the action colour: fill only, never text on white */
+  --primary: #d6fd70;
+  --primary-foreground: #050505;
 
-::-webkit-scrollbar-thumb {
-  background: var(--primary);
-  border-radius: 2px;
+  /* black is the secondary action */
+  --secondary: #050505;
+  --secondary-foreground: #ffffff;
+
+  --muted: #f2f2f2;
+  --muted-foreground: #585858;
+
+  --accent: #d6fd70;
+  --accent-foreground: #050505;
+
+  --destructive: #ff3336;
+  --destructive-foreground: #ffffff;
+
+  --border: #efeff2;
+  --input: #f2f2f2;
+  --ring: #050505;
+
+  --ink: #050505;
+  --ink-soft: #131313;
+  --lime: #d6fd70;
+
+  --radius: 1.5rem;
 }
 
 @theme inline {
-  --font-sans: "Geist", "Geist Fallback", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", "Oxygen", "Ubuntu", "Cantarell", "Fira Sans", "Droid Sans", "Helvetica Neue", sans-serif;
-  --font-mono: "Geist Mono", "Geist Mono Fallback", Menlo, Monaco, Lucida Console, Liberation Mono, DejaVu Sans Mono, Bitstream Vera Sans Mono, Courier New, monospace;
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Geistmono", var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
+
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -51,120 +69,1210 @@ html {
   --color-accent: var(--accent);
   --color-accent-foreground: var(--accent-foreground);
   --color-destructive: var(--destructive);
-  --color-destructive-foreground: var(--destructive-foreground);
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
-  --color-chart-1: var(--chart-1);
-  --color-chart-2: var(--chart-2);
-  --color-chart-3: var(--chart-3);
-  --color-chart-4: var(--chart-4);
-  --color-chart-5: var(--chart-5);
-  --radius-sm: calc(var(--radius) - 4px);
-  --radius-md: calc(var(--radius) - 2px);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) + 4px);
-  --color-sidebar: var(--sidebar);
-  --color-sidebar-foreground: var(--sidebar-foreground);
-  --color-sidebar-primary: var(--sidebar-primary);
-  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-  --color-sidebar-accent: var(--sidebar-accent);
-  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-  --color-sidebar-border: var(--sidebar-border);
-  --color-sidebar-ring: var(--sidebar-ring);
-
-  --animate-marquee: marquee var(--duration, 30s) linear infinite;
-  --animate-marquee-vertical: marquee-vertical var(--duration, 30s) linear infinite;
-  --animate-spotlight: spotlight 2s ease 0.75s 1 forwards;
-  --animate-lamp: lamp 0.8s ease-out forwards;
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-lime: var(--lime);
 }
 
-@keyframes marquee {
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background: var(--lime);
+    color: #050505;
+  }
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #ffffff;
+}
+::-webkit-scrollbar-thumb {
+  background: #d8d8d8;
+  border-radius: 999px;
+  border: 2px solid #ffffff;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #b4b4b4;
+}
+
+/* ---------- layout helpers ---------- */
+
+.shell {
+  width: 100%;
+  max-width: 80rem;
+  margin-inline: auto;
+  padding-inline: 1.5rem;
+}
+
+@media (min-width: 768px) {
+  .shell {
+    padding-inline: 3.25rem;
+  }
+}
+
+.section-y {
+  padding-block: 4.5rem;
+}
+
+section[id] {
+  scroll-margin-top: 90px;
+}
+
+@media (max-width: 767px) {
+  .section-y {
+    padding-block: 3rem;
+  }
+}
+
+/* ---------- typography ---------- */
+
+.display {
+  font-weight: 500;
+  letter-spacing: -0.06em;
+  line-height: 1.06;
+}
+
+.display-sm {
+  font-weight: 500;
+  letter-spacing: -0.04em;
+  line-height: 1.15;
+}
+
+.eyebrow {
+  font-family: var(--font-mono), monospace;
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #585858;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.eyebrow::before {
+  content: "";
+  display: block;
+  width: 4px;
+  height: 4px;
+  background: #050505;
+  flex: none;
+}
+
+.eyebrow-invert {
+  color: rgba(255, 255, 255, 0.62);
+}
+
+.eyebrow-invert::before {
+  background: #ffffff;
+}
+
+.mono-label {
+  font-family: var(--font-mono), monospace;
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+/* ---------- surfaces ---------- */
+
+.panel {
+  border-radius: 3rem;
+}
+
+@media (max-width: 767px) {
+  .panel {
+    border-radius: 1.75rem;
+  }
+}
+
+.hairline {
+  border: 1px solid var(--border);
+}
+
+/* ---------- marquee ---------- */
+
+@keyframes aeline-marquee {
+  from {
+    transform: translateX(0);
+  }
   to {
-    transform: translateX(calc(-50% - 0.5rem));
+    transform: translateX(-50%);
   }
 }
 
-@keyframes marquee-vertical {
-  to {
-    transform: translateY(calc(-50% - 0.5rem));
-  }
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: aeline-marquee var(--marquee-duration, 40s) linear infinite;
 }
 
-@keyframes lamp {
-  0% {
-    opacity: 0.4;
-    width: 15rem;
-    filter: blur(20px);
-  }
+.marquee-mask {
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    #000 8%,
+    #000 92%,
+    transparent
+  );
+}
+
+.marquee-wrap:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+/* ---------- hero card arc ---------- */
+
+.arc-stage {
+  perspective: 1800px;
+  transform-style: preserve-3d;
+}
+
+.card-float {
+  animation: card-float 7s ease-in-out infinite;
+}
+
+@keyframes card-float {
+  0%,
   100% {
-    opacity: 1;
-    width: 30rem;
-    filter: blur(0px);
-  }
-}
-
-@keyframes spotlight {
-  0% {
-    opacity: 0;
-    transform: translate(-72%, -62%) scale(0.5);
-  }
-  100% {
-    opacity: 1;
-    transform: translate(-50%, -40%) scale(1);
-  }
-}
-
-@keyframes float {
-  0%, 100% {
-    transform: translateY(0px);
+    transform: translateY(0);
   }
   50% {
-    transform: translateY(-10px);
+    transform: translateY(-9px);
   }
 }
 
-@keyframes shimmer {
-  0% {
-    background-position: -200% 0;
+/* ---------- reduced motion ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
   }
-  100% {
-    background-position: 200% 0;
+  .marquee-track,
+  .card-float {
+    animation: none !important;
   }
 }
 
-@keyframes shine {
-  0%   { background-position: 0% 50%; }
-  50%  { background-position: 100% 50%; }
-  100% { background-position: 0% 50%; }
+/* ============================================================
+   Fidelity layer — ported from aeline-clone (hero arc, bento,
+   services accordion, expertise shell)
+   ============================================================ */
+
+/* ---------- hero ---------- */
+
+.aeline-hero {
+  padding: 0.75rem 0.75rem 0;
 }
+
+.aeline-hero-panel {
+  position: relative;
+  overflow: clip;
+  border-radius: 1.5rem;
+  min-height: calc(100svh - 1.5rem);
+  background: #1f7fc4;
+}
+
+.aeline-hero-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+.aeline-hero-inner {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 8rem 1.5rem 3rem;
+  text-align: center;
+}
+
+.aeline-hero h1 {
+  max-width: 44rem;
+  font-size: clamp(2.3rem, 5.6vw, 3.75rem);
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.06em;
+  color: #fff;
+}
+
+.aeline-hero-sub {
+  margin-top: 1.5rem;
+  max-width: 32rem;
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.86);
+}
+
+.aeline-hero-actions {
+  margin-top: 2rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+}
+
+.aeline-hero-spacer {
+  width: 100%;
+  height: 4rem;
+}
+
+.aeline-hero-arc {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 0;
+  perspective: 2000px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.aeline-hero-stage {
+  position: absolute;
+  width: 100%;
+  height: 80rem;
+  transform-style: preserve-3d;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform: translateY(10%) translateZ(-20rem) rotateX(-77deg);
+}
+
+.aeline-hero-group {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.aeline-hero-group[data-hero-group="first"] {
+  transform: rotate(-15deg) translateZ(1px);
+}
+
+.aeline-hero-group[data-hero-group="second"] {
+  transform: rotate(-30deg) translateZ(1px);
+}
+
+.aeline-hero-group[data-hero-group="third"] {
+  transform: rotate(0deg) translateZ(1px);
+}
+
+.aeline-hero-card {
+  position: absolute;
+  top: 0;
+  width: 8rem;
+  height: 50%;
+  transform-origin: 50% 100%;
+  transform-style: preserve-3d;
+  transform: translateZ(-1px);
+}
+
+.aeline-hero-card.is-1 { transform: rotate(-45deg) translateZ(-1px); }
+.aeline-hero-card.is-2 { transform: rotate(-90deg) translateZ(-1px); }
+.aeline-hero-card.is-3 { transform: rotate(-135deg) translateZ(-1px); }
+.aeline-hero-card.is-4 { transform: rotate(-180deg) translateZ(-1px); }
+.aeline-hero-card.is-5 { transform: rotate(-225deg) translateZ(-1px); }
+.aeline-hero-card.is-6 { transform: rotate(-270deg) translateZ(-1px); }
+.aeline-hero-card.is-7 { transform: rotate(-315deg) translateZ(-1px); }
+
+.aeline-hero-card img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  object-position: top center;
+  border-radius: 0.5rem;
+  backface-visibility: hidden;
+  transform: rotateX(90deg);
+}
+
+.aeline-hero-arc-spacer {
+  width: 100%;
+  height: 6rem;
+}
+
+.aeline-hero-rating {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 1rem 1.5rem 2.5rem;
+  color: rgba(255, 255, 255, 0.86);
+  font-size: 0.875rem;
+}
+
+.aeline-hero-stars {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  color: #f1ee46;
+}
+
+.hero-word {
+  display: inline-block;
+  will-change: transform, opacity;
+}
+
+/* ---------- about bento ---------- */
+
+.aeline-about-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-rows: auto auto;
+  gap: 1rem;
+}
+
+.aeline-about-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: clip;
+  border-radius: 1.5rem;
+  padding: 2rem;
+}
+
+.aeline-about-photo {
+  grid-row: 1 / span 2;
+  min-height: 26rem;
+  background: #1f7fc4;
+  color: #fff;
+}
+
+.aeline-about-commit {
+  grid-row: 1 / span 2;
+  min-height: 26rem;
+  background: #f2f2f2;
+}
+
+.aeline-about-products {
+  grid-column: 3;
+  grid-row: 1;
+  align-self: start;
+  background: #d6fd70;
+}
+
+.aeline-about-users {
+  grid-column: 3;
+  grid-row: 2;
+  background: #050505;
+  color: #fff;
+}
+
+.aeline-about-number {
+  font-size: clamp(2.75rem, 5vw, 3.75rem);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.06em;
+}
+
+.aeline-about-label {
+  font-family: var(--font-mono), monospace;
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+/* ---------- services ---------- */
+
+.aeline-services-wrap {
+  display: flex;
+  gap: 0.75rem;
+  padding: 0.75rem;
+  border-radius: 1.5rem;
+  background: #f2f2f2;
+}
+
+.aeline-service-card {
+  display: flex;
+  flex: 1 1 0;
+  gap: 1.25rem;
+  min-width: 0;
+  min-height: 17.5rem;
+  padding: 1.25rem;
+  overflow: clip;
+  border-radius: 0.75rem;
+  background: #fff;
+  transition: flex-grow 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  outline: none;
+}
+
+.aeline-service-card.is-expanded {
+  flex-grow: 2.6;
+}
+
+.aeline-service-body {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.5rem;
+  min-width: 11rem;
+  max-width: 15rem;
+}
+
+.aeline-service-icon {
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 0.5rem;
+  background: #d6fd70;
+  color: #050505;
+}
+
+.aeline-service-title {
+  font-size: 1.25rem;
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  line-height: 1.25;
+}
+
+.aeline-service-text {
+  margin-top: 0.5rem;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  color: #585858;
+}
+
+.aeline-service-media {
+  position: relative;
+  flex: 0 0 0;
+  min-width: 0;
+  overflow: clip;
+  border-radius: 0.72rem;
+  opacity: 0;
+  transition:
+    flex-basis 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.35s ease;
+}
+
+.aeline-service-card.is-expanded .aeline-service-media {
+  flex: 1 1 0;
+  opacity: 1;
+}
+
+.aeline-service-media img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ---------- expertise shell ---------- */
+
+.aeline-expertise-wrap {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem;
+  padding: 0.5rem;
+  border-radius: 2.5rem;
+  background: #f7f7f7;
+}
+
+.aeline-expertise-card {
+  overflow: clip;
+  border-radius: 2rem;
+  background: #fff;
+  padding: 0.5rem;
+}
+
+.aeline-expertise-visual {
+  display: grid;
+  place-items: center;
+  height: 15.5rem;
+  overflow: clip;
+  border-radius: 1.5rem;
+  background: #fafafa;
+}
+
+/* ---------- stack ---------- */
+
+.aeline-stack-wrap {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem;
+  padding: 0.5rem;
+  border-radius: 2.5rem;
+  background: #f7f7f7;
+}
+
+.aeline-stack-card {
+  display: flex;
+  min-height: 12.5rem;
+  flex-direction: column;
+  justify-content: space-between;
+  border-radius: 2rem;
+  background: #fff;
+  padding: 2rem;
+}
+
+/* ---------- testimonials ---------- */
+
+.aeline-testimonial-swiper {
+  overflow: hidden;
+}
+
+.aeline-testimonial-swiper .swiper-slide {
+  height: auto;
+}
+
+.aeline-testimonial-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: 24rem;
+  overflow: clip;
+  border-radius: 2rem;
+  background: #050505;
+  color: #fff;
+}
+
+.aeline-testimonial-photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.55;
+}
+
+.aeline-testimonial-shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, #000 8%, rgba(0, 0, 0, 0.55) 55%, rgba(0, 0, 0, 0.1));
+}
+
+/* ---------- navbar (base: absolute, centred mono links, lime pill) ---------- */
+
+.aeline-nav {
+  position: absolute;
+  inset: 0.75rem 0 auto;
+  z-index: 90;
+  padding: 1.25rem 1.5rem;
+}
+
+/* Subpages (blog) sit on white, so the transparent hero navbar needs a solid skin. */
+.aeline-nav.is-solid {
+  inset: 0 0 auto;
+  background: rgba(255, 255, 255, 0.86);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid #efeff2;
+}
+
+.aeline-nav.is-solid .aeline-nav-logo {
+  color: #050505;
+}
+
+.aeline-nav.is-solid .aeline-nav-link {
+  color: rgba(5, 5, 5, 0.72);
+}
+
+.aeline-nav.is-solid .aeline-nav-link:hover {
+  color: #050505;
+}
+
+.aeline-nav-inner {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  width: 100%;
+  max-width: 80rem;
+  margin-inline: auto;
+}
+
+.aeline-nav-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem;
+  justify-self: start;
+  color: #fff;
+  transition: opacity 0.2s ease;
+}
+
+.aeline-nav-logo:hover {
+  opacity: 0.86;
+}
+
+.aeline-nav-links {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  justify-self: center;
+}
+
+.aeline-nav-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4375rem;
+  padding: 0.75rem;
+  border-radius: 0.5rem;
+  font-family: var(--font-mono), monospace;
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.82);
+  transition:
+    color 0.2s ease,
+    background-color 0.2s ease;
+}
+
+.aeline-nav-link:hover {
+  color: #fff;
+}
+
+.aeline-nav-chevron {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 0.5625rem;
+  height: 0.375rem;
+}
+
+.aeline-nav-dd {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.aeline-nav-dd-panel {
+  position: absolute;
+  top: calc(100% + 0.375rem);
+  left: 50%;
+  translate: -50% 0;
+  width: 32rem;
+  height: 0;
+  opacity: 0;
+  overflow: clip;
+  border-radius: 1.5rem;
+}
+
+.aeline-nav-dd-content {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.5rem;
+  padding: 1rem;
+  background: #fff;
+  border-radius: 1.5rem;
+  box-shadow: 0 24px 60px rgba(5, 5, 5, 0.16);
+}
+
+.aeline-nav-dd-col {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.aeline-nav-dd-title {
+  padding: 0.5rem 0.75rem 0.375rem;
+  font-family: var(--font-mono), monospace;
+  font-size: 0.5625rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #a0a0a0;
+}
+
+.aeline-nav-dd-link {
+  width: 100%;
+  padding: 0.625rem 0.75rem;
+  border-radius: 0.5rem;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  line-height: 1.4;
+  color: #050505;
+  opacity: 0.85;
+  transition:
+    opacity 0.2s ease,
+    background-color 0.2s ease;
+}
+
+.aeline-nav-dd-link:hover {
+  opacity: 1;
+  background: #f4f4f4;
+}
+
+.aeline-nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  grid-column: 3;
+  justify-self: end;
+}
+
+.aeline-nav-cta {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.8125rem 1.25rem;
+  border-radius: 999px;
+  background: #d6fd70;
+  color: #050505;
+  font-family: var(--font-mono), monospace;
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transition: background-color 0.25s ease;
+}
+
+.aeline-nav-cta:hover {
+  background: #c9f556;
+}
+
+.aeline-menu-btn {
+  display: none;
+  position: relative;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 0.375rem;
+  background: #fff;
+}
+
+.aeline-menu-lines {
+  position: absolute;
+  inset: 0;
+}
+
+.aeline-menu-line {
+  position: absolute;
+  inset: 0 15%;
+  height: 5.5%;
+  margin: auto;
+  border-radius: 2px;
+  background: #292d32;
+  transform-origin: 50%;
+}
+
+.aeline-nav-mobile {
+  position: absolute;
+  top: calc(100% + 0.5rem);
+  right: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.125rem;
+  width: max-content;
+  min-width: 11rem;
+  max-width: calc(100vw - 3rem);
+  padding: 1rem 1.75rem;
+  border: 1px solid #ebe9e5;
+  border-radius: 0.75rem;
+  background: #fff;
+  box-shadow: 0 24px 60px rgba(5, 5, 5, 0.14);
+}
+
+.aeline-nav-mobile-link {
+  width: 100%;
+  padding: 0.5rem 0;
+  text-align: right;
+  font-family: var(--font-mono), monospace;
+  font-size: 0.8125rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #050505;
+}
+
+@media (min-width: 768px) {
+  .aeline-nav {
+    padding: 1.25rem 3.25rem;
+  }
+}
+
+@media (max-width: 767px) {
+  .aeline-nav-links {
+    display: none;
+  }
+
+  .aeline-menu-btn {
+    display: block;
+  }
+
+  .aeline-nav-cta {
+    padding: 0.6875rem 1rem;
+  }
+}
+
+/* ---------- projects (base blog-card geometry: square, blur, gradient) ---------- */
+
+.aeline-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 2.5rem;
+}
+
+.aeline-filter {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.875rem;
+  border: 1px solid #efeff2;
+  border-radius: 999px;
+  font-family: var(--font-mono), monospace;
+  font-size: 0.625rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #585858;
+  transition:
+    border-color 0.2s ease,
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.aeline-filter:hover {
+  border-color: #050505;
+  color: #050505;
+}
+
+.aeline-filter.is-active {
+  background: #050505;
+  border-color: #050505;
+  color: #fff;
+}
+
+.aeline-filter-count {
+  color: #a0a0a0;
+  font-variant-numeric: tabular-nums;
+}
+
+.aeline-filter.is-active .aeline-filter-count {
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.aeline-work-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+  margin-top: 1.75rem;
+}
+
+.aeline-work-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: clip;
+  border: 1px solid #efeff2;
+  border-radius: 1.5rem;
+  background: #fff;
+  color: #050505;
+  transition:
+    border-color 0.3s ease,
+    transform 0.5s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.5s ease;
+}
+
+.aeline-work-card:hover {
+  border-color: #050505;
+  transform: translateY(-4px);
+  box-shadow: 0 18px 40px rgba(5, 5, 5, 0.08);
+}
+
+.aeline-work-media {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: clip;
+  background: #f2f2f2;
+  border-bottom: 1px solid #efeff2;
+}
+
+.aeline-work-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.aeline-work-card:hover .aeline-work-img {
+  transform: scale(1.05);
+}
+
+.aeline-work-badge {
+  position: absolute;
+  top: 0.875rem;
+  left: 0.875rem;
+  padding: 0.25rem 0.625rem;
+  border-radius: 999px;
+  background: #d6fd70;
+  color: #050505;
+  font-family: var(--font-mono), monospace;
+  font-size: 0.5625rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.aeline-work-body {
+  display: flex;
+  flex: 1;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.25rem 1.25rem 1.5rem;
+}
+
+.aeline-work-title {
+  font-size: 1.25rem;
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  line-height: 1.25;
+}
+
+.aeline-work-desc {
+  margin-top: 0.5rem;
+  font-size: 0.84375rem;
+  line-height: 1.55;
+  color: #585858;
+}
+
+.aeline-work-arrow {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 1px solid #e4e4e8;
+  border-radius: 999px;
+  color: #050505;
+  transition:
+    background-color 0.3s ease,
+    border-color 0.3s ease,
+    transform 0.3s ease;
+}
+
+.aeline-work-card:hover .aeline-work-arrow {
+  border-color: #d6fd70;
+  background: #d6fd70;
+  transform: translate(2px, -2px);
+}
+
+/* ---------- responsive ---------- */
+
+@media (max-width: 1023px) {
+  .aeline-work-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 767px) {
+  .aeline-work-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+  }
+
+  .aeline-work-card {
+    border-radius: 1.25rem;
+  }
+
+  .aeline-work-body {
+    padding: 1rem 1rem 1.25rem;
+  }
+
+  .aeline-work-title {
+    font-size: 1.0625rem;
+  }
+}
+
+@media (max-width: 1023px) {
+  .aeline-about-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .aeline-about-photo,
+  .aeline-about-commit {
+    grid-row: auto;
+    min-height: 20rem;
+  }
+
+  .aeline-about-products,
+  .aeline-about-users {
+    grid-column: auto;
+    grid-row: auto;
+  }
+
+  .aeline-services-wrap {
+    flex-direction: column;
+  }
+
+  .aeline-service-card,
+  .aeline-service-card.is-expanded {
+    flex: 0 0 auto;
+    flex-direction: column-reverse;
+    min-height: 0;
+  }
+
+  .aeline-service-media,
+  .aeline-service-card.is-expanded .aeline-service-media {
+    flex: none;
+    height: 12rem;
+    opacity: 1;
+  }
+
+  .aeline-service-body {
+    max-width: none;
+  }
+}
+
+@media (max-width: 767px) {
+  .aeline-hero-inner {
+    padding-top: 7rem;
+  }
+
+  .aeline-hero-stage {
+    transform: translateY(6%) translateZ(-16rem) rotateX(-77deg) scale(0.82);
+  }
+
+  .aeline-hero-arc-spacer {
+    height: 4rem;
+  }
+
+  .aeline-about-grid,
+  .aeline-expertise-wrap,
+  .aeline-stack-wrap {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .aeline-about-card {
+    min-height: 16rem;
+    padding: 1.5rem;
+  }
+
+  .aeline-about-photo,
+  .aeline-about-commit {
+    min-height: 18rem;
+  }
+}
+
+/* ============================================================
+   Motion parity — arrow button sweep, orbit cards, card timelines
+   ============================================================ */
+
+/* ArrowButton: fill layer sweeps in from the right on hover (IX2 a-38/a-71). */
+.arrow-btn-fill {
+  transform: translateX(101%);
+  transition:
+    transform 0.5s cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 0.35s ease;
+}
+
+.group:hover .arrow-btn-fill,
+.group:focus-visible .arrow-btn-fill {
+  transform: translateX(0);
+  opacity: 1;
+}
+
+/* Expertise: the orbit pills sit on the rings and drift outside the panel,
+   exactly like the reference where the card clips nothing. */
+.aeline-expertise-visual {
+  overflow: visible;
+}
+
+.ocard_ring {
+  pointer-events: none;
+}
+
+/* Expertise card entrance starts hidden so nothing flashes before GSAP runs. */
+@media (prefers-reduced-motion: no-preference) {
+  [data-anim="card-reveal"],
+  [data-anim="orbit-reveal"] {
+    will-change: transform, opacity;
+  }
+}
+
+/* ---------- border beam (ProjectCard hover) ---------- */
 
 @property --angle {
-  syntax: "<number>";
-  initial-value: 0;
+  syntax: "<angle>";
+  initial-value: 0deg;
   inherits: false;
 }
 
-.animate-float {
-  animation: float 6s ease-in-out infinite;
+@keyframes border-beam-spin {
+  to {
+    --angle: 360deg;
+  }
 }
 
-.animate-shine {
-  background-size: 200% auto;
-  animation: shine 4s linear infinite;
+/* ---------- 3D chat assistant ---------- */
+
+.chat-lines {
+  scrollbar-width: none;
+  /* top edge of the comment list fades out when lines scroll under it */
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 14px);
+  mask-image: linear-gradient(to bottom, transparent 0, #000 14px);
 }
 
-.grain::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
-  pointer-events: none;
-  z-index: 0;
-  border-radius: inherit;
+.chat-lines::-webkit-scrollbar {
+  display: none;
 }
 
+@keyframes chat-line-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
 
-.about-carousel:hover {
-  cursor: url('/right-arrow.svg'), auto;
+.chat-line {
+  animation: chat-line-in 0.4s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes chat-panel-in {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.chat-panel-in {
+  animation: chat-panel-in 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
 }

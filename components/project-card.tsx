@@ -12,9 +12,9 @@ interface Project {
   title: string;
   description: string;
   image: string;
-  tags: string[];
-  link: string;
-  featured: boolean;
+  tags?: string[];
+  link?: string;
+  featured?: boolean;
 }
 
 interface ProjectCardProps {
@@ -66,14 +66,16 @@ export function ProjectCard({ project, index, isInView }: ProjectCardProps) {
   return (
     <motion.div
       ref={ref}
-      // href={project.link}
+
       style={{
         rotateX,
         rotateY,
         transformStyle: "preserve-3d",
       }}
-      className={`group relative overflow-hidden rounded-2xl glass transition-all duration-700 flex basis-full flex-col tracking-tight text-slate-100/50 w-[18rem] h-72 lg:w-100 md:w-80 md:h-80 lg:h-100 ${
-        project.featured ? "md:row-span-2" : ""
+      className={`group relative overflow-hidden rounded-2xl border border-[#e2e2e6] bg-white transition-all duration-700 flex flex-col tracking-tight text-[#050505] w-[22rem] h-[24rem] shadow-[0_2px_10px_rgba(5,5,5,0.06),0_12px_28px_rgba(5,5,5,0.05)] ${
+        isHovered
+          ? "border-[#050505] shadow-[0_22px_48px_rgba(5,5,5,0.18)]"
+          : ""
       } ${isInView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"}`}
       onMouseMove={handleMouseMove}
       onMouseEnter={() => setIsHovered(true)}
@@ -84,47 +86,36 @@ export function ProjectCard({ project, index, isInView }: ProjectCardProps) {
           size={300}
           duration={8}
           colorFrom="var(--primary)"
-          colorTo="oklch(0.85 0.12 180)"
+          colorTo="#050505"
         />
       )}
 
-      {/* Image */}
       <div
-        className={`relative overflow-hidden ${project.featured ? "aspect-[4/5]" : "aspect-video"}`}
+        className="relative overflow-hidden aspect-[4/3] border-b border-[#efeff2] bg-[#f2f2f2]"
         style={{ transform: "translateZ(20px)" }}
       >
         <Image
           src={project.image || "/placeholder.svg"}
           alt={project.title}
           fill
-          className={`object-cover transition-transform duration-500 ${isHovered ? "scale-110" : "scale-100"}`}
+          sizes="352px"
+          className={`object-cover object-top transition-transform duration-500 ${isHovered ? "scale-110" : "scale-100"}`}
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-background via-background/50 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-t from-white via-white/50 to-transparent" />
       </div>
 
-      {/* Content */}
       <div
-        className="absolute bottom-0 left-0 right-0 p-6"
+        className="absolute bottom-0 left-0 right-0 p-5"
         style={{ transform: "translateZ(40px)" }}
       >
         <div className="flex items-start justify-between gap-4">
-          <div>
-            <h3 className="text-xl font-semibold mb-2 group-hover:text-primary transition-colors">
+          <div className="min-w-0">
+            <h3 className="text-xl font-semibold mb-2 transition-colors">
               {project.title}
             </h3>
-            <p className="text-sm text-muted-foreground mb-4">
+            <p className="text-sm text-[#585858] mb-0">
               {project.description}
             </p>
-            <div className="flex flex-wrap gap-2">
-              {project.tags.map((tag) => (
-                <span
-                  key={tag}
-                  className="px-3 py-1 text-xs rounded-full bg-secondary text-secondary-foreground"
-                >
-                  {tag}
-                </span>
-              ))}
-            </div>
           </div>
           <motion.div
             animate={{
@@ -132,7 +123,7 @@ export function ProjectCard({ project, index, isInView }: ProjectCardProps) {
               y: isHovered ? 0 : 4,
               scale: isHovered ? 1.1 : 1,
             }}
-            className="p-2 rounded-full border border-border group-hover:border-primary group-hover:bg-primary group-hover:text-primary-foreground transition-colors"
+            className="grid size-10 shrink-0 place-items-center rounded-full border border-[#e4e4e8] group-hover:border-[#d6fd70] group-hover:bg-[#d6fd70] group-hover:text-[#050505] transition-colors"
           >
             <ArrowUpRight className="w-5 h-5" />
           </motion.div>
@@ -145,7 +136,7 @@ export function ProjectCard({ project, index, isInView }: ProjectCardProps) {
         animate={{ opacity: isHovered ? 1 : 0 }}
         style={{
           background:
-            "linear-gradient(105deg, transparent 40%, rgba(255,255,255,0.05) 45%, rgba(255,255,255,0.1) 50%, rgba(255,255,255,0.05) 55%, transparent 60%)",
+            "linear-gradient(105deg, transparent 40%, rgba(5,5,5,0.03) 45%, rgba(5,5,5,0.06) 50%, rgba(5,5,5,0.03) 55%, transparent 60%)",
           transform: "translateZ(50px)",
         }}
       />
