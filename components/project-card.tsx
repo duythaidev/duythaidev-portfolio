@@ -18,11 +18,10 @@ interface Project {
 
 interface ProjectCardProps {
   project: Project;
-  index: number;
   isInView: boolean;
 }
 
-export function ProjectCard({ project, index, isInView }: ProjectCardProps) {
+export function ProjectCard({ project, isInView }: ProjectCardProps) {
   const [isHovered, setIsHovered] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
 

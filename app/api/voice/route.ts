@@ -59,6 +59,7 @@ export async function POST(request: Request) {
       { status: 502 },
     );
   }
+  const body = upstream.body;
 
   const encoder = new TextEncoder();
   const stream = new ReadableStream<Uint8Array>({
@@ -69,7 +70,7 @@ export async function POST(request: Request) {
         controller.enqueue(encoder.encode(`data: ${JSON.stringify(value)}\n\n`));
       };
 
-      const reader = upstream.body!.getReader();
+      const reader = body.getReader();
       const decoder = new TextDecoder();
       const sentences = new SentenceBuffer();
       let buffer = "";

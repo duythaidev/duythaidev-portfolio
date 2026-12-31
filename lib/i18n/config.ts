@@ -6,7 +6,7 @@ export const DEFAULT_LOCALE: Locale = "en";
 export function isLocale(value: string): value is Locale {
   return (LOCALES as readonly string[]).includes(value);
 }
-export function localePrefix(locale: Locale): string {
+function localePrefix(locale: Locale): string {
   return locale === "en" ? "" : `/${locale}`;
 }
 export function localeHref(path: string, locale: Locale): string {

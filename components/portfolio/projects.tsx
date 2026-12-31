@@ -76,7 +76,7 @@ export function Projects({ locale }: { locale: Locale }) {
         </div>
 
         <div className="folio-work-grid">
-          {visible.map((project, index) => (
+          {visible.map((project) => (
             <div key={project.title} data-reveal="scale">
               <PinContainer
                 title={project.meta}
@@ -91,7 +91,6 @@ export function Projects({ locale }: { locale: Locale }) {
                     link: project.href,
                     featured: project.featured,
                   }}
-                  index={index}
                   isInView
                 />
               </PinContainer>

@@ -1,4 +1,3 @@
-import type React from "react";
 import type { Locale } from "@/lib/i18n/config";
 import { getContent } from "@/lib/i18n/content";
 import { getDictionary } from "@/lib/i18n/dictionaries";
@@ -198,7 +197,7 @@ export function Expertise({ locale }: { locale: Locale }) {
         </div>
 
         <div data-reveal="scroll" className="folio-expertise-wrap mt-12">
-          {expertise.map((item, i) => {
+          {expertise.map((item) => {
             return (
               <article key={item.title} data-anim="card-reveal" className="folio-expertise-card">
                 <div className="folio-expertise-visual">

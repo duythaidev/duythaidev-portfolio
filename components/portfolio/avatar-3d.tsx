@@ -2,7 +2,7 @@
 
 import { OrbitControls, useAnimations, useFBX, useGLTF } from "@react-three/drei";
 import { Canvas, useFrame, useGraph, useThree } from "@react-three/fiber";
-import React, { Suspense, useEffect, useMemo, useRef } from "react";
+import { Suspense, useEffect, useMemo, useRef } from "react";
 import * as THREE from "three";
 import { type GLTF, SkeletonUtils } from "three-stdlib";
 
@@ -89,7 +89,7 @@ function AvatarModel({
   }, [waveRaw]);
 
   const clips = useMemo(() => [...idle, ...wave], [idle, wave]);
-  const { actions, mixer } = useAnimations(clips, modelRef);
+  const { actions } = useAnimations(clips, modelRef);
   const wavePlayedFor = useRef<typeof actions | null>(null);
 
   useEffect(() => {
@@ -154,7 +154,7 @@ function AvatarModel({
     const k = 1 - 0.0001 ** delta;
 
     meshes.forEach((mesh) => {
-      if (!mesh || !mesh.morphTargetDictionary || !mesh.morphTargetInfluences) return;
+      if (!mesh?.morphTargetDictionary || !mesh.morphTargetInfluences) return;
       const dict = mesh.morphTargetDictionary;
       const infl = mesh.morphTargetInfluences;
       VISEMES.forEach((name) => {
@@ -183,7 +183,7 @@ function AvatarModel({
           <primitive object={nodes.Hips} />
           {Object.entries(materials).map(([name, material]) => {
             const mesh = nodes[name] as THREE.SkinnedMesh | undefined;
-            if (!mesh || !mesh.geometry) return null;
+            if (!mesh?.geometry) return null;
             return (
               <skinnedMesh
                 key={name}

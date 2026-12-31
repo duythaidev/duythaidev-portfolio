@@ -33,6 +33,9 @@
       "suspicious": {
         "noArrayIndexKey": "off"
       },
+      "performance": {
+        "noImgElement": "off"
+      },
       "security": {
         "noDangerouslySetInnerHtml": "off"
       },
@@ -64,7 +67,7 @@
   },
   "overrides": [
     {
-      "includes": ["components/ui/**", "hooks/**"],
+      "includes": ["components/ui/**"],
       "linter": {
         "rules": {
           "a11y": {
@@ -75,6 +78,19 @@
           "correctness": {
             "noUnusedFunctionParameters": "off",
             "noUnusedVariables": "off"
+          }
+        }
+      }
+    },
+    {
+      "includes": ["app/globals.css"],
+      "linter": {
+        "rules": {
+          "complexity": {
+            "noImportantStyles": "off"
+          },
+          "style": {
+            "noDescendingSpecificity": "off"
           }
         }
       }

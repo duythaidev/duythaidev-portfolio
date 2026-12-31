@@ -17,18 +17,6 @@ export const OG_IMAGE = {
   alt: "duythaidev, full-stack developer",
 };
 
-export const SITE_KEYWORDS = [
-  "duythaidev",
-  "Nguyen Duy Thai",
-  "full-stack developer",
-  "Next.js developer",
-  "React developer",
-  "Java Spring Boot",
-  "microservices",
-  "distributed systems",
-  "Vietnam developer",
-];
-
 export function absoluteUrl(path = "/"): string {
   return new URL(path, `${SITE_URL}/`).toString();
 }

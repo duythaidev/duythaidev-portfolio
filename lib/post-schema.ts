@@ -27,5 +27,3 @@ export const postSchema = z.object({
   pinned: z.boolean().optional().default(false),
   relatedPostIds: z.array(z.string().trim().min(1).max(80)).max(6).optional().default([]),
 });
-
-export type PostInput = z.infer<typeof postSchema>;

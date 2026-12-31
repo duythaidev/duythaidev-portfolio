@@ -39,11 +39,12 @@ export async function POST(request: Request) {
       { status: 502 },
     );
   }
+  const body = upstream.body;
 
   const encoder = new TextEncoder();
   const stream = new ReadableStream<Uint8Array>({
     async start(controller) {
-      const reader = upstream.body!.getReader();
+      const reader = body.getReader();
       const decoder = new TextDecoder();
       let buffer = "";
       const send = (value: unknown) =>

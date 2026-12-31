@@ -99,16 +99,6 @@ function ensureSchema(c: Client): Promise<void> {
 
 const str = (row: Row, key: string) => String(row[key] ?? "");
 
-function rowToContact(row: Row): ContactMessage {
-  return {
-    id: str(row, "id"),
-    name: str(row, "name"),
-    email: str(row, "email"),
-    message: str(row, "message"),
-    createdAt: str(row, "created_at"),
-  };
-}
-
 function rowToGuestbook(row: Row): GuestbookEntry {
   return {
     id: str(row, "id"),
@@ -149,7 +139,7 @@ function rowToPost(row: Row): Post {
     authorUrl: str(row, "author_url"),
     seoTitle: str(row, "seo_title"),
     seoDescription: str(row, "seo_description"),
-    pinned: Number(row["pinned"] ?? 0) === 1,
+    pinned: Number(row.pinned ?? 0) === 1,
     relatedPostIds,
   };
 }
@@ -221,23 +211,6 @@ async function http<T>(pathname: string, init?: RequestInit): Promise<T> {
   } catch {
     throw new StoreError("Không kết nối được kho dữ liệu. Kiểm tra DATA_API_URL.", 502);
   }
-}
-
-export function isRemoteStore(): boolean {
-  return Boolean(getClient()) || Boolean(API_URL);
-}
-
-export async function listContact(): Promise<ContactMessage[]> {
-  const c = getClient();
-  if (c) {
-    await ensureSchema(c);
-    const rs = await c.execute(
-      "SELECT id, name, email, message, created_at FROM contact ORDER BY created_at DESC",
-    );
-    return rs.rows.map(rowToContact);
-  }
-  if (API_URL) return http<ContactMessage[]>("/contact");
-  return readFileJson<ContactMessage>("contact");
 }
 
 export async function addContact(row: ContactMessage): Promise<ContactMessage> {

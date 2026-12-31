@@ -8,7 +8,7 @@ export function postLocale(post: Post): Locale {
   return post.lang ?? "en";
 }
 
-export function isVisiblePost(post: Post, locale: Locale): boolean {
+function isVisiblePost(post: Post, locale: Locale): boolean {
   return (
     postLocale(post) === locale &&
     (post.status === "published" || process.env.NODE_ENV !== "production")
