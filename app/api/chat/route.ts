@@ -1,28 +1,12 @@
 import { NextResponse } from "next/server";
-import { z } from "zod";
-import { buildAgentSystemPrompt } from "@/lib/agent-context";
+import { chatSchema, llmConfig, openLlmStream, parseSseDeltas } from "@/lib/agent/llm";
+import { sanitizeOutput } from "@/lib/agent/prompt";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
-const schema = z.object({
-  messages: z
-    .array(
-      z.object({
-        role: z.enum(["user", "assistant"]),
-        content: z.string().trim().min(1).max(4000),
-      }),
-    )
-    .min(1)
-    .max(12),
-});
-
 export async function POST(request: Request) {
-  const base = (process.env.LLM_BASE_URL ?? "").replace(/\/$/, "");
-  const key = process.env.LLM_API_KEY ?? "";
-  const model = process.env.LLM_MODEL ?? "";
-
-  if (!base || !key || !model) {
+  if (!llmConfig().ready) {
     return NextResponse.json(
       { error: "Chat chưa được cấu hình. Cần LLM_BASE_URL, LLM_API_KEY và LLM_MODEL." },
       { status: 503 },
@@ -35,28 +19,15 @@ export async function POST(request: Request) {
   } catch {
     return NextResponse.json({ error: "Dữ liệu không hợp lệ." }, { status: 400 });
   }
-  const parsed = schema.safeParse(payload);
+  const parsed = chatSchema.safeParse(payload);
   if (!parsed.success) {
     return NextResponse.json({ error: "Tin nhắn quá dài hoặc quá nhiều lượt." }, { status: 400 });
   }
 
   let upstream: Response;
+  let marker: string;
   try {
-    upstream = await fetch(`${base}/chat/completions`, {
-      method: "POST",
-      headers: {
-        "content-type": "application/json",
-        authorization: `Bearer ${key}`,
-      },
-      body: JSON.stringify({
-        model,
-        stream: true,
-        temperature: 0.3,
-        max_tokens: 700,
-        messages: [{ role: "system", content: buildAgentSystemPrompt() }, ...parsed.data.messages],
-      }),
-      signal: request.signal,
-    });
+    ({ upstream, marker } = await openLlmStream(parsed.data.messages, request.signal));
   } catch {
     return NextResponse.json({ error: "Không kết nối được nhà cung cấp LLM." }, { status: 502 });
   }
@@ -83,28 +54,10 @@ export async function POST(request: Request) {
           const { done, value } = await reader.read();
           if (done) break;
           buffer += decoder.decode(value, { stream: true });
-          const lines = buffer.split("\n");
-          buffer = lines.pop() ?? "";
-
-          for (const line of lines) {
-            const raw = line.trim();
-            if (!raw.startsWith("data:")) continue;
-            const data = raw.slice(5).trim();
-            if (!data || data === "[DONE]") continue;
-            try {
-              const json = JSON.parse(data) as {
-                choices?: Array<{ delta?: { content?: string } }>;
-                error?: { message?: string };
-              };
-              if (json.error) {
-                send({ error: json.error.message ?? "LLM lỗi" });
-                controller.close();
-                return;
-              }
-              const delta = json.choices?.[0]?.delta?.content;
-              if (delta) send({ delta });
-            } catch {}
-          }
+          const { deltas, rest, done: sseDone } = parseSseDeltas(buffer);
+          buffer = rest;
+          for (const delta of deltas) send({ delta: sanitizeOutput(delta, marker) });
+          if (sseDone) break;
         }
         send({ done: true });
       } catch (error) {

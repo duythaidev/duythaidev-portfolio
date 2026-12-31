@@ -24,6 +24,9 @@ export function AgentChat({ locale }: { locale: Locale }) {
   const endRef = useRef<HTMLDivElement>(null);
   const speechTimer = useRef<number | null>(null);
   const touchedRef = useRef(false);
+  const audioElRef = useRef<HTMLAudioElement | null>(null);
+  const audioQueueRef = useRef<string[]>([]);
+  const playingRef = useRef(false);
 
   useEffect(() => {
     endRef.current?.scrollIntoView({ behavior: "smooth", block: "end" });
@@ -36,6 +39,25 @@ export function AgentChat({ locale }: { locale: Locale }) {
     return () => window.clearTimeout(id);
   }, []);
 
+  useEffect(() => {
+    if (!open) return;
+    setGesture("wave");
+    const id = window.setTimeout(() => setGesture("idle"), 3000);
+    return () => window.clearTimeout(id);
+  }, [open]);
+
+  const clearAudioQueue = useCallback(() => {
+    for (const url of audioQueueRef.current) URL.revokeObjectURL(url);
+    audioQueueRef.current = [];
+    playingRef.current = false;
+    const audio = audioElRef.current;
+    if (audio) {
+      audio.pause();
+      audio.onended = null;
+      audio.src = "";
+    }
+  }, []);
+
   useEffect(
     () => () => {
       abortRef.current?.abort();
@@ -43,16 +65,48 @@ export function AgentChat({ locale }: { locale: Locale }) {
         window.speechSynthesis.cancel();
       }
       if (speechTimer.current) window.clearTimeout(speechTimer.current);
+      clearAudioQueue();
     },
-    [],
+    [clearAudioQueue],
   );
 
-  useEffect(() => {
-    if (!open) return;
-    setGesture("wave");
-    const id = window.setTimeout(() => setGesture("idle"), 3000);
-    return () => window.clearTimeout(id);
-  }, [open]);
+  const playNextAudio = useCallback(() => {
+    const audio = audioElRef.current;
+    const next = audioQueueRef.current.shift();
+    if (!audio || !next) {
+      playingRef.current = false;
+      setSpeaking(false);
+      return;
+    }
+    playingRef.current = true;
+    setSpeaking(true);
+    audio.src = next;
+    audio.onended = () => {
+      URL.revokeObjectURL(next);
+      playNextAudio();
+    };
+    audio.play().catch(() => {
+      URL.revokeObjectURL(next);
+      playNextAudio();
+    });
+  }, []);
+
+  const enqueueAudio = useCallback(
+    (base64: string) => {
+      try {
+        const binary = atob(base64);
+        const bytes = new Uint8Array(binary.length);
+        for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+        const url = URL.createObjectURL(new Blob([bytes], { type: "audio/mpeg" }));
+        audioQueueRef.current.push(url);
+        if (!audioElRef.current) audioElRef.current = new Audio();
+        if (!playingRef.current) playNextAudio();
+      } catch {
+        // Ignore malformed audio frames; text answer still displays.
+      }
+    },
+    [playNextAudio],
+  );
 
   const stopSpeech = useCallback(() => {
     if (typeof window !== "undefined" && "speechSynthesis" in window) {
@@ -62,8 +116,9 @@ export function AgentChat({ locale }: { locale: Locale }) {
       window.clearTimeout(speechTimer.current);
       speechTimer.current = null;
     }
+    clearAudioQueue();
     setSpeaking(false);
-  }, []);
+  }, [clearAudioQueue]);
 
   const speak = useCallback(
     (raw: string) => {
@@ -128,7 +183,7 @@ export function AgentChat({ locale }: { locale: Locale }) {
     let finalText = "";
 
     try {
-      const res = await fetch("/api/chat", {
+      const res = await fetch("/api/voice", {
         method: "POST",
         headers: { "content-type": "application/json" },
         body: JSON.stringify({ messages: history.slice(-12) }),
@@ -144,10 +199,12 @@ export function AgentChat({ locale }: { locale: Locale }) {
       const decoder = new TextDecoder();
       let buffer = "";
       let text = "";
+      let ttsFailed = false;
+      let done = false;
 
       while (true) {
-        const { done, value } = await reader.read();
-        if (done) break;
+        const { done: streamDone, value } = await reader.read();
+        if (streamDone) break;
         buffer += decoder.decode(value, { stream: true });
         const lines = buffer.split("\n");
         buffer = lines.pop() ?? "";
@@ -155,7 +212,14 @@ export function AgentChat({ locale }: { locale: Locale }) {
         for (const line of lines) {
           const raw = line.trim();
           if (!raw.startsWith("data:")) continue;
-          let data: { delta?: string; done?: boolean; error?: string };
+          let data: {
+            delta?: string;
+            audio?: string;
+            done?: boolean;
+            ttsFailed?: boolean;
+            fallback?: string;
+            error?: string;
+          };
           try {
             data = JSON.parse(raw.slice(5).trim());
           } catch {
@@ -172,10 +236,14 @@ export function AgentChat({ locale }: { locale: Locale }) {
               ),
             );
           }
+          if (data.audio && !controller.signal.aborted) enqueueAudio(data.audio);
+          if (data.ttsFailed) ttsFailed = true;
+          if (data.done) done = true;
         }
       }
 
-      if (finalText.trim() && !controller.signal.aborted) speak(finalText);
+      if (!done) ttsFailed = true;
+      if (ttsFailed && finalText.trim() && !controller.signal.aborted) speak(finalText);
     } catch (err) {
       if (!controller.signal.aborted) {
         const message = err instanceof Error ? err.message : t.streamError;
