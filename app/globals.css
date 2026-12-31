@@ -2,7 +2,7 @@
 @import "tw-animate-css";
 
 /* ============================================================
-   Aeline design system — light canvas, lime accent, tight type
+   Portfolio design system: light canvas, lime accent, tight type
    ============================================================ */
 
 @font-face {
@@ -215,7 +215,7 @@ section[id] {
 
 /* ---------- marquee ---------- */
 
-@keyframes aeline-marquee {
+@keyframes folio-marquee {
   from {
     transform: translateX(0);
   }
@@ -227,7 +227,7 @@ section[id] {
 .marquee-track {
   display: flex;
   width: max-content;
-  animation: aeline-marquee var(--marquee-duration, 40s) linear infinite;
+  animation: folio-marquee var(--marquee-duration, 40s) linear infinite;
 }
 
 .marquee-mask {
@@ -272,17 +272,17 @@ section[id] {
 }
 
 /* ============================================================
-   Fidelity layer — ported from aeline-clone (hero arc, bento,
+   Fidelity layer: hero arc, bento,
    services accordion, expertise shell)
    ============================================================ */
 
 /* ---------- hero ---------- */
 
-.aeline-hero {
+.folio-hero {
   padding: 0.75rem 0.75rem 0;
 }
 
-.aeline-hero-panel {
+.folio-hero-panel {
   position: relative;
   overflow: clip;
   border-radius: 1.5rem;
@@ -290,7 +290,7 @@ section[id] {
   background: #1f7fc4;
 }
 
-.aeline-hero-bg {
+.folio-hero-bg {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -299,7 +299,7 @@ section[id] {
   pointer-events: none;
 }
 
-.aeline-hero-inner {
+.folio-hero-inner {
   position: relative;
   z-index: 3;
   display: flex;
@@ -309,7 +309,7 @@ section[id] {
   text-align: center;
 }
 
-.aeline-hero h1 {
+.folio-hero h1 {
   max-width: 44rem;
   font-size: clamp(2.3rem, 5.6vw, 3.75rem);
   font-weight: 500;
@@ -318,7 +318,7 @@ section[id] {
   color: #fff;
 }
 
-.aeline-hero-sub {
+.folio-hero-sub {
   margin-top: 1.5rem;
   max-width: 32rem;
   font-size: 0.9375rem;
@@ -326,7 +326,7 @@ section[id] {
   color: rgba(255, 255, 255, 0.86);
 }
 
-.aeline-hero-actions {
+.folio-hero-actions {
   margin-top: 2rem;
   display: flex;
   flex-wrap: wrap;
@@ -335,12 +335,12 @@ section[id] {
   gap: 0.75rem;
 }
 
-.aeline-hero-spacer {
+.folio-hero-spacer {
   width: 100%;
   height: 4rem;
 }
 
-.aeline-hero-arc {
+.folio-hero-arc {
   position: relative;
   z-index: 2;
   width: 100%;
@@ -351,7 +351,7 @@ section[id] {
   justify-content: center;
 }
 
-.aeline-hero-stage {
+.folio-hero-stage {
   position: absolute;
   width: 100%;
   height: 80rem;
@@ -362,7 +362,7 @@ section[id] {
   transform: translateY(10%) translateZ(-20rem) rotateX(-77deg);
 }
 
-.aeline-hero-group {
+.folio-hero-group {
   position: absolute;
   inset: 0;
   transform-style: preserve-3d;
@@ -371,19 +371,19 @@ section[id] {
   justify-content: center;
 }
 
-.aeline-hero-group[data-hero-group="first"] {
+.folio-hero-group[data-hero-group="first"] {
   transform: rotate(-15deg) translateZ(1px);
 }
 
-.aeline-hero-group[data-hero-group="second"] {
+.folio-hero-group[data-hero-group="second"] {
   transform: rotate(-30deg) translateZ(1px);
 }
 
-.aeline-hero-group[data-hero-group="third"] {
+.folio-hero-group[data-hero-group="third"] {
   transform: rotate(0deg) translateZ(1px);
 }
 
-.aeline-hero-card {
+.folio-hero-card {
   position: absolute;
   top: 0;
   width: 8rem;
@@ -393,29 +393,29 @@ section[id] {
   transform: translateZ(-1px);
 }
 
-.aeline-hero-card.is-1 {
+.folio-hero-card.is-1 {
   transform: rotate(-45deg) translateZ(-1px);
 }
-.aeline-hero-card.is-2 {
+.folio-hero-card.is-2 {
   transform: rotate(-90deg) translateZ(-1px);
 }
-.aeline-hero-card.is-3 {
+.folio-hero-card.is-3 {
   transform: rotate(-135deg) translateZ(-1px);
 }
-.aeline-hero-card.is-4 {
+.folio-hero-card.is-4 {
   transform: rotate(-180deg) translateZ(-1px);
 }
-.aeline-hero-card.is-5 {
+.folio-hero-card.is-5 {
   transform: rotate(-225deg) translateZ(-1px);
 }
-.aeline-hero-card.is-6 {
+.folio-hero-card.is-6 {
   transform: rotate(-270deg) translateZ(-1px);
 }
-.aeline-hero-card.is-7 {
+.folio-hero-card.is-7 {
   transform: rotate(-315deg) translateZ(-1px);
 }
 
-.aeline-hero-card img {
+.folio-hero-card img {
   display: block;
   width: 100%;
   aspect-ratio: 16 / 10;
@@ -426,12 +426,12 @@ section[id] {
   transform: rotateX(90deg);
 }
 
-.aeline-hero-arc-spacer {
+.folio-hero-arc-spacer {
   width: 100%;
   height: 6rem;
 }
 
-.aeline-hero-rating {
+.folio-hero-rating {
   position: relative;
   z-index: 3;
   display: flex;
@@ -443,7 +443,7 @@ section[id] {
   font-size: 0.875rem;
 }
 
-.aeline-hero-stars {
+.folio-hero-stars {
   display: flex;
   align-items: center;
   gap: 0.25rem;
@@ -457,14 +457,14 @@ section[id] {
 
 /* ---------- about bento ---------- */
 
-.aeline-about-grid {
+.folio-about-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   grid-template-rows: auto auto;
   gap: 1rem;
 }
 
-.aeline-about-card {
+.folio-about-card {
   position: relative;
   display: flex;
   flex-direction: column;
@@ -474,41 +474,41 @@ section[id] {
   padding: 2rem;
 }
 
-.aeline-about-photo {
+.folio-about-photo {
   grid-row: 1 / span 2;
   min-height: 26rem;
   background: #1f7fc4;
   color: #fff;
 }
 
-.aeline-about-commit {
+.folio-about-commit {
   grid-row: 1 / span 2;
   min-height: 26rem;
   background: #f2f2f2;
 }
 
-.aeline-about-products {
+.folio-about-products {
   grid-column: 3;
   grid-row: 1;
   align-self: start;
   background: #d6fd70;
 }
 
-.aeline-about-users {
+.folio-about-users {
   grid-column: 3;
   grid-row: 2;
   background: #050505;
   color: #fff;
 }
 
-.aeline-about-number {
+.folio-about-number {
   font-size: clamp(2.75rem, 5vw, 3.75rem);
   font-weight: 500;
   line-height: 1;
   letter-spacing: -0.06em;
 }
 
-.aeline-about-label {
+.folio-about-label {
   font-family: var(--font-mono), monospace;
   font-size: 0.6875rem;
   font-weight: 500;
@@ -518,7 +518,7 @@ section[id] {
 
 /* ---------- services ---------- */
 
-.aeline-services-wrap {
+.folio-services-wrap {
   display: flex;
   gap: 0.75rem;
   padding: 0.75rem;
@@ -526,7 +526,7 @@ section[id] {
   background: #f2f2f2;
 }
 
-.aeline-service-card {
+.folio-service-card {
   display: flex;
   flex: 1 1 0;
   gap: 1.25rem;
@@ -540,11 +540,11 @@ section[id] {
   outline: none;
 }
 
-.aeline-service-card.is-expanded {
+.folio-service-card.is-expanded {
   flex-grow: 2.6;
 }
 
-.aeline-service-body {
+.folio-service-body {
   display: flex;
   flex: 1 1 auto;
   flex-direction: column;
@@ -554,7 +554,7 @@ section[id] {
   max-width: 15rem;
 }
 
-.aeline-service-icon {
+.folio-service-icon {
   display: grid;
   place-items: center;
   width: 2.25rem;
@@ -564,21 +564,21 @@ section[id] {
   color: #050505;
 }
 
-.aeline-service-title {
+.folio-service-title {
   font-size: 1.25rem;
   font-weight: 500;
   letter-spacing: -0.03em;
   line-height: 1.25;
 }
 
-.aeline-service-text {
+.folio-service-text {
   margin-top: 0.5rem;
   font-size: 0.9375rem;
   line-height: 1.5;
   color: #585858;
 }
 
-.aeline-service-media {
+.folio-service-media {
   position: relative;
   flex: 0 0 0;
   min-width: 0;
@@ -590,12 +590,12 @@ section[id] {
     opacity 0.35s ease;
 }
 
-.aeline-service-card.is-expanded .aeline-service-media {
+.folio-service-card.is-expanded .folio-service-media {
   flex: 1 1 0;
   opacity: 1;
 }
 
-.aeline-service-media img {
+.folio-service-media img {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -605,7 +605,7 @@ section[id] {
 
 /* ---------- expertise shell ---------- */
 
-.aeline-expertise-wrap {
+.folio-expertise-wrap {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 0.5rem;
@@ -614,14 +614,14 @@ section[id] {
   background: #f7f7f7;
 }
 
-.aeline-expertise-card {
+.folio-expertise-card {
   overflow: clip;
   border-radius: 2rem;
   background: #fff;
   padding: 0.5rem;
 }
 
-.aeline-expertise-visual {
+.folio-expertise-visual {
   display: grid;
   place-items: center;
   height: 15.5rem;
@@ -632,7 +632,7 @@ section[id] {
 
 /* ---------- stack ---------- */
 
-.aeline-stack-wrap {
+.folio-stack-wrap {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 0.5rem;
@@ -641,7 +641,7 @@ section[id] {
   background: #f7f7f7;
 }
 
-.aeline-stack-card {
+.folio-stack-card {
   display: flex;
   min-height: 12.5rem;
   flex-direction: column;
@@ -653,15 +653,15 @@ section[id] {
 
 /* ---------- testimonials ---------- */
 
-.aeline-testimonial-swiper {
+.folio-testimonial-swiper {
   overflow: hidden;
 }
 
-.aeline-testimonial-swiper .swiper-slide {
+.folio-testimonial-swiper .swiper-slide {
   height: auto;
 }
 
-.aeline-testimonial-card {
+.folio-testimonial-card {
   position: relative;
   display: flex;
   flex-direction: column;
@@ -673,7 +673,7 @@ section[id] {
   color: #fff;
 }
 
-.aeline-testimonial-photo {
+.folio-testimonial-photo {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -682,7 +682,7 @@ section[id] {
   opacity: 0.55;
 }
 
-.aeline-testimonial-shade {
+.folio-testimonial-shade {
   position: absolute;
   inset: 0;
   background: linear-gradient(to top, #000 8%, rgba(0, 0, 0, 0.55) 55%, rgba(0, 0, 0, 0.1));
@@ -690,7 +690,7 @@ section[id] {
 
 /* ---------- navbar (base: absolute, centred mono links, lime pill) ---------- */
 
-.aeline-nav {
+.folio-nav {
   position: absolute;
   inset: 0.75rem 0 auto;
   z-index: 90;
@@ -698,7 +698,7 @@ section[id] {
 }
 
 /* Subpages (blog) sit on white, so the transparent hero navbar needs a solid skin. */
-.aeline-nav.is-solid {
+.folio-nav.is-solid {
   inset: 0 0 auto;
   background: rgba(255, 255, 255, 0.86);
   backdrop-filter: blur(14px);
@@ -706,19 +706,19 @@ section[id] {
   border-bottom: 1px solid #efeff2;
 }
 
-.aeline-nav.is-solid .aeline-nav-logo {
+.folio-nav.is-solid .folio-nav-logo {
   color: #050505;
 }
 
-.aeline-nav.is-solid .aeline-nav-link {
+.folio-nav.is-solid .folio-nav-link {
   color: rgba(5, 5, 5, 0.72);
 }
 
-.aeline-nav.is-solid .aeline-nav-link:hover {
+.folio-nav.is-solid .folio-nav-link:hover {
   color: #050505;
 }
 
-.aeline-nav-inner {
+.folio-nav-inner {
   display: grid;
   grid-template-columns: 1fr auto 1fr;
   align-items: center;
@@ -727,7 +727,7 @@ section[id] {
   margin-inline: auto;
 }
 
-.aeline-nav-logo {
+.folio-nav-logo {
   display: inline-flex;
   align-items: center;
   gap: 0.625rem;
@@ -736,18 +736,18 @@ section[id] {
   transition: opacity 0.2s ease;
 }
 
-.aeline-nav-logo:hover {
+.folio-nav-logo:hover {
   opacity: 0.86;
 }
 
-.aeline-nav-links {
+.folio-nav-links {
   display: flex;
   align-items: center;
   gap: 0.25rem;
   justify-self: center;
 }
 
-.aeline-nav-link {
+.folio-nav-link {
   display: inline-flex;
   align-items: center;
   gap: 0.4375rem;
@@ -764,11 +764,11 @@ section[id] {
     background-color 0.2s ease;
 }
 
-.aeline-nav-link:hover {
+.folio-nav-link:hover {
   color: #fff;
 }
 
-.aeline-nav-chevron {
+.folio-nav-chevron {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -776,13 +776,13 @@ section[id] {
   height: 0.375rem;
 }
 
-.aeline-nav-dd {
+.folio-nav-dd {
   position: relative;
   display: flex;
   align-items: center;
 }
 
-.aeline-nav-dd-panel {
+.folio-nav-dd-panel {
   position: absolute;
   top: calc(100% + 0.375rem);
   left: 50%;
@@ -794,7 +794,7 @@ section[id] {
   border-radius: 1.5rem;
 }
 
-.aeline-nav-dd-content {
+.folio-nav-dd-content {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 0.5rem;
@@ -804,13 +804,13 @@ section[id] {
   box-shadow: 0 24px 60px rgba(5, 5, 5, 0.16);
 }
 
-.aeline-nav-dd-col {
+.folio-nav-dd-col {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
 }
 
-.aeline-nav-dd-title {
+.folio-nav-dd-title {
   padding: 0.5rem 0.75rem 0.375rem;
   font-family: var(--font-mono), monospace;
   font-size: 0.5625rem;
@@ -819,7 +819,7 @@ section[id] {
   color: #a0a0a0;
 }
 
-.aeline-nav-dd-link {
+.folio-nav-dd-link {
   width: 100%;
   padding: 0.625rem 0.75rem;
   border-radius: 0.5rem;
@@ -833,12 +833,12 @@ section[id] {
     background-color 0.2s ease;
 }
 
-.aeline-nav-dd-link:hover {
+.folio-nav-dd-link:hover {
   opacity: 1;
   background: #f4f4f4;
 }
 
-.aeline-nav-actions {
+.folio-nav-actions {
   display: flex;
   align-items: center;
   gap: 1rem;
@@ -846,7 +846,7 @@ section[id] {
   justify-self: end;
 }
 
-.aeline-nav-cta {
+.folio-nav-cta {
   display: inline-flex;
   align-items: center;
   padding: 0.8125rem 1.25rem;
@@ -862,11 +862,11 @@ section[id] {
   transition: background-color 0.25s ease;
 }
 
-.aeline-nav-cta:hover {
+.folio-nav-cta:hover {
   background: #c9f556;
 }
 
-.aeline-lang-switch {
+.folio-lang-switch {
   display: inline-flex;
   align-items: center;
   gap: 0.25rem;
@@ -876,7 +876,7 @@ section[id] {
   background: rgba(255, 255, 255, 0.7);
 }
 
-.aeline-lang-opt {
+.folio-lang-opt {
   padding: 0.35rem 0.55rem;
   border-radius: 999px;
   font-family: var(--font-mono), monospace;
@@ -889,16 +889,16 @@ section[id] {
     color 0.2s ease;
 }
 
-.aeline-lang-opt:hover {
+.folio-lang-opt:hover {
   color: #050505;
 }
 
-.aeline-lang-opt.is-active {
+.folio-lang-opt.is-active {
   background: #050505;
   color: #d6fd70;
 }
 
-.aeline-menu-btn {
+.folio-menu-btn {
   display: none;
   position: relative;
   width: 2.5rem;
@@ -907,12 +907,12 @@ section[id] {
   background: #fff;
 }
 
-.aeline-menu-lines {
+.folio-menu-lines {
   position: absolute;
   inset: 0;
 }
 
-.aeline-menu-line {
+.folio-menu-line {
   position: absolute;
   inset: 0 15%;
   height: 5.5%;
@@ -922,7 +922,7 @@ section[id] {
   transform-origin: 50%;
 }
 
-.aeline-nav-mobile {
+.folio-nav-mobile {
   position: absolute;
   top: calc(100% + 0.5rem);
   right: 1.5rem;
@@ -940,7 +940,7 @@ section[id] {
   box-shadow: 0 24px 60px rgba(5, 5, 5, 0.14);
 }
 
-.aeline-nav-mobile-link {
+.folio-nav-mobile-link {
   width: 100%;
   padding: 0.5rem 0;
   text-align: right;
@@ -952,28 +952,28 @@ section[id] {
 }
 
 @media (min-width: 768px) {
-  .aeline-nav {
+  .folio-nav {
     padding: 1.25rem 3.25rem;
   }
 }
 
 @media (max-width: 767px) {
-  .aeline-nav-links {
+  .folio-nav-links {
     display: none;
   }
 
-  .aeline-menu-btn {
+  .folio-menu-btn {
     display: block;
   }
 
-  .aeline-nav-cta {
+  .folio-nav-cta {
     padding: 0.6875rem 1rem;
   }
 }
 
 /* ---------- projects (base blog-card geometry: square, blur, gradient) ---------- */
 
-.aeline-filters {
+.folio-filters {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -981,7 +981,7 @@ section[id] {
   margin-top: 2.5rem;
 }
 
-.aeline-filter {
+.folio-filter {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
@@ -999,34 +999,34 @@ section[id] {
     color 0.2s ease;
 }
 
-.aeline-filter:hover {
+.folio-filter:hover {
   border-color: #050505;
   color: #050505;
 }
 
-.aeline-filter.is-active {
+.folio-filter.is-active {
   background: #050505;
   border-color: #050505;
   color: #fff;
 }
 
-.aeline-filter-count {
+.folio-filter-count {
   color: #a0a0a0;
   font-variant-numeric: tabular-nums;
 }
 
-.aeline-filter.is-active .aeline-filter-count {
+.folio-filter.is-active .folio-filter-count {
   color: rgba(255, 255, 255, 0.5);
 }
 
-.aeline-work-grid {
+.folio-work-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 1.25rem;
   margin-top: 1.75rem;
 }
 
-.aeline-work-card {
+.folio-work-card {
   position: relative;
   display: flex;
   flex-direction: column;
@@ -1042,13 +1042,13 @@ section[id] {
     box-shadow 0.5s ease;
 }
 
-.aeline-work-card:hover {
+.folio-work-card:hover {
   border-color: #050505;
   transform: translateY(-4px);
   box-shadow: 0 18px 40px rgba(5, 5, 5, 0.08);
 }
 
-.aeline-work-media {
+.folio-work-media {
   position: relative;
   aspect-ratio: 16 / 10;
   overflow: clip;
@@ -1056,7 +1056,7 @@ section[id] {
   border-bottom: 1px solid #efeff2;
 }
 
-.aeline-work-img {
+.folio-work-img {
   display: block;
   width: 100%;
   height: 100%;
@@ -1065,11 +1065,11 @@ section[id] {
   transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.aeline-work-card:hover .aeline-work-img {
+.folio-work-card:hover .folio-work-img {
   transform: scale(1.05);
 }
 
-.aeline-work-badge {
+.folio-work-badge {
   position: absolute;
   top: 0.875rem;
   left: 0.875rem;
@@ -1083,7 +1083,7 @@ section[id] {
   text-transform: uppercase;
 }
 
-.aeline-work-body {
+.folio-work-body {
   display: flex;
   flex: 1;
   align-items: flex-start;
@@ -1092,21 +1092,21 @@ section[id] {
   padding: 1.25rem 1.25rem 1.5rem;
 }
 
-.aeline-work-title {
+.folio-work-title {
   font-size: 1.25rem;
   font-weight: 500;
   letter-spacing: -0.03em;
   line-height: 1.25;
 }
 
-.aeline-work-desc {
+.folio-work-desc {
   margin-top: 0.5rem;
   font-size: 0.84375rem;
   line-height: 1.55;
   color: #585858;
 }
 
-.aeline-work-arrow {
+.folio-work-arrow {
   display: grid;
   flex-shrink: 0;
   place-items: center;
@@ -1121,7 +1121,7 @@ section[id] {
     transform 0.3s ease;
 }
 
-.aeline-work-card:hover .aeline-work-arrow {
+.folio-work-card:hover .folio-work-arrow {
   border-color: #d6fd70;
   background: #d6fd70;
   transform: translate(2px, -2px);
@@ -1130,102 +1130,102 @@ section[id] {
 /* ---------- responsive ---------- */
 
 @media (max-width: 1023px) {
-  .aeline-work-grid {
+  .folio-work-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
 @media (max-width: 767px) {
-  .aeline-work-grid {
+  .folio-work-grid {
     grid-template-columns: minmax(0, 1fr);
     gap: 1rem;
   }
 
-  .aeline-work-card {
+  .folio-work-card {
     border-radius: 1.25rem;
   }
 
-  .aeline-work-body {
+  .folio-work-body {
     padding: 1rem 1rem 1.25rem;
   }
 
-  .aeline-work-title {
+  .folio-work-title {
     font-size: 1.0625rem;
   }
 }
 
 @media (max-width: 1023px) {
-  .aeline-about-grid {
+  .folio-about-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .aeline-about-photo,
-  .aeline-about-commit {
+  .folio-about-photo,
+  .folio-about-commit {
     grid-row: auto;
     min-height: 20rem;
   }
 
-  .aeline-about-products,
-  .aeline-about-users {
+  .folio-about-products,
+  .folio-about-users {
     grid-column: auto;
     grid-row: auto;
   }
 
-  .aeline-services-wrap {
+  .folio-services-wrap {
     flex-direction: column;
   }
 
-  .aeline-service-card,
-  .aeline-service-card.is-expanded {
+  .folio-service-card,
+  .folio-service-card.is-expanded {
     flex: 0 0 auto;
     flex-direction: column-reverse;
     min-height: 0;
   }
 
-  .aeline-service-media,
-  .aeline-service-card.is-expanded .aeline-service-media {
+  .folio-service-media,
+  .folio-service-card.is-expanded .folio-service-media {
     flex: none;
     height: 12rem;
     opacity: 1;
   }
 
-  .aeline-service-body {
+  .folio-service-body {
     max-width: none;
   }
 }
 
 @media (max-width: 767px) {
-  .aeline-hero-inner {
+  .folio-hero-inner {
     padding-top: 7rem;
   }
 
-  .aeline-hero-stage {
+  .folio-hero-stage {
     transform: translateY(6%) translateZ(-16rem) rotateX(-77deg) scale(0.82);
   }
 
-  .aeline-hero-arc-spacer {
+  .folio-hero-arc-spacer {
     height: 4rem;
   }
 
-  .aeline-about-grid,
-  .aeline-expertise-wrap,
-  .aeline-stack-wrap {
+  .folio-about-grid,
+  .folio-expertise-wrap,
+  .folio-stack-wrap {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .aeline-about-card {
+  .folio-about-card {
     min-height: 16rem;
     padding: 1.5rem;
   }
 
-  .aeline-about-photo,
-  .aeline-about-commit {
+  .folio-about-photo,
+  .folio-about-commit {
     min-height: 18rem;
   }
 }
 
 /* ============================================================
-   Motion parity — arrow button sweep, orbit cards, card timelines
+   Motion parity: arrow button sweep, orbit cards, card timelines
    ============================================================ */
 
 /* ArrowButton: fill layer sweeps in from the right on hover (IX2 a-38/a-71). */
@@ -1244,7 +1244,7 @@ section[id] {
 
 /* Expertise: the orbit pills sit on the rings and drift outside the panel,
    exactly like the reference where the card clips nothing. */
-.aeline-expertise-visual {
+.folio-expertise-visual {
   overflow: visible;
 }
 

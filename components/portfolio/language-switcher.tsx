@@ -16,14 +16,14 @@ export function LanguageSwitcher({ locale, ariaLabel }: { locale: Locale; ariaLa
   };
 
   return (
-    <div className="aeline-lang-switch" role="group" aria-label={ariaLabel}>
+    <div className="folio-lang-switch" role="group" aria-label={ariaLabel}>
       {(["en", "vi"] as const).map((code) => (
         <a
           key={code}
           href={hrefFor(code)}
           data-nav-item
           aria-current={locale === code ? "true" : undefined}
-          className={cn("aeline-lang-opt", locale === code && "is-active")}
+          className={cn("folio-lang-opt", locale === code && "is-active")}
         >
           {code.toUpperCase()}
         </a>

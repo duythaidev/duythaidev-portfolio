@@ -4,7 +4,7 @@ Stack: Next.js 16 App Router, TypeScript, Tailwind v4, Biome 2.6, Husky + lint-s
 
 ## Không viết comment giải thích code
 
-- Không có comment `//` hay `/** */` trong `app/`, `lib/`, `data/`, `components/aeline/`, `components/blog/`, `components/seo/`, `middleware.ts`.
+- Không có comment `//` hay `/** */` trong `app/`, `lib/`, `data/`, `components/portfolio/`, `components/blog/`, `components/seo/`, `middleware.ts`.
 - Chỉ dùng `// biome-ignore` khi thật sự cần tắt một rule.
 - `npm run lint` chạy `scripts/check-comments.mjs` để chặn comment.
 

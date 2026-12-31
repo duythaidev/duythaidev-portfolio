@@ -55,8 +55,8 @@ export function About({ locale }: { locale: Locale }) {
           {about.body}
         </p>
 
-        <div className="aeline-about-grid mt-12">
-          <article data-reveal="scale" className="aeline-about-card aeline-about-photo">
+        <div className="folio-about-grid mt-12">
+          <article data-reveal="scale" className="folio-about-card folio-about-photo">
             <img
               src="/profile.webp"
               alt=""
@@ -66,7 +66,7 @@ export function About({ locale }: { locale: Locale }) {
             <div className="absolute inset-0 bg-gradient-to-t from-[#0b2a45]/85 via-[#0b2a45]/20 to-transparent" />
 
             <div className="relative flex items-center justify-between">
-              <span className="aeline-about-label">duythaidev</span>
+              <span className="folio-about-label">duythaidev</span>
               <span className="grid size-10 place-items-center rounded-xl bg-white text-[#050505]">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
                   <path
@@ -78,7 +78,7 @@ export function About({ locale }: { locale: Locale }) {
             </div>
 
             <div className="relative">
-              <p className="aeline-about-number" data-count={y.n} data-suffix={y.suffix}>
+              <p className="folio-about-number" data-count={y.n} data-suffix={y.suffix}>
                 {years.value}
               </p>
               <p className="mt-3 max-w-[15rem] text-[0.8125rem] leading-relaxed text-white/80">
@@ -90,11 +90,11 @@ export function About({ locale }: { locale: Locale }) {
           <article
             data-reveal="scale"
             data-reveal-delay="0.06"
-            className="aeline-about-card aeline-about-commit"
+            className="folio-about-card folio-about-commit"
           >
             <div>
-              <p className="aeline-about-label text-[#8a8a8a]">{commitment.label}</p>
-              <p className="aeline-about-number mt-4" data-count={c.n} data-suffix={c.suffix}>
+              <p className="folio-about-label text-[#8a8a8a]">{commitment.label}</p>
+              <p className="folio-about-number mt-4" data-count={c.n} data-suffix={c.suffix}>
                 {commitment.value}
               </p>
             </div>
@@ -109,11 +109,11 @@ export function About({ locale }: { locale: Locale }) {
           <article
             data-reveal="scale"
             data-reveal-delay="0.12"
-            className="aeline-about-card aeline-about-products"
+            className="folio-about-card folio-about-products"
           >
             <div>
-              <p className="aeline-about-label text-[#050505]/55">{products.label}</p>
-              <p className="aeline-about-number mt-4" data-count={p.n} data-suffix={p.suffix}>
+              <p className="folio-about-label text-[#050505]/55">{products.label}</p>
+              <p className="folio-about-number mt-4" data-count={p.n} data-suffix={p.suffix}>
                 {products.value}
               </p>
             </div>
@@ -125,11 +125,11 @@ export function About({ locale }: { locale: Locale }) {
           <article
             data-reveal="scale"
             data-reveal-delay="0.18"
-            className="aeline-about-card aeline-about-users"
+            className="folio-about-card folio-about-users"
           >
-            <p className="aeline-about-label text-white/45">{users.label}</p>
+            <p className="folio-about-label text-white/45">{users.label}</p>
             <div className="flex items-end justify-between gap-4">
-              <p className="aeline-about-number" data-count={u.n} data-suffix={u.suffix}>
+              <p className="folio-about-number" data-count={u.n} data-suffix={u.suffix}>
                 {users.value}
               </p>
               <p className="max-w-[12rem] pb-1 text-[0.75rem] leading-relaxed text-white/60">

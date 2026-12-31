@@ -23,7 +23,6 @@ import {
   SiTypescript,
 } from "react-icons/si";
 import { AnimatedBeam } from "@/components/animated-beam";
-import { Icons } from "@/components/tech-stack-section";
 import type { Locale } from "@/lib/i18n/config";
 import { getContent } from "@/lib/i18n/content";
 import { getDictionary } from "@/lib/i18n/dictionaries";
@@ -147,7 +146,9 @@ export function TechStack({ locale }: { locale: Locale }) {
                     ref={hubRef}
                     className="grid size-16 place-items-center rounded-full bg-[#050505] shadow-[0_0_0_6px_rgba(214,253,112,0.3),0_0_34px_rgba(214,253,112,0.5)] md:size-20 [&_svg]:size-7 [&_svg]:fill-[#d6fd70]"
                   >
-                    <Icons.user />
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 3c1.66 0 3 1.34 3 3s-1.34 3-3 3-3-1.34-3-3 1.34-3 3-3zm0 14.2c-2.5 0-4.71-1.28-6-3.22.03-1.99 4-3.08 6-3.08 1.99 0 5.97 1.09 6 3.08-1.29 1.94-3.5 3.22-6 3.22z" />
+                    </svg>
                   </div>
                 </div>
 

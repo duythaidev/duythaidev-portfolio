@@ -38,7 +38,7 @@ const groups = [
 
 function Stars() {
   return (
-    <div className="aeline-hero-stars" aria-hidden="true">
+    <div className="folio-hero-stars" aria-hidden="true">
       {Array.from({ length: 5 }).map((_, i) => (
         <svg key={i} viewBox="0 0 16 16" width="15" height="15" fill="none">
           <path
@@ -56,28 +56,28 @@ export function Hero({ locale }: { locale: Locale }) {
   const t = getDictionary(locale).hero;
 
   return (
-    <section id="top" className="aeline-hero">
-      <div className="aeline-hero-panel">
+    <section id="top" className="folio-hero">
+      <div className="folio-hero-panel">
         <img
           src="/aeline/ai-hero.avif"
           alt=""
           aria-hidden="true"
           data-hero-bg
-          className="aeline-hero-bg"
+          className="folio-hero-bg"
         />
 
-        <div className="aeline-hero-inner">
+        <div className="folio-hero-inner">
           <h1 data-hero-split>
             {profile.headline[0]}
             <br />
             <span className="opacity-70">{profile.headline[1]}</span>
           </h1>
 
-          <p data-hero-fade className="aeline-hero-sub">
+          <p data-hero-fade className="folio-hero-sub">
             {profile.sub}
           </p>
 
-          <div data-hero-fade className="aeline-hero-actions">
+          <div data-hero-fade className="folio-hero-actions">
             <span data-hero-btn className="inline-flex">
               <ArrowButton href="#work" tone="ghost" showArrow={false}>
                 {t.viewWork}
@@ -91,20 +91,20 @@ export function Hero({ locale }: { locale: Locale }) {
           </div>
         </div>
 
-        <div className="aeline-hero-spacer" />
+        <div className="folio-hero-spacer" />
 
-        <div data-hero-visual className="aeline-hero-arc">
-          <div className="aeline-hero-stage">
+        <div data-hero-visual className="folio-hero-arc">
+          <div className="folio-hero-stage">
             {groups.map((cards, groupIndex) => (
               <div
                 key={groupIndex}
                 data-hero-group={["first", "second", "third"][groupIndex]}
-                className="aeline-hero-group"
+                className="folio-hero-group"
               >
                 {cards.map((card, i) => (
                   <div
                     key={`${card}-${i}`}
-                    className={i === 0 ? "aeline-hero-card" : `aeline-hero-card is-${i}`}
+                    className={i === 0 ? "folio-hero-card" : `folio-hero-card is-${i}`}
                   >
                     <img src={card} alt="" aria-hidden="true" />
                   </div>
@@ -114,9 +114,9 @@ export function Hero({ locale }: { locale: Locale }) {
           </div>
         </div>
 
-        <div className="aeline-hero-arc-spacer" />
+        <div className="folio-hero-arc-spacer" />
 
-        <div data-hero-fade className="aeline-hero-rating">
+        <div data-hero-fade className="folio-hero-rating">
           <p>{profile.trustLine.join(" / ")}</p>
           <Stars />
         </div>

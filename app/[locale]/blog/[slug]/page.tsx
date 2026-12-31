@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Footer } from "@/components/aeline/footer";
-import { AelineMotion } from "@/components/aeline/motion";
-import { Navbar } from "@/components/aeline/navbar";
 import { extractToc, PostBody, readingMinutes } from "@/components/blog/post-body";
 import { ShareButtons } from "@/components/blog/share-buttons";
+import { Footer } from "@/components/portfolio/footer";
+import { PortfolioMotion } from "@/components/portfolio/motion";
+import { Navbar } from "@/components/portfolio/navbar";
 import { JsonLd } from "@/components/seo/json-ld";
 import { getPost } from "@/lib/data-store";
 import { localeHref } from "@/lib/i18n/config";
@@ -49,7 +49,7 @@ export default async function PostPage({ params }: Props) {
 
   return (
     <>
-      <AelineMotion />
+      <PortfolioMotion />
       <Navbar solid locale={l} />
       <main className="min-h-screen bg-white pt-[76px]">
         <JsonLd

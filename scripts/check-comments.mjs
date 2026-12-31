@@ -2,7 +2,7 @@ import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 import ts from "typescript";
 
-const ROOTS = ["app", "lib", "data", "components/aeline", "components/blog", "components/seo"];
+const ROOTS = ["app", "lib", "data", "components/portfolio", "components/blog", "components/seo"];
 const FILES = ["middleware.ts"];
 const ALLOWED = /^\/\/\s*biome-ignore/;
 

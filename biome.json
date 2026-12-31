@@ -8,15 +8,7 @@
   },
   "files": {
     "ignoreUnknown": true,
-    "includes": [
-      "**",
-      "!public",
-      "!docs",
-      "!tsconfig.tsbuildinfo",
-      "!*.pdf",
-      "!aeline-clone",
-      "!.workbuddy-ai"
-    ]
+    "includes": ["**", "!public", "!docs", "!tsconfig.tsbuildinfo", "!*.pdf", "!.workbuddy-ai"]
   },
   "formatter": {
     "enabled": true,
@@ -88,7 +80,7 @@
       }
     },
     {
-      "includes": ["components/aeline/navbar.tsx"],
+      "includes": ["components/portfolio/navbar.tsx"],
       "linter": {
         "rules": {
           "a11y": {

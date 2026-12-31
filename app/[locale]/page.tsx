@@ -1,17 +1,17 @@
-import { About } from "@/components/aeline/about";
-import { AgentChat } from "@/components/aeline/agent-chat";
-import { Contact } from "@/components/aeline/contact";
-import { Experience } from "@/components/aeline/experience";
-import { Expertise } from "@/components/aeline/expertise";
-import { Footer } from "@/components/aeline/footer";
-import { Hero } from "@/components/aeline/hero";
-import { LogoLoop } from "@/components/aeline/logo-loop";
-import { AelineMotion } from "@/components/aeline/motion";
-import { Navbar } from "@/components/aeline/navbar";
-import { Projects } from "@/components/aeline/projects";
-import { Services } from "@/components/aeline/services";
-import { TechStack } from "@/components/aeline/tech-stack";
-import { Testimonials } from "@/components/aeline/testimonials";
+import { About } from "@/components/portfolio/about";
+import { AgentChat } from "@/components/portfolio/agent-chat";
+import { Contact } from "@/components/portfolio/contact";
+import { Experience } from "@/components/portfolio/experience";
+import { Expertise } from "@/components/portfolio/expertise";
+import { Footer } from "@/components/portfolio/footer";
+import { Hero } from "@/components/portfolio/hero";
+import { LogoLoop } from "@/components/portfolio/logo-loop";
+import { PortfolioMotion } from "@/components/portfolio/motion";
+import { Navbar } from "@/components/portfolio/navbar";
+import { Projects } from "@/components/portfolio/projects";
+import { Services } from "@/components/portfolio/services";
+import { TechStack } from "@/components/portfolio/tech-stack";
+import { Testimonials } from "@/components/portfolio/testimonials";
 import { JsonLd } from "@/components/seo/json-ld";
 import { getContent } from "@/lib/i18n/content";
 import { getDictionary } from "@/lib/i18n/dictionaries";
@@ -28,7 +28,7 @@ export default async function Page({ params }: Props) {
   return (
     <main className="min-h-screen bg-white">
       <JsonLd data={buildHomeJsonLd(locale, dict.meta.description, profile)} />
-      <AelineMotion />
+      <PortfolioMotion />
       <Navbar locale={locale} />
       <Hero locale={locale} />
       <LogoLoop locale={locale} />

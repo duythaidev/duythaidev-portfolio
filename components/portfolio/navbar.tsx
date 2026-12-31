@@ -153,31 +153,31 @@ export function Navbar({ solid = false, locale }: { solid?: boolean; locale: Loc
   }, [menuOpen]);
 
   return (
-    <header className={cn("aeline-nav", solid && "is-solid")}>
-      <div className="aeline-nav-inner">
-        <a href={l("/#top")} data-nav-item className="aeline-nav-logo" aria-label={t.homeAria}>
+    <header className={cn("folio-nav", solid && "is-solid")}>
+      <div className="folio-nav-inner">
+        <a href={l("/#top")} data-nav-item className="folio-nav-logo" aria-label={t.homeAria}>
           <Mark className="size-6" />
           <span className="text-[17px] font-medium tracking-[-0.03em]">duythaidev</span>
         </a>
 
-        <nav className="aeline-nav-links" aria-label={t.primaryAria}>
+        <nav className="folio-nav-links" aria-label={t.primaryAria}>
           {primary.map((link) => (
-            <a key={link.href} href={link.href} data-nav-item className="aeline-nav-link">
+            <a key={link.href} href={link.href} data-nav-item className="folio-nav-link">
               {link.label}
             </a>
           ))}
 
-          <div className="aeline-nav-dd" ref={ddWrap} onMouseLeave={() => setDdOpen(false)}>
+          <div className="folio-nav-dd" ref={ddWrap} onMouseLeave={() => setDdOpen(false)}>
             <button
               type="button"
               data-nav-item
-              className="aeline-nav-link"
+              className="folio-nav-link"
               aria-expanded={ddOpen}
               aria-haspopup="true"
               onClick={() => setDdOpen((v) => !v)}
             >
               {t.more}
-              <span className="aeline-nav-chevron" ref={chevron} aria-hidden="true">
+              <span className="folio-nav-chevron" ref={chevron} aria-hidden="true">
                 <svg viewBox="0 0 10 6" width="9" height="6" fill="none">
                   <path
                     d="M1 1l4 4 4-4"
@@ -190,16 +190,16 @@ export function Navbar({ solid = false, locale }: { solid?: boolean; locale: Loc
               </span>
             </button>
 
-            <div className="aeline-nav-dd-panel" ref={ddPanel}>
-              <div className="aeline-nav-dd-content">
+            <div className="folio-nav-dd-panel" ref={ddPanel}>
+              <div className="folio-nav-dd-content">
                 {more.map((col) => (
-                  <div key={col.title} className="aeline-nav-dd-col">
-                    <span className="aeline-nav-dd-title">{col.title}</span>
+                  <div key={col.title} className="folio-nav-dd-col">
+                    <span className="folio-nav-dd-title">{col.title}</span>
                     {col.items.map((it) => (
                       <a
                         key={it.label}
                         href={it.href}
-                        className="aeline-nav-dd-link"
+                        className="folio-nav-dd-link"
                         onClick={() => setDdOpen(false)}
                       >
                         {it.label}
@@ -212,35 +212,35 @@ export function Navbar({ solid = false, locale }: { solid?: boolean; locale: Loc
           </div>
         </nav>
 
-        <div className="aeline-nav-actions">
+        <div className="folio-nav-actions">
           <LanguageSwitcher locale={locale} ariaLabel={t.languageAria} />
-          <a href={l("/#contact")} data-nav-item className="aeline-nav-cta">
+          <a href={l("/#contact")} data-nav-item className="folio-nav-cta">
             {t.letsTalk}
           </a>
 
           <button
             type="button"
-            className={cn("aeline-menu-btn", menuOpen && "is-open")}
+            className={cn("folio-menu-btn", menuOpen && "is-open")}
             onClick={() => setMenuOpen((v) => !v)}
             aria-expanded={menuOpen}
             aria-label={menuOpen ? t.closeMenu : t.openMenu}
           >
-            <span className="aeline-menu-lines">
-              <span className="aeline-menu-line is-first" ref={line1} />
-              <span className="aeline-menu-line is-second" ref={line2} />
-              <span className="aeline-menu-line is-third" ref={line3} />
+            <span className="folio-menu-lines">
+              <span className="folio-menu-line is-first" ref={line1} />
+              <span className="folio-menu-line is-second" ref={line2} />
+              <span className="folio-menu-line is-third" ref={line3} />
             </span>
           </button>
         </div>
       </div>
 
       {menuOpen && (
-        <div className="aeline-nav-mobile" ref={menuPanel}>
+        <div className="folio-nav-mobile" ref={menuPanel}>
           {primary.map((link) => (
             <a
               key={link.href}
               href={link.href}
-              className="aeline-nav-mobile-link"
+              className="folio-nav-mobile-link"
               onClick={() => setMenuOpen(false)}
             >
               {link.label}
@@ -248,14 +248,14 @@ export function Navbar({ solid = false, locale }: { solid?: boolean; locale: Loc
           ))}
           <a
             href={l("/#experience")}
-            className="aeline-nav-mobile-link"
+            className="folio-nav-mobile-link"
             onClick={() => setMenuOpen(false)}
           >
             {t.career}
           </a>
           <a
             href={l("/#contact")}
-            className="aeline-nav-mobile-link"
+            className="folio-nav-mobile-link"
             onClick={() => setMenuOpen(false)}
           >
             {t.contact}

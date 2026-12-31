@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Footer } from "@/components/aeline/footer";
-import { AelineMotion } from "@/components/aeline/motion";
-import { Navbar } from "@/components/aeline/navbar";
 import { readingMinutes } from "@/components/blog/post-body";
+import { Footer } from "@/components/portfolio/footer";
+import { PortfolioMotion } from "@/components/portfolio/motion";
+import { Navbar } from "@/components/portfolio/navbar";
 import { JsonLd } from "@/components/seo/json-ld";
 import { localeHref } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/dictionaries";
@@ -62,7 +62,7 @@ export default async function BlogPage({ params, searchParams: searchParamsPromi
   return (
     <>
       <JsonLd data={buildBlogJsonLd(locale, getDictionary(locale), all)} />
-      <AelineMotion />
+      <PortfolioMotion />
       <Navbar solid locale={locale} />
       <main className="min-h-screen bg-white pt-[76px]">
         <div className="shell section-y">

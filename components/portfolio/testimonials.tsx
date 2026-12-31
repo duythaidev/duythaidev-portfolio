@@ -70,19 +70,19 @@ export function Testimonials({ locale }: { locale: Locale }) {
               768: { slidesPerView: 2 },
               1024: { slidesPerView: 3 },
             }}
-            className="aeline-testimonial-swiper"
+            className="folio-testimonial-swiper"
           >
             {testimonials.map((t, i) => (
               <SwiperSlide key={t.name}>
-                <article className="aeline-testimonial-card">
+                <article className="folio-testimonial-card">
                   <img
                     src={portraits[i % portraits.length]}
                     alt=""
                     aria-hidden="true"
                     loading="lazy"
-                    className="aeline-testimonial-photo"
+                    className="folio-testimonial-photo"
                   />
-                  <div className="aeline-testimonial-shade" />
+                  <div className="folio-testimonial-shade" />
                   <div className="relative flex min-h-[24rem] flex-col justify-between p-6">
                     <Quote className="size-7 text-[#d6fd70]" strokeWidth={1.6} aria-hidden="true" />
                     <div>

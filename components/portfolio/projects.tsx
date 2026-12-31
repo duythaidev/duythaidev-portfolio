@@ -46,7 +46,7 @@ export function Projects({ locale }: { locale: Locale }) {
           />
         </div>
 
-        <div data-reveal className="aeline-filters">
+        <div data-reveal className="folio-filters">
           {FILTERS.map(({ label, note }) => {
             const count =
               label === "All"
@@ -65,17 +65,17 @@ export function Projects({ locale }: { locale: Locale }) {
                 type="button"
                 onClick={() => setFilter(label)}
                 aria-pressed={active}
-                className={cn("aeline-filter", active && "is-active")}
+                className={cn("folio-filter", active && "is-active")}
               >
                 {display}
-                <span className="aeline-filter-count">{String(count).padStart(2, "0")}</span>
+                <span className="folio-filter-count">{String(count).padStart(2, "0")}</span>
                 <span className="sr-only">{note}</span>
               </button>
             );
           })}
         </div>
 
-        <div className="aeline-work-grid">
+        <div className="folio-work-grid">
           {visible.map((project, index) => (
             <div key={project.title} data-reveal="scale">
               <PinContainer

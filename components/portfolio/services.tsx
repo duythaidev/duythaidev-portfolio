@@ -53,7 +53,7 @@ export function Services({ locale }: { locale: Locale }) {
         </div>
 
         <div
-          className="aeline-services-wrap mt-12"
+          className="folio-services-wrap mt-12"
           onMouseEnter={() => setHovering(true)}
           onMouseLeave={() => setHovering(false)}
         >
@@ -65,7 +65,7 @@ export function Services({ locale }: { locale: Locale }) {
                 key={service.title}
                 data-reveal="scroll"
                 data-reveal-delay={i * 0.08}
-                className={cn("aeline-service-card", expanded && "is-expanded")}
+                className={cn("folio-service-card", expanded && "is-expanded")}
                 onMouseEnter={() => setActive(i)}
                 onFocus={() => {
                   setActive(i);
@@ -74,17 +74,17 @@ export function Services({ locale }: { locale: Locale }) {
                 onBlur={() => setHovering(false)}
                 tabIndex={0}
               >
-                <div className="aeline-service-body">
-                  <span className="aeline-service-icon">
+                <div className="folio-service-body">
+                  <span className="folio-service-icon">
                     <Icon className="size-4" strokeWidth={1.8} />
                   </span>
                   <div>
-                    <h3 className="aeline-service-title">{service.title}</h3>
-                    <p className="aeline-service-text">{service.body}</p>
+                    <h3 className="folio-service-title">{service.title}</h3>
+                    <p className="folio-service-text">{service.body}</p>
                   </div>
                 </div>
 
-                <div className="aeline-service-media">
+                <div className="folio-service-media">
                   <img src={images[i]} alt="" aria-hidden="true" loading="lazy" />
                 </div>
               </article>

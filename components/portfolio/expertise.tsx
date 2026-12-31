@@ -197,11 +197,11 @@ export function Expertise({ locale }: { locale: Locale }) {
           />
         </div>
 
-        <div data-reveal="scroll" className="aeline-expertise-wrap mt-12">
+        <div data-reveal="scroll" className="folio-expertise-wrap mt-12">
           {expertise.map((item, i) => {
             return (
-              <article key={item.title} data-anim="card-reveal" className="aeline-expertise-card">
-                <div className="aeline-expertise-visual">
+              <article key={item.title} data-anim="card-reveal" className="folio-expertise-card">
+                <div className="folio-expertise-visual">
                   <VisualFor
                     kind={item.visual}
                     sagaComplete={t.sagaComplete}
