@@ -1524,8 +1524,7 @@ section[id] {
     width 0.35s cubic-bezier(0.16, 1, 0.3, 1),
     height 0.35s cubic-bezier(0.16, 1, 0.3, 1),
     background-color 0.3s ease,
-    border-color 0.3s ease,
-    scale 0.15s ease;
+    border-color 0.3s ease;
 }
 
 .section-cursor-label {
@@ -1563,10 +1562,6 @@ section[id] {
 .section-cursor-ring.is-labeled .section-cursor-label {
   opacity: 1;
   transform: scale(1);
-}
-
-.section-cursor-ring.is-pressed {
-  scale: 0.88;
 }
 
 @media (pointer: coarse), (prefers-reduced-motion: reduce) {

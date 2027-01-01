@@ -19,10 +19,20 @@ export function SectionCursor({ zoneRef }: { zoneRef: RefObject<HTMLElement | nu
     zone.classList.add("cursor-zone");
     document.documentElement.classList.add("has-section-cursor");
 
+    let x = 0;
+    let y = 0;
+    let pressed = false;
+
+    const render = () => {
+      const base = `translate3d(${x}px, ${y}px, 0) translate(-50%, -50%)`;
+      dot.style.transform = base;
+      ring.style.transform = `${base} scale(${pressed ? 0.88 : 1})`;
+    };
+
     const onMove = (event: PointerEvent) => {
-      const position = `translate3d(${event.clientX}px, ${event.clientY}px, 0) translate(-50%, -50%)`;
-      dot.style.transform = position;
-      ring.style.transform = position;
+      x = event.clientX;
+      y = event.clientY;
+      render();
       const target = event.target;
       const hot = target instanceof Element ? target.closest("[data-cursor-label]") : null;
       const text = hot?.getAttribute("data-cursor-label") ?? "";
@@ -40,25 +50,40 @@ export function SectionCursor({ zoneRef }: { zoneRef: RefObject<HTMLElement | nu
     };
 
     const onLeave = () => {
+      pressed = false;
       dot.classList.remove("is-visible", "is-labeled");
-      ring.classList.remove("is-visible", "is-labeled", "is-pressed");
+      ring.classList.remove("is-visible", "is-labeled");
+      render();
     };
 
-    const onDown = () => ring.classList.add("is-pressed");
-    const onUp = () => ring.classList.remove("is-pressed");
+    const onDown = (event: PointerEvent) => {
+      x = event.clientX;
+      y = event.clientY;
+      pressed = true;
+      render();
+    };
+
+    const onUp = (event: PointerEvent) => {
+      x = event.clientX;
+      y = event.clientY;
+      pressed = false;
+      render();
+    };
 
     zone.addEventListener("pointerenter", onEnter);
     zone.addEventListener("pointermove", onMove);
     zone.addEventListener("pointerleave", onLeave);
     zone.addEventListener("pointerdown", onDown);
-    zone.addEventListener("pointerup", onUp);
+    window.addEventListener("pointerup", onUp);
+    window.addEventListener("pointercancel", onUp);
 
     return () => {
       zone.removeEventListener("pointerenter", onEnter);
       zone.removeEventListener("pointermove", onMove);
       zone.removeEventListener("pointerleave", onLeave);
       zone.removeEventListener("pointerdown", onDown);
-      zone.removeEventListener("pointerup", onUp);
+      window.removeEventListener("pointerup", onUp);
+      window.removeEventListener("pointercancel", onUp);
       zone.classList.remove("cursor-zone");
       document.documentElement.classList.remove("has-section-cursor");
     };
