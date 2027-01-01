@@ -2,11 +2,12 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { extractToc, PostBody, readingMinutes } from "@/components/blog/post-body";
 import { ShareButtons } from "@/components/blog/share-buttons";
+import { Toc } from "@/components/blog/toc";
 import { Footer } from "@/components/portfolio/footer";
 import { PortfolioMotion } from "@/components/portfolio/motion";
 import { Navbar } from "@/components/portfolio/navbar";
 import { JsonLd } from "@/components/seo/json-ld";
-import { getPost } from "@/lib/data-store";
+import { getPost, listPosts } from "@/lib/data-store";
 import { localeHref } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/dictionaries";
 import { parseLocale, requireLocale } from "@/lib/i18n/guards";
@@ -22,7 +23,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale, slug } = await params;
   const parsed = parseLocale(locale);
   if (!parsed) return {};
-  return buildPostMetadata(parsed, await getPost(slug));
+  return buildPostMetadata(parsed, await getPost(slug), await listPosts(false));
 }
 
 export default async function PostPage({ params }: Props) {
@@ -75,10 +76,10 @@ export default async function PostPage({ params }: Props) {
             <span className="truncate text-[#050505]">{post.category}</span>
           </nav>
 
-          <div className="mt-10 grid gap-10 xl:grid-cols-[minmax(0,1fr)_190px]">
+          <div className="mt-10 grid gap-8 xl:grid-cols-[minmax(0,1fr)_220px] xl:gap-12">
             <div className="min-w-0">
               <p className="eyebrow">{post.category}</p>
-              <h1 className="display mt-4 max-w-[42rem] text-[clamp(1.9rem,4vw,3rem)]">
+              <h1 className="display mt-4 max-w-[42rem] text-[clamp(1.9rem,4vw,3rem)] [letter-spacing:-0.03em]">
                 {post.title}
               </h1>
               <p className="mt-4 text-[13.5px] leading-relaxed text-[#585858]">
@@ -114,11 +115,12 @@ export default async function PostPage({ params }: Props) {
                 <img
                   src={post.coverImage}
                   alt={post.title}
-                  className="mt-8 aspect-[16/9] w-full rounded-[28px] border border-[#efeff2] object-cover"
+                  width={1200}
+                  height={675}
+                  className="mt-8 aspect-[16/9] w-full rounded-[24px] border border-[#efeff2] object-cover"
                 />
               )}
 
-              <div className="my-10 border-t border-[#efeff2]" />
               <PostBody body={post.body} />
 
               <div className="mt-12 flex flex-wrap items-center justify-between gap-4 border-t border-[#efeff2] pt-6">
@@ -157,19 +159,7 @@ export default async function PostPage({ params }: Props) {
 
             {toc.length > 0 && (
               <aside className="hidden self-start xl:sticky xl:top-28 xl:block">
-                <p className="eyebrow">{p.onThisPage}</p>
-                <ul className="mt-4 space-y-2 border-l border-[#efeff2]">
-                  {toc.map((item) => (
-                    <li key={item.id}>
-                      <a
-                        href={`#${item.id}`}
-                        className="mono-label block border-l-2 border-transparent pl-3 text-[9.5px] leading-relaxed text-[#8a8a8a] hover:border-[#050505] hover:text-[#050505]"
-                      >
-                        {item.label}
-                      </a>
-                    </li>
-                  ))}
-                </ul>
+                <Toc items={toc} label={p.onThisPage} />
               </aside>
             )}
           </div>

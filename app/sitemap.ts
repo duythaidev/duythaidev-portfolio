@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next";
 import { listPosts } from "@/lib/data-store";
 import { LOCALES, localeHref } from "@/lib/i18n/config";
 import { postLocale } from "@/lib/posts/queries";
-import { hreflangs, SITE_URL } from "@/lib/seo";
+import { hreflangs, postHreflangs, SITE_URL } from "@/lib/seo";
 
 export const dynamic = "force-dynamic";
 
@@ -21,10 +21,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     for (const path of staticPaths) {
       entries.push({
         url: `${SITE_URL}${localeHref(path, locale)}`,
-        lastModified: new Date(),
         changeFrequency: "weekly",
         priority: path === "/" ? 1 : 0.8,
-        alternates: { languages: hreflangs(path) },
+        alternates: {
+          languages: Object.fromEntries(
+            Object.entries(hreflangs(path)).map(([code, href]) => [code, `${SITE_URL}${href}`]),
+          ),
+        },
       });
     }
 
@@ -35,7 +38,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         lastModified: new Date(post.updatedAt || post.publishedAt),
         changeFrequency: "monthly",
         priority: 0.7,
-        alternates: { languages: hreflangs(path) },
+        alternates: {
+          languages: Object.fromEntries(
+            Object.entries(postHreflangs(post, posts)).map(([code, href]) => [
+              code,
+              `${SITE_URL}${href}`,
+            ]),
+          ),
+        },
       });
     }
   }

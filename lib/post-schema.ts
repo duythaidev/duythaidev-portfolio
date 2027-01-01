@@ -26,4 +26,5 @@ export const postSchema = z.object({
   seoDescription: z.string().trim().max(300).optional().default(""),
   pinned: z.boolean().optional().default(false),
   relatedPostIds: z.array(z.string().trim().min(1).max(80)).max(6).optional().default([]),
+  translationGroup: z.string().trim().max(80).optional().default(""),
 });

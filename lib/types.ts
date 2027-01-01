@@ -35,4 +35,5 @@ export type Post = {
   seoDescription?: string;
   pinned?: boolean;
   relatedPostIds?: string[];
+  translationGroup?: string;
 };

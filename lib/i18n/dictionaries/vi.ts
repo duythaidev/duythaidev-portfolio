@@ -5,7 +5,7 @@ export const vi: Dictionary = {
     title: "duythaidev | Lập trình viên Full-stack",
     titleTemplate: "%s | duythaidev",
     description:
-      "Lập trình viên full-stack làm cả giao diện lẫn hệ thống back-end. Đã triển khai sản phẩm cho hãng hàng không và các nền tảng luyện thi, với trọng tâm là hiệu năng và độ ổn định khi chạy thật.",
+      "Lập trình viên full-stack làm giao diện và hệ thống back-end. Đã triển khai sản phẩm cho hãng hàng không và nền tảng luyện thi, chú trọng hiệu năng.",
     keywords: [
       "duythaidev",
       "Nguyen Duy Thai",
@@ -115,6 +115,8 @@ export const vi: Dictionary = {
     achievements: "Thành quả và đóng góp",
     featuredStack: "Stack chính",
     careerFooter: "duythaidev / career",
+    cursorView: "Xem",
+    cursorSay: "Nhắn",
   },
   contact: {
     trusted: "Từng làm cùng đội 5 đến 500 người",

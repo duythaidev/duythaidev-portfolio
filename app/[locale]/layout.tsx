@@ -2,6 +2,7 @@ import { Analytics } from "@vercel/analytics/next";
 import type { Metadata, Viewport } from "next";
 import { Geist_Mono, Plus_Jakarta_Sans } from "next/font/google";
 import type React from "react";
+import { HoverSound } from "@/components/portfolio/hover-sound";
 import { LOCALES } from "@/lib/i18n/config";
 import { requireLocale } from "@/lib/i18n/guards";
 import { buildRootMetadata } from "@/lib/seo";
@@ -44,6 +45,7 @@ export default async function LocaleLayout({ params, children }: Props) {
     <html lang={locale} className={`${jakarta.variable} ${geistMono.variable}`}>
       <body className="font-sans antialiased bg-background text-foreground">
         {children}
+        <HoverSound />
         <Analytics />
       </body>
     </html>

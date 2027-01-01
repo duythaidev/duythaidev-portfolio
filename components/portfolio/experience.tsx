@@ -2,22 +2,25 @@
 
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { motion } from "motion/react";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import type { Locale } from "@/lib/i18n/config";
 import { getContent } from "@/lib/i18n/content";
 import { getDictionary } from "@/lib/i18n/dictionaries";
 import { cn } from "@/lib/utils";
+import { SectionCursor } from "./section-cursor";
 import { ArrowButton, Chip, SectionHead } from "./ui";
 
 export function Experience({ locale }: { locale: Locale }) {
   const { experience } = getContent(locale);
   const t = getDictionary(locale).experience;
   const [active, setActive] = useState(0);
+  const zoneRef = useRef<HTMLElement>(null);
   const item = experience[active];
   const pad = (n: number) => String(n).padStart(2, "0");
 
   return (
-    <section id="experience" className="section-y">
+    <section ref={zoneRef} id="experience" className="section-y">
+      <SectionCursor zoneRef={zoneRef} />
       <div className="shell">
         <div data-reveal>
           <SectionHead
@@ -31,9 +34,11 @@ export function Experience({ locale }: { locale: Locale }) {
             }
             sub={t.sub}
             action={
-              <ArrowButton href="#contact" tone="outline" size="sm">
-                {t.action}
-              </ArrowButton>
+              <span data-cursor-label={t.cursorSay}>
+                <ArrowButton href="#contact" tone="outline" size="sm">
+                  {t.action}
+                </ArrowButton>
+              </span>
             }
           />
         </div>
@@ -58,6 +63,7 @@ export function Experience({ locale }: { locale: Locale }) {
                       type="button"
                       onClick={() => setActive(i)}
                       aria-pressed={selected}
+                      data-cursor-label={t.cursorView}
                       className={cn(
                         "group relative flex w-full items-start gap-4 border-b border-[#efeff2] py-5 pl-8 pr-2 text-left transition-colors last:border-b-0",
                         selected ? "bg-[#fafafa]" : "hover:bg-[#fafafa]",

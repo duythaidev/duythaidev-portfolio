@@ -11,21 +11,123 @@ const headingId = (label: string) =>
     .trim()
     .replace(/\s+/g, "-");
 
+const HEADING_RE = /^(#{1,3})\s+(.+)$/;
+const FENCE_RE = /^```([a-zA-Z0-9_-]*)\s*$/;
+const FENCE_END_RE = /^```\s*$/;
+
 export function extractToc(body: string): TocItem[] {
-  return body
-    .split("\n")
-    .map((line) => /^(#{1,3})\s+(.+)$/.exec(line.trim()))
-    .filter((m): m is RegExpExecArray => Boolean(m))
-    .map((m) => ({
-      level: m[1].length,
-      label: m[2].trim(),
-      id: headingId(m[2].trim()),
-    }));
+  const lines = body.replace(/\r\n/g, "\n").split("\n");
+  const items: TocItem[] = [];
+  let inFence = false;
+  for (const line of lines) {
+    const trimmed = line.trim();
+    if (FENCE_RE.test(trimmed)) {
+      inFence = !inFence;
+      continue;
+    }
+    if (inFence) continue;
+    const match = HEADING_RE.exec(trimmed);
+    if (!match) continue;
+    const label = match[2].trim();
+    items.push({ level: match[1].length, label, id: headingId(label) });
+  }
+  return items;
 }
 
 export function readingMinutes(body: string): number {
   const words = body.trim().split(/\s+/).filter(Boolean).length;
   return Math.max(1, Math.ceil(words / 200));
+}
+
+type Block =
+  | { kind: "heading"; level: 1 | 2 | 3; label: string }
+  | { kind: "code"; lang: string; code: string }
+  | { kind: "list"; items: string[]; ordered: boolean }
+  | { kind: "quote"; lines: string[] }
+  | { kind: "hr" }
+  | { kind: "paragraph"; text: string };
+
+function parseBlocks(body: string): Block[] {
+  const lines = body.replace(/\r\n/g, "\n").split("\n");
+  const blocks: Block[] = [];
+  let i = 0;
+  while (i < lines.length) {
+    const line = lines[i];
+    const trimmed = line.trim();
+    if (!trimmed) {
+      i++;
+      continue;
+    }
+
+    const fence = FENCE_RE.exec(trimmed);
+    if (fence) {
+      const code: string[] = [];
+      i++;
+      while (i < lines.length && !FENCE_END_RE.test(lines[i].trim())) {
+        code.push(lines[i]);
+        i++;
+      }
+      if (i < lines.length) i++;
+      blocks.push({ kind: "code", lang: fence[1], code: code.join("\n") });
+      continue;
+    }
+
+    const heading = HEADING_RE.exec(trimmed);
+    if (heading) {
+      blocks.push({
+        kind: "heading",
+        level: heading[1].length as 1 | 2 | 3,
+        label: heading[2].trim(),
+      });
+      i++;
+      continue;
+    }
+
+    if (/^(-{3,}|\*{3,})\s*$/.test(trimmed)) {
+      blocks.push({ kind: "hr" });
+      i++;
+      continue;
+    }
+
+    const isBullet = /^\s*-\s+/.test(line);
+    const isOrdered = /^\s*\d+\.\s+/.test(line);
+    if (isBullet || isOrdered) {
+      const pattern = isBullet ? /^\s*-\s+/ : /^\s*\d+\.\s+/;
+      const items: string[] = [];
+      while (i < lines.length && pattern.test(lines[i])) {
+        items.push(lines[i].replace(pattern, ""));
+        i++;
+      }
+      blocks.push({ kind: "list", items, ordered: isOrdered });
+      continue;
+    }
+
+    if (trimmed.startsWith("> ")) {
+      const quote: string[] = [];
+      while (i < lines.length && lines[i].trim().startsWith("> ")) {
+        quote.push(lines[i].trim().slice(2));
+        i++;
+      }
+      blocks.push({ kind: "quote", lines: quote });
+      continue;
+    }
+
+    const paragraph: string[] = [];
+    while (
+      i < lines.length &&
+      lines[i].trim() &&
+      !FENCE_RE.test(lines[i].trim()) &&
+      !HEADING_RE.test(lines[i].trim()) &&
+      !/^\s*-\s+/.test(lines[i]) &&
+      !/^\s*\d+\.\s+/.test(lines[i]) &&
+      !lines[i].trim().startsWith("> ")
+    ) {
+      paragraph.push(lines[i]);
+      i++;
+    }
+    blocks.push({ kind: "paragraph", text: paragraph.join("\n").trim() });
+  }
+  return blocks;
 }
 
 function safeHref(href: string): string {
@@ -37,18 +139,11 @@ function inline(text: string, keyPrefix: string): ReactNode[] {
   return parts.map((part, i) => {
     const key = `${keyPrefix}-${i}`;
     if (part.startsWith("**") && part.endsWith("**")) {
-      return (
-        <strong key={key} className="font-medium text-[#050505]">
-          {part.slice(2, -2)}
-        </strong>
-      );
+      return <strong key={key}>{part.slice(2, -2)}</strong>;
     }
     if (part.startsWith("`") && part.endsWith("`")) {
       return (
-        <code
-          key={key}
-          className="rounded-md bg-[#f2f2f2] px-1.5 py-0.5 font-mono text-[0.9em] text-[#050505]"
-        >
+        <code key={key} className="post-inline-code">
           {part.slice(1, -1)}
         </code>
       );
@@ -56,11 +151,7 @@ function inline(text: string, keyPrefix: string): ReactNode[] {
     const link = /^\[([^\]]+)\]\(([^)]+)\)$/.exec(part);
     if (link) {
       return (
-        <a
-          key={key}
-          href={safeHref(link[2])}
-          className="text-[#050505] underline underline-offset-4"
-        >
+        <a key={key} href={safeHref(link[2])} className="post-link" rel="noreferrer">
           {link[1]}
         </a>
       );
@@ -68,58 +159,70 @@ function inline(text: string, keyPrefix: string): ReactNode[] {
     return part;
   });
 }
-export function PostBody({ body }: { body: string }) {
-  const blocks = body.split(/\n\s*\n/).filter(Boolean);
+
+function renderBlock(block: Block, index: number): ReactNode {
+  const key = `b-${index}`;
+  if (block.kind === "heading") {
+    const id = headingId(block.label);
+    if (block.level === 1) {
+      return (
+        <h2 key={key} id={id} className="post-h2">
+          {inline(block.label, key)}
+        </h2>
+      );
+    }
+    if (block.level === 2) {
+      return (
+        <h3 key={key} id={id} className="post-h3">
+          {inline(block.label, key)}
+        </h3>
+      );
+    }
+    return (
+      <h4 key={key} id={id} className="post-h4">
+        {inline(block.label, key)}
+      </h4>
+    );
+  }
+  if (block.kind === "code") {
+    return (
+      <div key={key} className="post-code-wrap">
+        {block.lang && <span className="post-code-lang">{block.lang}</span>}
+        <pre className="post-code">
+          <code>{block.code}</code>
+        </pre>
+      </div>
+    );
+  }
+  if (block.kind === "list") {
+    const Tag = block.ordered ? "ol" : "ul";
+    return (
+      <Tag key={key} className={block.ordered ? "post-list post-ordered" : "post-list"}>
+        {block.items.map((item, j) => (
+          <li key={`${key}-${j}`}>{inline(item, `${key}-${j}`)}</li>
+        ))}
+      </Tag>
+    );
+  }
+  if (block.kind === "quote") {
+    return (
+      <blockquote key={key} className="post-quote">
+        {block.lines.map((line, j) => (
+          <p key={`${key}-${j}`}>{inline(line, `${key}-${j}`)}</p>
+        ))}
+      </blockquote>
+    );
+  }
+  if (block.kind === "hr") {
+    return <hr key={key} className="post-hr" />;
+  }
   return (
-    <div className="space-y-5">
-      {blocks.map((block, i) => {
-        const trimmed = block.trim();
-        const heading = /^(#{1,3})\s+(.+)$/.exec(trimmed);
-        if (heading) {
-          const level = heading[1].length;
-          const label = heading[2].trim();
-          const id = headingId(label);
-          if (level === 1) {
-            return (
-              <h2 key={i} id={id} className="display-sm pt-4 text-[1.35rem] text-[#050505]">
-                {label}
-              </h2>
-            );
-          }
-          if (level === 2) {
-            return (
-              <h3 key={i} id={id} className="display-sm pt-2 text-[1.15rem] text-[#050505]">
-                {label}
-              </h3>
-            );
-          }
-          return (
-            <h4 key={i} id={id} className="mono-label pt-2 text-[11px] text-[#050505]">
-              {label}
-            </h4>
-          );
-        }
-
-        const lines = trimmed.split("\n");
-        if (lines.every((line) => /^\s*-\s+/.test(line))) {
-          return (
-            <ul key={i} className="space-y-2 pl-1">
-              {lines.map((line, j) => (
-                <li key={j} className="flex gap-3 text-[15px] leading-[1.8] text-[#585858]">
-                  <span className="mt-[2px] text-[#050505]">•</span>
-                  <span>{inline(line.replace(/^\s*-\s+/, ""), `${i}-${j}`)}</span>
-                </li>
-              ))}
-            </ul>
-          );
-        }
-
-        return (
-          <p key={i} className="whitespace-pre-line text-[15px] leading-[1.8] text-[#585858]">
-            {inline(trimmed, String(i))}
-          </p>
-        );
-      })}
-    </div>
+    <p key={key} className="post-p">
+      {inline(block.text, key)}
+    </p>
   );
+}
+
+export function PostBody({ body }: { body: string }) {
+  return <div className="post-body">{parseBlocks(body).map(renderBlock)}</div>;
 }

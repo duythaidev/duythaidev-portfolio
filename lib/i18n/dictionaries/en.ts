@@ -113,6 +113,8 @@ export const en = {
     achievements: "System achievements & contributions",
     featuredStack: "Featured stack",
     careerFooter: "duythaidev / career",
+    cursorView: "View",
+    cursorSay: "Say hi",
   },
   contact: {
     trusted: "Trusted by teams of 5 to 500",

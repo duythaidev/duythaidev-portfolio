@@ -81,6 +81,7 @@ function ensureSchema(c: Client): Promise<void> {
         "ALTER TABLE posts ADD COLUMN pinned INTEGER NOT NULL DEFAULT 0",
         "ALTER TABLE posts ADD COLUMN related_post_ids TEXT NOT NULL DEFAULT '[]'",
         "ALTER TABLE posts ADD COLUMN lang TEXT NOT NULL DEFAULT 'en'",
+        "ALTER TABLE posts ADD COLUMN translation_group TEXT NOT NULL DEFAULT ''",
       ];
       for (const sql of migrations) {
         try {
@@ -141,11 +142,12 @@ function rowToPost(row: Row): Post {
     seoDescription: str(row, "seo_description"),
     pinned: Number(row.pinned ?? 0) === 1,
     relatedPostIds,
+    translationGroup: str(row, "translation_group"),
   };
 }
 
 const POST_COLUMNS =
-  "slug, lang, title, excerpt, body, category, tags, published_at, status, updated_at, cover_image, author_name, author_url, seo_title, seo_description, pinned, related_post_ids";
+  "slug, lang, title, excerpt, body, category, tags, published_at, status, updated_at, cover_image, author_name, author_url, seo_title, seo_description, pinned, related_post_ids, translation_group";
 
 async function tursoFailure(action: () => Promise<void>): Promise<void> {
   try {
@@ -304,9 +306,10 @@ export async function savePost(post: Post): Promise<Post> {
       await c.execute({
         sql: `INSERT INTO posts (
                 slug, lang, title, excerpt, body, category, tags, published_at, status, updated_at,
-                cover_image, author_name, author_url, seo_title, seo_description, pinned, related_post_ids
+                cover_image, author_name, author_url, seo_title, seo_description, pinned, related_post_ids,
+                translation_group
               )
-              VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+              VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
               ON CONFLICT(slug) DO UPDATE SET
                 lang = excluded.lang,
                 title = excluded.title,
@@ -323,7 +326,8 @@ export async function savePost(post: Post): Promise<Post> {
                 seo_title = excluded.seo_title,
                 seo_description = excluded.seo_description,
                 pinned = excluded.pinned,
-                related_post_ids = excluded.related_post_ids`,
+                related_post_ids = excluded.related_post_ids,
+                translation_group = excluded.translation_group`,
         args: [
           post.slug,
           post.lang ?? "en",
@@ -342,6 +346,7 @@ export async function savePost(post: Post): Promise<Post> {
           post.seoDescription ?? "",
           post.pinned ? 1 : 0,
           JSON.stringify(post.relatedPostIds ?? []),
+          post.translationGroup ?? "",
         ],
       });
     });

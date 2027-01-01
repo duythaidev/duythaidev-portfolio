@@ -10,6 +10,23 @@ export function hreflangs(path: string): Record<string, string> {
   return Object.fromEntries(LOCALES.map((code) => [code, localeHref(path, code)]));
 }
 
+export function postHreflangs(post: Post, siblings: Post[] = []): Record<string, string> {
+  const group = post.translationGroup?.trim();
+  const list = group
+    ? siblings.filter((item) => item.translationGroup === group && item.status === "published")
+    : [];
+  const versions = list.length ? list : [post];
+  const languages: Record<string, string> = {};
+  for (const item of versions) {
+    languages[item.lang] = localeHref(`/blog/${item.slug}`, item.lang);
+  }
+  const english = versions.find((item) => item.lang === "en");
+  languages["x-default"] = english
+    ? localeHref(`/blog/${english.slug}`, "en")
+    : localeHref(`/blog/${post.slug}`, post.lang);
+  return languages;
+}
+
 export function buildRootMetadata(locale: Locale): Metadata {
   const m = getDictionary(locale).meta;
   const canonical = localeHref("/", locale);
@@ -64,7 +81,7 @@ export function buildBlogMetadata(locale: Locale, filtered: boolean): Metadata {
   const t = getDictionary(locale).blog;
   const canonical = localeHref("/blog", locale);
   return {
-    title: t.eyebrow,
+    title: t.title,
     description: t.description,
     alternates: { canonical, languages: { ...hreflangs("/blog"), "x-default": "/blog" } },
     robots: filtered
@@ -84,20 +101,24 @@ export function buildBlogMetadata(locale: Locale, filtered: boolean): Metadata {
       locale: intlLocale(locale),
       url: canonical,
       siteName: SITE_NAME,
-      title: `${t.eyebrow} | duythaidev`,
+      title: `${t.title} | duythaidev`,
       description: t.description,
       images: [OG_IMAGE],
     },
     twitter: {
       card: "summary_large_image",
-      title: `${t.eyebrow} | duythaidev`,
+      title: `${t.title} | duythaidev`,
       description: t.description,
       images: [OG_IMAGE.url],
     },
   };
 }
 
-export function buildPostMetadata(locale: Locale, post: Post | null): Metadata {
+export function buildPostMetadata(
+  locale: Locale,
+  post: Post | null,
+  siblings: Post[] = [],
+): Metadata {
   if (!post) {
     return {
       title: getDictionary(locale).blog.notFoundTitle,
@@ -115,10 +136,7 @@ export function buildPostMetadata(locale: Locale, post: Post | null): Metadata {
     description,
     alternates: {
       canonical: url,
-      languages: {
-        ...hreflangs(`/blog/${post.slug}`),
-        "x-default": `/blog/${post.slug}`,
-      },
+      languages: postHreflangs(post, siblings),
     },
     keywords: post.tags,
     authors: [
@@ -151,9 +169,14 @@ export function buildPostMetadata(locale: Locale, post: Post | null): Metadata {
       authors: [post.authorName || "duythaidev"],
       section: post.category,
       tags: post.tags,
-      images: post.coverImage
-        ? [{ url: image, alt: post.title }]
-        : [{ url: image, width: 1200, height: 630, alt: post.title }],
+      images: [
+        {
+          url: image,
+          width: post.coverImage ? 1200 : OG_IMAGE.width,
+          height: post.coverImage ? 630 : OG_IMAGE.height,
+          alt: post.title,
+        },
+      ],
     },
     twitter: { card: "summary_large_image", title, description, images: [image] },
   };

@@ -126,6 +126,8 @@ export default async function BlogPage({ params, searchParams: searchParamsPromi
                       <img
                         src={post.coverImage}
                         alt={post.title}
+                        width={1200}
+                        height={630}
                         className="aspect-[16/10] w-full rounded-2xl border border-[#efeff2] object-cover"
                       />
                     ) : (

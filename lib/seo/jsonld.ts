@@ -90,7 +90,12 @@ export function buildBlogJsonLd(locale: Locale, dict: Dictionary, posts: Post[])
     name: `${t.eyebrow} | duythaidev`,
     description: t.description,
     inLanguage: locale,
-    author: { "@type": "Person", name: "Nguyen Duy Thai", url: SITE_URL },
+    author: {
+      "@type": "Person",
+      "@id": `${SITE_URL}/#person`,
+      name: "Nguyen Duy Thai",
+      url: SITE_URL,
+    },
     blogPost: posts.map((post) => ({
       "@type": "BlogPosting",
       headline: post.title,
@@ -122,9 +127,17 @@ export function buildPostJsonLd(
         inLanguage: locale,
         articleSection: post.category,
         keywords: post.tags.join(", "),
-        image: [coverImage],
+        image: [
+          {
+            "@type": "ImageObject",
+            url: coverImage,
+            width: 1200,
+            height: 630,
+          },
+        ],
         author: {
           "@type": "Person",
+          "@id": `${SITE_URL}/#person`,
           name: post.authorName || "duythaidev",
           url: post.authorUrl || "https://github.com/duythaidev",
         },
