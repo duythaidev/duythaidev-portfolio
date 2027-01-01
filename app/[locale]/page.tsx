@@ -29,7 +29,7 @@ export default async function Page({ params }: Props) {
     <main className="min-h-screen bg-white">
       <JsonLd data={buildHomeJsonLd(locale, dict.meta.description, profile)} />
       <PortfolioMotion />
-      <Navbar locale={locale} />
+      <Navbar locale={locale} email={profile.email} />
       <Hero locale={locale} />
       <LogoLoop locale={locale} />
       <About locale={locale} />
@@ -39,8 +39,8 @@ export default async function Page({ params }: Props) {
       <TechStack locale={locale} />
       <Projects locale={locale} />
       <Testimonials locale={locale} />
-      <Contact locale={locale} />
-      <Footer locale={locale} />
+      <Contact locale={locale} email={profile.email} />
+      <Footer locale={locale} email={profile.email} />
       <AgentChat locale={locale} />
     </main>
   );

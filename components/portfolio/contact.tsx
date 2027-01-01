@@ -4,12 +4,10 @@ import { ArrowUpRight, Clock, Mail, MapPin } from "lucide-react";
 import type React from "react";
 import { useState } from "react";
 import type { Locale } from "@/lib/i18n/config";
-import { getContent } from "@/lib/i18n/content";
 import { getDictionary } from "@/lib/i18n/dictionaries";
 import { AvatarStack, Chip } from "./ui";
 
-export function Contact({ locale }: { locale: Locale }) {
-  const { profile } = getContent(locale);
+export function Contact({ locale, email }: { locale: Locale; email: string }) {
   const t = getDictionary(locale).contact;
 
   const fields = [
@@ -75,10 +73,10 @@ export function Contact({ locale }: { locale: Locale }) {
 
             <div className="mt-8 flex flex-col gap-2.5 text-[13px] text-white/72">
               <a
-                href={`mailto:${profile.email}`}
+                href={`mailto:${email}`}
                 className="flex items-center gap-2.5 transition-colors hover:text-white"
               >
-                <Mail className="size-3.5" /> {profile.email}
+                <Mail className="size-3.5" /> {email}
               </a>
               <span className="flex items-center gap-2.5">
                 <Clock className="size-3.5" /> {t.replyTime}
@@ -153,11 +151,8 @@ export function Contact({ locale }: { locale: Locale }) {
 
               <p className="mt-3 text-center text-[11px] leading-relaxed text-[#a0a0a0]">
                 {t.orEmail}{" "}
-                <a
-                  href={`mailto:${profile.email}`}
-                  className="text-[#050505] underline underline-offset-2"
-                >
-                  {profile.email}
+                <a href={`mailto:${email}`} className="text-[#050505] underline underline-offset-2">
+                  {email}
                 </a>
               </p>
             </form>

@@ -24,7 +24,15 @@ function Mark({ className }: { className?: string }) {
   );
 }
 
-export function Navbar({ solid = false, locale }: { solid?: boolean; locale: Locale }) {
+export function Navbar({
+  solid = false,
+  locale,
+  email,
+}: {
+  solid?: boolean;
+  locale: Locale;
+  email: string;
+}) {
   const t = getDictionary(locale).nav;
   const l = (path: string) => localeHref(path, locale);
 
@@ -56,7 +64,7 @@ export function Navbar({ solid = false, locale }: { solid?: boolean; locale: Loc
       items: [
         { label: t.github, href: env.GITHUB_URL },
         { label: t.linkedin, href: env.LINKEDIN_URL },
-        { label: t.email, href: `mailto:${env.EMAIL}` },
+        { label: t.email, href: `mailto:${email}` },
       ],
     },
   ];

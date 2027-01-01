@@ -8,6 +8,7 @@ import { PortfolioMotion } from "@/components/portfolio/motion";
 import { Navbar } from "@/components/portfolio/navbar";
 import { JsonLd } from "@/components/seo/json-ld";
 import { getPost, listPosts } from "@/lib/data-store";
+import { env } from "@/lib/env";
 import { localeHref } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/dictionaries";
 import { parseLocale, requireLocale } from "@/lib/i18n/guards";
@@ -51,7 +52,7 @@ export default async function PostPage({ params }: Props) {
   return (
     <>
       <PortfolioMotion />
-      <Navbar solid locale={l} />
+      <Navbar solid locale={l} email={env.EMAIL} />
       <main className="min-h-screen bg-white pt-[76px]">
         <JsonLd
           data={buildPostJsonLd(l, post, postUrl, coverImage, {
@@ -165,7 +166,7 @@ export default async function PostPage({ params }: Props) {
           </div>
         </article>
       </main>
-      <Footer locale={l} />
+      <Footer locale={l} email={env.EMAIL} />
     </>
   );
 }

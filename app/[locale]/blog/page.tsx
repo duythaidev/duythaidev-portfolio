@@ -5,6 +5,7 @@ import { Footer } from "@/components/portfolio/footer";
 import { PortfolioMotion } from "@/components/portfolio/motion";
 import { Navbar } from "@/components/portfolio/navbar";
 import { JsonLd } from "@/components/seo/json-ld";
+import { env } from "@/lib/env";
 import { localeHref } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/dictionaries";
 import { parseLocale, requireLocale } from "@/lib/i18n/guards";
@@ -63,7 +64,7 @@ export default async function BlogPage({ params, searchParams: searchParamsPromi
     <>
       <JsonLd data={buildBlogJsonLd(locale, getDictionary(locale), all)} />
       <PortfolioMotion />
-      <Navbar solid locale={locale} />
+      <Navbar solid locale={locale} email={env.EMAIL} />
       <main className="min-h-screen bg-white pt-[76px]">
         <div className="shell section-y">
           <div data-reveal>
@@ -186,7 +187,7 @@ export default async function BlogPage({ params, searchParams: searchParamsPromi
           )}
         </div>
       </main>
-      <Footer locale={locale} />
+      <Footer locale={locale} email={env.EMAIL} />
     </>
   );
 }

@@ -6,14 +6,12 @@ import { useState } from "react";
 import { env } from "@/lib/env";
 import type { Locale } from "@/lib/i18n/config";
 import { localeHref } from "@/lib/i18n/config";
-import { getContent } from "@/lib/i18n/content";
 import { getDictionary } from "@/lib/i18n/dictionaries";
 
-export function Footer({ locale }: { locale: Locale }) {
-  const { profile } = getContent(locale);
+export function Footer({ locale, email }: { locale: Locale; email: string }) {
   const t = getDictionary(locale).footer;
   const l = (path: string) => localeHref(path, locale);
-  const [email, setEmail] = useState("");
+  const [visitorEmail, setVisitorEmail] = useState("");
 
   const columns = [
     {
@@ -31,7 +29,7 @@ export function Footer({ locale }: { locale: Locale }) {
         { label: t.github, href: env.GITHUB_URL },
         { label: t.linkedin, href: env.LINKEDIN_URL },
         { label: t.facebook, href: env.FACEBOOK_URL },
-        { label: t.email, href: `mailto:${profile.email}` },
+        { label: t.email, href: `mailto:${email}` },
       ],
     },
     {
@@ -48,8 +46,8 @@ export function Footer({ locale }: { locale: Locale }) {
   const requestCv = (e: React.FormEvent) => {
     e.preventDefault();
     const subject = encodeURIComponent(t.cvSubject);
-    const body = encodeURIComponent(t.cvBody(email));
-    window.location.href = `mailto:${profile.email}?subject=${subject}&body=${body}`;
+    const body = encodeURIComponent(t.cvBody(visitorEmail));
+    window.location.href = `mailto:${email}?subject=${subject}&body=${body}`;
   };
 
   return (
@@ -91,8 +89,8 @@ export function Footer({ locale }: { locale: Locale }) {
                   id="cv-email"
                   type="email"
                   required
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
+                  value={visitorEmail}
+                  onChange={(e) => setVisitorEmail(e.target.value)}
                   placeholder={t.cvEmailPlaceholder}
                   className="h-9 min-w-0 flex-1 bg-transparent text-[13px] text-white outline-none placeholder:text-white/35"
                 />
