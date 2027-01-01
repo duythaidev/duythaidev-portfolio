@@ -12,86 +12,101 @@ export function PortfolioMotion() {
     gsap.registerPlugin(ScrollTrigger, SplitText);
 
     const tickers: Array<() => void> = [];
+    let onBoot: (() => void) | undefined;
+    let fallback = 0;
+    let heroPlayed = false;
 
     const ctx = gsap.context(() => {
-      const hero = document.querySelector("[data-hero-split]");
-      if (hero) {
-        const split = new SplitText(hero, {
-          type: "words",
-          wordsClass: "hero-word",
-        });
-        gsap.from(split.words, {
-          yPercent: 110,
+      const playHero = () => {
+        if (heroPlayed) return;
+        heroPlayed = true;
+        const hero = document.querySelector("[data-hero-split]");
+        if (hero) {
+          const split = new SplitText(hero, {
+            type: "words",
+            wordsClass: "hero-word",
+          });
+          gsap.from(split.words, {
+            yPercent: 110,
+            opacity: 0,
+            duration: 0.8,
+            ease: "power2.out",
+            stagger: { amount: 0.5 },
+          });
+        }
+
+        gsap.fromTo(
+          "[data-nav-item]",
+          { scale: 0, opacity: 0 },
+          {
+            scale: 1,
+            opacity: 1,
+            duration: 0.75,
+            ease: "sine.out",
+            stagger: { amount: 0.5, from: "center" },
+          },
+        );
+
+        gsap.from("[data-hero-fade]", {
           opacity: 0,
-          duration: 0.8,
+          y: 18,
+          duration: 0.7,
+          delay: 0.18,
           ease: "power2.out",
-          stagger: { amount: 0.5 },
+          stagger: 0.08,
         });
-      }
 
-      gsap.fromTo(
-        "[data-nav-item]",
-        { scale: 0, opacity: 0 },
-        {
-          scale: 1,
-          opacity: 1,
-          duration: 0.75,
+        gsap.fromTo(
+          "[data-hero-btn]",
+          { scale: 0 },
+          {
+            scale: 1,
+            duration: 0.5,
+            ease: "power2.out",
+            delay: 0.3,
+            stagger: { amount: 0.25 },
+          },
+        );
+
+        gsap.from("[data-hero-visual]", {
+          scale: 0,
+          opacity: 0,
+          duration: 1.1,
           ease: "sine.out",
-          stagger: { amount: 0.5, from: "center" },
-        },
-      );
-
-      gsap.from("[data-hero-fade]", {
-        opacity: 0,
-        y: 18,
-        duration: 0.7,
-        delay: 0.18,
-        ease: "power2.out",
-        stagger: 0.08,
-      });
-
-      gsap.fromTo(
-        "[data-hero-btn]",
-        { scale: 0 },
-        {
-          scale: 1,
-          duration: 0.5,
-          ease: "power2.out",
-          delay: 0.3,
-          stagger: { amount: 0.25 },
-        },
-      );
-
-      gsap.from("[data-hero-visual]", {
-        scale: 0,
-        opacity: 0,
-        duration: 1.1,
-        ease: "sine.out",
-      });
-
-      gsap.from("[data-hero-bg]", {
-        scale: 1.18,
-        duration: 1.6,
-        ease: "power1.inOut",
-      });
-
-      (
-        [
-          ["first", -15],
-          ["second", -30],
-          ["third", 0],
-        ] as const
-      ).forEach(([name, start]) => {
-        const el = document.querySelector(`[data-hero-group="${name}"]`);
-        if (!el) return;
-        gsap.set(el, { rotation: start, z: 1 });
-        gsap.to(el, {
-          rotation: start - 360,
-          duration: 40,
-          ease: "none",
-          repeat: -1,
         });
-      });
+
+        gsap.from("[data-hero-bg]", {
+          scale: 1.18,
+          duration: 1.6,
+          ease: "power1.inOut",
+        });
+
+        (
+          [
+            ["first", -15],
+            ["second", -30],
+            ["third", 0],
+          ] as const
+        ).forEach(([name, start]) => {
+          const el = document.querySelector(`[data-hero-group="${name}"]`);
+          if (!el) return;
+          gsap.set(el, { rotation: start, z: 1 });
+          gsap.to(el, {
+            rotation: start - 360,
+            duration: 40,
+            ease: "none",
+            repeat: -1,
+          });
+        });
+      };
+
+      if (document.documentElement.dataset.bootSeen === "1") {
+        playHero();
+      } else {
+        onBoot = playHero;
+        window.addEventListener("boot:done", onBoot, { once: true });
+        fallback = window.setTimeout(playHero, 3200);
+      }
 
       gsap.utils.toArray<HTMLElement>("[data-reveal]").forEach((el) => {
         const variant = el.dataset.reveal;
@@ -254,6 +269,8 @@ export function PortfolioMotion() {
     });
 
     return () => {
+      if (onBoot) window.removeEventListener("boot:done", onBoot);
+      window.clearTimeout(fallback);
       tickers.forEach((t) => {
         gsap.ticker.remove(t);
       });

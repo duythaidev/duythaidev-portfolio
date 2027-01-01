@@ -251,4 +251,11 @@ export const vi: Dictionary = {
     share: "Chia sẻ",
     backToWriting: "Về danh sách bài viết",
   },
+  loader: {
+    status: "Khởi động hệ thống",
+    skip: "Bỏ qua",
+    ready: "Sẵn sàng",
+    location: "Hà Nội / GMT+7",
+    phases: ["Khởi động", "Biên dịch", "Ship"],
+  },
 };

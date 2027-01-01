@@ -2,6 +2,7 @@ import { Analytics } from "@vercel/analytics/next";
 import type { Metadata, Viewport } from "next";
 import { Geist_Mono, Plus_Jakarta_Sans } from "next/font/google";
 import type React from "react";
+import { BootLoader } from "@/components/portfolio/boot-loader";
 import { HoverSound } from "@/components/portfolio/hover-sound";
 import { LOCALES } from "@/lib/i18n/config";
 import { requireLocale } from "@/lib/i18n/guards";
@@ -39,11 +40,18 @@ export const viewport: Viewport = {
   colorScheme: "light",
 };
 
+const bootFlag =
+  'try{if(sessionStorage.getItem("duythaidev:boot")==="1")document.documentElement.dataset.bootSeen="1"}catch{}';
+
 export default async function LocaleLayout({ params, children }: Props) {
   const locale = requireLocale((await params).locale);
   return (
     <html lang={locale} className={`${jakarta.variable} ${geistMono.variable}`}>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: bootFlag }} />
+      </head>
       <body className="font-sans antialiased bg-background text-foreground">
+        <BootLoader locale={locale} />
         {children}
         <HoverSound />
         <Analytics />

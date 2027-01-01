@@ -246,6 +246,13 @@ export const en = {
     share: "Share",
     backToWriting: "Back to writing",
   },
+  loader: {
+    status: "Boot sequence",
+    skip: "Skip intro",
+    ready: "Ready",
+    location: "Hanoi / GMT+7",
+    phases: ["Boot", "Compile", "Ship"],
+  },
 };
 
 export type Dictionary = typeof en;
