@@ -24,9 +24,8 @@ export function BootLoader({ locale }: { locale: Locale }) {
     document.documentElement.dataset.bootSeen = "1";
     try {
       sessionStorage.setItem(SEEN_KEY, "1");
-    } catch {
-      return;
-    }
+    } catch {}
+    window.dispatchEvent(new Event("boot:done"));
   }, []);
 
   const startLift = useCallback(() => {
@@ -34,7 +33,6 @@ export function BootLoader({ locale }: { locale: Locale }) {
     lifting.current = true;
     setProgress(100);
     setStage("lift");
-    window.dispatchEvent(new Event("boot:done"));
     const id = window.setTimeout(() => {
       setStage("done");
       finish();
@@ -46,7 +44,6 @@ export function BootLoader({ locale }: { locale: Locale }) {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       lifting.current = true;
       setStage("done");
-      window.dispatchEvent(new Event("boot:done"));
       finish();
       return;
     }

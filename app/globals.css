@@ -1622,7 +1622,7 @@ section[id] {
 .boot-wipe {
   top: 50%;
   left: 50%;
-  z-index: 3;
+  z-index: 5;
   width: 260vmax;
   height: 260vmax;
   border-radius: 50%;
@@ -1684,11 +1684,14 @@ section[id] {
 }
 
 .boot-loader.is-expand .boot-bar,
-.boot-loader.is-expand .boot-center {
+.boot-loader.is-expand .boot-center,
+.boot-loader.is-lift .boot-bar,
+.boot-loader.is-lift .boot-center {
   opacity: 0;
 }
 
-.boot-loader.is-expand .boot-center {
+.boot-loader.is-expand .boot-center,
+.boot-loader.is-lift .boot-center {
   transform: scale(0.94);
 }
 
