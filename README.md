@@ -9,7 +9,6 @@ I built this one with Next.js, React, Three.js, shadcn combine with blocks from 
 ## Features
 
 - Responsive design
-- 2 Themes (Neon and Amber)
 - 3D model lip sync animation from audio using wawa-lipsync
 - Voice generator with TTS service
 
