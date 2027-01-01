@@ -12,7 +12,7 @@ import { localeHref } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/dictionaries";
 import { parseLocale, requireLocale } from "@/lib/i18n/guards";
 import { listPublishedPosts, requirePost } from "@/lib/posts/queries";
-import { absoluteUrl, buildPostJsonLd, buildPostMetadata, OG_IMAGE } from "@/lib/seo";
+import { absoluteUrl, buildPostJsonLd, buildPostMetadata, optimizeCoverUrl } from "@/lib/seo";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -46,7 +46,7 @@ export default async function PostPage({ params }: Props) {
   const toc = extractToc(post.body);
   const minutes = readingMinutes(post.body);
   const postUrl = absoluteUrl(localeHref(`/blog/${post.slug}`, l));
-  const coverImage = post.coverImage ? absoluteUrl(post.coverImage) : absoluteUrl(OG_IMAGE.url);
+  const coverImage = optimizeCoverUrl(post.coverImage);
 
   return (
     <>
@@ -113,11 +113,11 @@ export default async function PostPage({ params }: Props) {
 
               {post.coverImage && (
                 <img
-                  src={post.coverImage}
+                  src={coverImage}
                   alt={post.title}
                   width={1200}
-                  height={675}
-                  className="mt-8 aspect-[16/9] w-full rounded-[24px] border border-[#efeff2] object-cover"
+                  height={630}
+                  className="mt-8 aspect-[1200/630] w-full rounded-[24px] border border-[#efeff2] object-cover"
                 />
               )}
 

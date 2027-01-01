@@ -21,6 +21,14 @@ export function absoluteUrl(path = "/"): string {
   return new URL(path, `${SITE_URL}/`).toString();
 }
 
+export function optimizeCoverUrl(coverImage?: string): string {
+  if (!coverImage) return absoluteUrl(OG_IMAGE.url);
+  const url = absoluteUrl(coverImage);
+  if (!url.includes("res.cloudinary.com") || !url.includes("/image/upload/")) return url;
+  if (url.includes("f_auto,")) return url;
+  return url.replace("/image/upload/", "/image/upload/f_auto,q_auto,w_1200,h_630,c_fill/");
+}
+
 export function serializeJsonLd(data: unknown): string {
   return JSON.stringify(data).replace(/</g, "\\u003c");
 }

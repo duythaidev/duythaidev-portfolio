@@ -4,7 +4,7 @@ import { LOCALES, localeHref } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/dictionaries";
 import { intlLocale } from "@/lib/i18n/format";
 import type { Post } from "@/lib/types";
-import { absoluteUrl, OG_IMAGE, SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "./constants";
+import { OG_IMAGE, optimizeCoverUrl, SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "./constants";
 
 export function hreflangs(path: string): Record<string, string> {
   return Object.fromEntries(LOCALES.map((code) => [code, localeHref(path, code)]));
@@ -128,7 +128,7 @@ export function buildPostMetadata(
   const title = post.seoTitle || post.title;
   const description = post.seoDescription || post.excerpt || SITE_DESCRIPTION;
   const url = localeHref(`/blog/${post.slug}`, locale);
-  const image = post.coverImage ? absoluteUrl(post.coverImage) : absoluteUrl(OG_IMAGE.url);
+  const image = optimizeCoverUrl(post.coverImage);
   const isPublished = post.status === "published";
 
   return {

@@ -9,7 +9,7 @@ import { localeHref } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/dictionaries";
 import { parseLocale, requireLocale } from "@/lib/i18n/guards";
 import { listPublishedPosts } from "@/lib/posts/queries";
-import { buildBlogJsonLd, buildBlogMetadata } from "@/lib/seo";
+import { buildBlogJsonLd, buildBlogMetadata, optimizeCoverUrl } from "@/lib/seo";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -124,7 +124,7 @@ export default async function BlogPage({ params, searchParams: searchParamsPromi
                   >
                     {post.coverImage ? (
                       <img
-                        src={post.coverImage}
+                        src={optimizeCoverUrl(post.coverImage)}
                         alt={post.title}
                         width={1200}
                         height={630}

@@ -61,6 +61,30 @@ export default function AdminPage() {
     items: { index: number; slug?: string; title?: string; ok: boolean; error?: string }[];
   } | null>(null);
   const [importError, setImportError] = useState("");
+  const [coverBusy, setCoverBusy] = useState(false);
+
+  const uploadCover = async (file: File) => {
+    setError("");
+    setNotice("");
+    setCoverBusy(true);
+    try {
+      const body = new FormData();
+      body.set("file", file);
+      const res = await fetch("/api/admin/upload", {
+        method: "POST",
+        headers: { "x-admin-token": token },
+        body,
+      });
+      const data = (await res.json()) as { secureUrl?: string; error?: string };
+      if (!res.ok || !data.secureUrl) throw new Error(data.error ?? "Không upload được ảnh.");
+      setDraft((prev) => ({ ...prev, coverImage: data.secureUrl ?? "" }));
+      setNotice("Đã upload ảnh bìa lên Cloudinary.");
+    } catch (err: unknown) {
+      setError(err instanceof Error ? err.message : "Không upload được ảnh.");
+    } finally {
+      setCoverBusy(false);
+    }
+  };
 
   useEffect(() => {
     setToken(sessionStorage.getItem("admin-token") ?? "");
@@ -382,6 +406,31 @@ export default function AdminPage() {
                       onChange={(e) => setDraft({ ...draft, [key]: e.target.value })}
                       className="h-11 w-full rounded-xl bg-[#f2f2f2] px-3.5 text-[13.5px] outline-none focus:bg-white focus:ring-1 focus:ring-[#050505]"
                     />
+                    {key === "coverImage" && (
+                      <div className="mt-2 flex items-center gap-3">
+                        <label className="mono-label cursor-pointer rounded-full border border-[#efeff2] px-3 py-1.5 text-[10px] text-[#585858] hover:border-[#050505]">
+                          {coverBusy ? "Đang upload…" : "Upload lên Cloudinary"}
+                          <input
+                            type="file"
+                            accept="image/png,image/jpeg,image/webp,image/avif"
+                            disabled={coverBusy}
+                            className="hidden"
+                            onChange={(e) => {
+                              const file = e.target.files?.[0];
+                              if (file) void uploadCover(file);
+                              e.target.value = "";
+                            }}
+                          />
+                        </label>
+                        {draft.coverImage && (
+                          <img
+                            src={draft.coverImage}
+                            alt="Ảnh bìa"
+                            className="h-9 w-16 rounded-md border border-[#efeff2] object-cover"
+                          />
+                        )}
+                      </div>
+                    )}
                   </div>
                 ))}
               </div>

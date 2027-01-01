@@ -2,8 +2,6 @@
 
 import { type RefObject, useEffect, useRef } from "react";
 
-const LERP = 0.16;
-
 export function SectionCursor({ zoneRef }: { zoneRef: RefObject<HTMLElement | null> }) {
   const dotRef = useRef<HTMLDivElement>(null);
   const ringRef = useRef<HTMLDivElement>(null);
@@ -21,24 +19,10 @@ export function SectionCursor({ zoneRef }: { zoneRef: RefObject<HTMLElement | nu
     zone.classList.add("cursor-zone");
     document.documentElement.classList.add("has-section-cursor");
 
-    let mouseX = 0;
-    let mouseY = 0;
-    let ringX = 0;
-    let ringY = 0;
-    let frame = 0;
-    let active = false;
-
-    const tick = () => {
-      ringX += (mouseX - ringX) * LERP;
-      ringY += (mouseY - ringY) * LERP;
-      ring.style.transform = `translate3d(${ringX}px, ${ringY}px, 0) translate(-50%, -50%)`;
-      frame = requestAnimationFrame(tick);
-    };
-
     const onMove = (event: PointerEvent) => {
-      mouseX = event.clientX;
-      mouseY = event.clientY;
-      dot.style.transform = `translate3d(${mouseX}px, ${mouseY}px, 0) translate(-50%, -50%)`;
+      const position = `translate3d(${event.clientX}px, ${event.clientY}px, 0) translate(-50%, -50%)`;
+      dot.style.transform = position;
+      ring.style.transform = position;
       const target = event.target;
       const hot = target instanceof Element ? target.closest("[data-cursor-label]") : null;
       const text = hot?.getAttribute("data-cursor-label") ?? "";
@@ -50,21 +34,14 @@ export function SectionCursor({ zoneRef }: { zoneRef: RefObject<HTMLElement | nu
 
     const onEnter = (event: PointerEvent) => {
       if (event.pointerType === "touch") return;
-      active = true;
-      mouseX = ringX = event.clientX;
-      mouseY = ringY = event.clientY;
-      dot.style.transform = `translate3d(${mouseX}px, ${mouseY}px, 0) translate(-50%, -50%)`;
-      ring.style.transform = `translate3d(${ringX}px, ${ringY}px, 0) translate(-50%, -50%)`;
       dot.classList.add("is-visible");
       ring.classList.add("is-visible");
-      frame = requestAnimationFrame(tick);
+      onMove(event);
     };
 
     const onLeave = () => {
-      active = false;
       dot.classList.remove("is-visible", "is-labeled");
       ring.classList.remove("is-visible", "is-labeled", "is-pressed");
-      cancelAnimationFrame(frame);
     };
 
     const onDown = () => ring.classList.add("is-pressed");
@@ -77,7 +54,6 @@ export function SectionCursor({ zoneRef }: { zoneRef: RefObject<HTMLElement | nu
     zone.addEventListener("pointerup", onUp);
 
     return () => {
-      if (active) cancelAnimationFrame(frame);
       zone.removeEventListener("pointerenter", onEnter);
       zone.removeEventListener("pointermove", onMove);
       zone.removeEventListener("pointerleave", onLeave);
